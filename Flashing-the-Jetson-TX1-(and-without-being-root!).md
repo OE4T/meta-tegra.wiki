@@ -1,4 +1,9 @@
-The `tegraflash` IMAGE_FSTYPE generates a zip file that includes a `doflash.sh` script to program the bootloader, rootfs, and other necessary artifacts to the Jetson-TX1 on-board eMMC.  The script invokes the `tegraflash.py` flasher that is provided in the NVIDIA L4T package.
+The `tegraflash` IMAGE_FSTYPE generates a zip file that includes a `doflash.sh` script to program the bootloader, rootfs, and other necessary artifacts to the Jetson-TX1 on-board eMMC. To enable it, simply add:
+
+    IMAGE_CLASSES += "image_types_tegra"               
+    IMAGE_FSTYPES = "tegraflash"
+
+to the end of your `local.conf` file. The script invokes the `tegraflash.py` flasher that is provided in the NVIDIA L4T package.
 
 # USB device access
 To avoid having to use `sudo` or be root to program the Jetson flash, add a udev rule to put the USB interface into a group that you belong to.  For example:
