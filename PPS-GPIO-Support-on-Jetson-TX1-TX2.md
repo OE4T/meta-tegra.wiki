@@ -19,4 +19,12 @@ This only added PPS support to the device tree, however the 3.10 kernel doesn't 
 
 For later releases (it appears as early as R27.1), PPS GPIO support for device trees is present in the linux-tegra kernel, so the only requirement is adding the pps block to the DTS.
 
+Finally, ensure that CONFIG_PPS and CONFIG_PPS_CLIENT_GPIO are enabled in your kernel configuration (I copied the defconfig, modified it, and added a do_configure_prepend() to my bbappend).
+
+```
+do_configure_prepend() {
+        cp ${WORKDIR}/defconfig-cti ${WORKDIR}/defconfig
+}
+```
+
 At that point, build a typical image (I use core-image-full-cmdline - I take it others will work the same way) gives a functional PPS input into the kernel.
