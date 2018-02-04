@@ -1,0 +1,16 @@
+# Currently maintained branches #
+
+Branches are named for the OE-Core branch name they track.
+* **master** - never stable, L4T R28.1 for TX1 and TX2, L4T R21.6 for TK1 (soon)
+* **rocko** - L4T R28.1 for TX1 and TX2, L4T R21.6 for TK1
+* **pyro** - L4T R24.2.1 for TX1, R27.1 for TX2 (semi-retired)
+    * **pyro-l4t-r24.2.2** - updates TX1 to L4T R24.2.2 (semi-retired)
+    * **pyro-l4t-r28.1** - updates TX1 and TX2 to L4T R28.1 (active)
+
+Older branches, no longer active
+* **morty** - L4T R24.2.1 for TX1, R21.5 for TK1, no TX2 support
+* **krogoth** - L4T R24.1 for TX1
+* **jethro** - used for initial development, very out of date
+
+## Testing ##
+Basic build and boot tests with `core-image-minimal` and `core-image-sato` images are done with each branch update and L4T update. There is no formal test plan; volunteers are welcome to help with putting together better tests (and execute them)!
