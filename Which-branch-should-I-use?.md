@@ -1,10 +1,10 @@
 # Currently maintained branches #
 
 Branches are named for the OE-Core branch name they track.
-* **master** - never stable, L4T R28.2 for TX1 and TX2, L4T R21.6 for TK1
-* **sumo** - L4T R28.2 for TX1 and TX2, L4T R21.6 for TK1
+* **master** - never stable, L4T R28.2.1 for TX1 and TX2, L4T R21.6 for TK1
+* **sumo** - L4T R28.2.1 for TX1 and TX2, L4T R21.6 for TK1
 * **rocko** - L4T R28.1 for TX1 and TX2, L4T R21.6 for TK1
-    * **rocko-l4t-r28.2** - updates TX1 and TX2 to L4T R28.2
+    * **rocko-l4t-r28.2** - updates TX1 and TX2 to L4T R28.2.1
 * **pyro** - L4T R24.2.1 for TX1, R27.1 for TX2 (soon to be retired)
     * **pyro-l4t-r24.2.2** - updates TX1 to L4T R24.2.2 (soon to be retired)
     * **pyro-l4t-r28.1** - updates TX1 and TX2 to L4T R28.1 (soon to be retired)
