@@ -19,7 +19,7 @@ The xserver-xorg build has also been changed to disable DRI and KMS support on T
 The [egl-wayland](https://github.com/NVIDIA/egl-wayland) extension is built from source. The recipe also installs the needed JSON file so that the extension can be found at runtime.
 
 ## weston-eglstream
-Besides the [https://aur.archlinux.org/cgit/aur.git/?h=weston-eglstream](EGLStream/EGLDevice patches for Weston) from ArchLinux, a couple of extra patches were needed to account for the pseudo-DRM support on Tegra.
+Besides the [EGLStream/EGLDevice patches for Weston](https://aur.archlinux.org/cgit/aur.git/?h=weston-eglstream) from ArchLinux, a couple of extra patches were needed to account for the pseudo-DRM support on Tegra.
 
 The `--use-egldevice` gets added to the command line when starting Weston to activate this support.
 
