@@ -16,7 +16,7 @@ The Mesa build has been changed to:
 The xserver-xorg build has also been changed to disable DRI and KMS support on TX1 and TX2.
 
 ## egl-wayland
-The [egl-wayland](https://github.com/NVIDIA/egl-wayland) extension is built from source. The recipe also installs the needed JSON file so that the extension can be found at runtime.
+The [egl-wayland](https://github.com/NVIDIA/egl-wayland) extension is built from source, with an additional patch to correct an issue with detecting Wayland displays and surfaces. The recipe also installs the needed JSON file so that the extension can be found at runtime.
 
 ## weston-eglstream
 Besides the [EGLStream/EGLDevice patches for Weston](https://aur.archlinux.org/cgit/aur.git/?h=weston-eglstream) from ArchLinux, a couple of extra patches were needed to account for the pseudo-DRM support on Tegra.
@@ -24,4 +24,4 @@ Besides the [EGLStream/EGLDevice patches for Weston](https://aur.archlinux.org/c
 The `--use-egldevice` gets added to the command line when starting Weston to activate this support.
 
 ## Testing
-As of 09 Sep 2018, `core-image-weston` builds for both TX1 and TX2, Weston starts on boot, and the Weston sample programs all appear to function correctly.  `matchbox-terminal` also runs using XWayland.
+As of 21 Nov 2018, `core-image-weston` builds for both TX1 and TX2, Weston starts on boot, and the Weston sample programs all appear to function correctly.  `matchbox-terminal` also runs using XWayland. The `nveglglessink` gstreamer plugin also works when using `winsys=wayland`, as long as the `DISPLAY` environment variable is *not* set.
