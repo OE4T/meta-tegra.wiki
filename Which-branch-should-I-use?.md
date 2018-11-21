@@ -15,5 +15,9 @@ Older branches, no longer active
 * **krogoth** - L4T R24.1 for TX1
 * **jethro** - used for initial development, very out of date
 
+Work-in-progress branches: these are temporary, and should *not* be used for production work
+* **wip-thud-l4t-r31.0.1** - original branch for Xavier bringup, now obsolete
+* **wip-thud-l4t-r31.1.0** - L4T R31.1.0/JetPack 4.1.1 Developer Preview content for Xavier (TX2 also works).
+
 ## Testing ##
 Basic build and boot tests with `core-image-minimal` and `core-image-sato` images are done with each branch update and L4T update. For TX1 and TX2 with L4T R28.2 and later, `core-image-weston` images are also tested. There is no formal test plan; volunteers are welcome to help with putting together better tests (and execute them)!
