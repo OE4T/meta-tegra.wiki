@@ -12,7 +12,7 @@ This will generate an additional flashing script along with the image that we'll
 
 * Now, make sure the board is plugged in and powered on before continuing. 
 
-* Plug a mico-USB cable into the board's USB0 port and connect it to your host machine. 
+* Plug a micro-USB cable into the board's USB0 port and connect it to your host machine. 
 
 * On your board, while holding the recovery button (REC), press reset (RST) to boot into recovery mode. You'll see the lights briefly flash off and on.  You may need to hold the REC button down for at least three seconds after releasing RST to have the device fully switch to recovery mode.
 
