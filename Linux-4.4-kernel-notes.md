@@ -1,3 +1,0 @@
-With the 4.4 kernel, NVIDIA maintains separate repositories for some of their hardware-specific drivers and the device tree files.  To simplify kernel builds under OE-Core, the `linux-tegra-4.4` recipe points to a repository where the files in those separate repositories have been merged back together.
-
-This may not be the best way to maintain the kernel source going forward, as it makes it more difficult to compare the sources used here against the NVIDIA upstream sources.
