@@ -1,13 +1,17 @@
 # Currently maintained branches #
 
 Branches are named for the OE-Core branch name they track.
-* **master** - never stable, L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
+* **master** - never stable, L4T R32.1 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 * **thud** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
-* **sumo** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
-* **rocko** - L4T R28.1 for TX1 and TX2, L4T R21.6 for TK1
-    * **rocko-l4t-r28.2** - updates TX1 and TX2 to L4T R28.2.1, TK1 to L4T R21.7
+* **sumo** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1 (soon to be retired)
+
+Branches coming soon:
+* **warrior** - will be L4T R32.1/R21.7
+* **thud-l4t-r28.3** - thud branch upgraded to L4T R28.3 for TX1/TX2
 
 Older branches, no longer active
+* **rocko** - L4T R28.1 for TX1 and TX2, L4T R21.6 for TK1
+    * **rocko-l4t-r28.2** - updates TX1 and TX2 to L4T R28.2.1, TK1 to L4T R21.7
 * **pyro** - L4T R24.2.1 for TX1, R27.1 for TX2
     * **pyro-l4t-r24.2.2** - updates TX1 to L4T R24.2.2
     * **pyro-l4t-r28.1** - updates TX1 and TX2 to L4T R28.1
@@ -17,7 +21,14 @@ Older branches, no longer active
 
 Work-in-progress branches: these are temporary, and should *not* be used for production work
 * **wip-thud-l4t-r31.0.1** - original branch for Xavier bringup, now obsolete
-* **wip-thud-l4t-r31.1.0** - L4T R31.1.0/JetPack 4.1.1 Developer Preview content for Xavier (TX2 also works).
+* **wip-thud-l4t-r31.1.0** - L4T R31.1.0/JetPack 4.1.1 Developer Preview content for Xavier, now obsolete
+* **wip-l4t-r32.1.0** - L4T R32.1.0/JetPack 4.2 update, now obsolete
 
 ## Testing ##
-Basic build and boot tests with `core-image-minimal` and `core-image-sato` images are done with each branch update and L4T update. For TX1 and TX2 with L4T R28.2 and later, `core-image-weston` images are also tested. There is no formal test plan; volunteers are welcome to help with putting together better tests (and execute them)!
+For each major OE-core branch update and for each L4T BSP update, the following tests are typically performed:
+1. Verify that `core-image-sato` builds for all platforms, and `core-image-weston` builds for all platforms where Weston is supported.
+2. Build OpenCV with CUDA supported enabled (not for TK1).
+3. Flash and boot sato and weston images on development kit hardware, using HDMI for video output and a USB keyboard and mouse.
+4. For development kits that have built-in cameras, verify image capture works using a gstreamer pipeline.
+5. Play a sample H.264 video with sound (output through HDMI).
+6. Run the `deviceQuery` and `UnifiedMemoryStreams` CUDA sample programs (not for TK1).
