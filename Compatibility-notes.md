@@ -10,3 +10,6 @@ CUDA 6.5 (for the TK1) officially requires GCC 4, but GCC 5 may be made to work.
 
 # GCC 6 required for CUDA 9
 The CUDA toolkit does not support GCC 7 in version 9.0.  For rocko-l4t-r28.2 and later builds, you'll need to set GCCVERSION to "6.%" in your builds if you need to build CUDA applications.  Since GCC 6 was removed from OE-Core master after the rocko release, recipes for CUDA packages cannot be built without bringing in another layer to provide the GCC 6 recipes, or forward-porting the GCC 6 recipes to your distro layer (if you have one).
+
+# GCC 7 required for CUDA 10
+The CUDA toolkit does not support GCC 8 in version 10.0, and some NVIDIA binary-only libraries are only compatible with GCC/G++ 7.  For warrior and later builds, you'll need to set GCCVERSION to "7.%" in your builds if you need to build CUDA applications.  Since GCC 7 was removed from OE-Core master after the thud release, recipes for CUDA packages cannot be built without bringing in another layer to provide the GCC 7 recipes, or forward-porting the GCC 7 recipes to your distro layer (if you have one).
