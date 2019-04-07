@@ -9,11 +9,11 @@ To work around this issue, a shim library was created. On initialization, the sh
 
 ## Mesa build changes
 The Mesa build has been changed to:
-* disable its DRI drivers for TX1 and TX2, since they aren't supported there
+* disable its DRI drivers for Tegra platforms, since they aren't supported there
 * patch EGL and GLES2 headers to include the NVIDIA-specific extension headers, which are installed from the Tegra Multimedia API SDK.
 
 ## xserver-xorg changes
-The xserver-xorg build has also been changed to disable DRI and KMS support on TX1 and TX2.
+The xserver-xorg build has also been changed to disable DRI and KMS support on Tegra platforms.
 
 ## egl-wayland
 The [egl-wayland](https://github.com/NVIDIA/egl-wayland) extension is built from source, with an additional patch to correct an issue with detecting Wayland displays and surfaces. The recipe also installs the needed JSON file so that the extension can be found at runtime.
@@ -24,4 +24,8 @@ Besides the [EGLStream/EGLDevice patches for Weston](https://aur.archlinux.org/c
 The `--use-egldevice` gets added to the command line when starting Weston to activate this support.
 
 ## Testing
-As of 21 Nov 2018, `core-image-weston` builds for both TX1 and TX2, Weston starts on boot, and the Weston sample programs all appear to function correctly.  `matchbox-terminal` also runs using XWayland. The `nveglglessink` gstreamer plugin also works when using `winsys=wayland`, as long as the `DISPLAY` environment variable is *not* set.
+The following tests are performed:
+1. Verify that `core-image-weston` builds.
+2. Verify that weston starts at boot time.
+3. Verify that weston sample programs, such as `weston-simple-egl`, display appropriate output.
+4. Verify that the `nveglglessink` gstreamer plugin works with the `winsys=wayland` parameter by running a gstreamer pipeline to display an H.264 video. Note that the `DISPLAY` environment variable must not be set, per the NVIDIA documentation.
