@@ -1,4 +1,4 @@
-This total-beginner's guide will walk you through the process of flashing a newly-generated image your Jetson development kit!  This is supported on all three Jetson development kits -- TK1, TX1, and TX2 -- as of the `rocko` branch.
+This total-beginner's guide will walk you through the process of flashing a newly-generated image your Jetson development kit!  This is supported on all of the Jetson development kits -- TK1, TX1, TX2, Nano, and AGX Xavier -- on recent branches (`rocko` and later).
 
 
 * Before we begin, you'll need to generate your image with some extra settings. Add the following lines to the `local.conf` in your build directory:
@@ -6,9 +6,11 @@ This total-beginner's guide will walk you through the process of flashing a newl
         IMAGE_CLASSES += "image_types_tegra"               
         IMAGE_FSTYPES = "tegraflash"
 
-This will generate an additional flashing script along with the image that we'll use to program the bootloader, rootfs, and other necessary artifacts to the Jetson's on-board eMMC. While you're generating the image with these new settings, feel free to continue on to the next step (or go get a soda or something).
+This will generate an additional flashing script along with the image that we'll use to program the bootloader, rootfs, and other necessary artifacts to the Jetson's on-board eMMC (or boot flash and SDcard, for Nano). While you're generating the image with these new settings, feel free to continue on to the next step (or go get a soda or something).
 
-* Bitbake should have now made a new zip file called `<image-type>-${MACHINE}.tegraflash.zip` in the output directory. Extract this to somewhere else that's convenient.  The package includes copies of the necessary tools for flashing the device, as well as the image and bootloader files that will be put there.
+* Bitbake should have now made a new zip file called `<image-type>-${MACHINE}.tegraflash.zip` in the image output directory (`tmp/deploy/images/${MACHINE}`). Extract this to somewhere else that's convenient.  The package includes copies of the necessary tools for flashing the device, as well as the image and bootloader files that will be put there.
+
+* For Jetson Nano, you will also need the SDcard image: `<image-type>-${MACHINE}.sdcard`. Copy that image onto an SDcard directly from you development machine with `dd if=<image-name> of=/dev/<sdcard-device> bs=1M conv=fsync`.  You may need to use `sudo` for this. The default SDcard image size is 16GiB, so this could take a few minutes. Once done, properly eject the SDcard from your host and insert it into the slot on the underside of the Nano module.
 
 * Now, make sure the board is plugged in and powered on before continuing. 
 
@@ -33,4 +35,4 @@ SUBSYSTEMS=="usb", ATTRS{idVendor}=="0955", ATTRS{idProduct}=="7019", GROUP="plu
 # Jetson Nano
 SUBSYSTEMS=="usb", ATTRS{idVendor}=="0955", ATTRS{idProduct}=="7f21", GROUP="plugdev"
 ```
-Add these rules to a file under `/etc/udev/rules.d` on your development host.
+Add these rules to a file under `/etc/udev/rules.d` on your development host, then reboot or restart udev (or `systemd-udevd`) to have them take effect.
