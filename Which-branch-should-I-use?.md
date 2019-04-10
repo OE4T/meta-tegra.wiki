@@ -3,11 +3,11 @@
 Branches are named for the OE-Core branch name they track.
 * **master** - never stable, L4T R32.1 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 * **thud** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
+* **thud-l4t-r28.3** - L4T R28.3 for TX1/TX2, L4T R21.7 for TK1
 * **sumo** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1 (soon to be retired)
 
 Branches coming soon:
 * **warrior** - will be L4T R32.1/R21.7
-* **thud-l4t-r28.3** - thud branch upgraded to L4T R28.3 for TX1/TX2
 
 Older branches, no longer active
 * **rocko** - L4T R28.1 for TX1 and TX2, L4T R21.6 for TK1
