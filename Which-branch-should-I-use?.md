@@ -2,14 +2,12 @@
 
 Branches are named for the OE-Core branch name they track.
 * **master** - never stable, L4T R32.1 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
+* **warrior** - L4T R32.1 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 * **thud** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
 * **thud-l4t-r28.3** - L4T R28.3 for TX1/TX2, L4T R21.7 for TK1
-* **sumo** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1 (soon to be retired)
-
-Branches coming soon:
-* **warrior** - will be L4T R32.1/R21.7
 
 Older branches, no longer active
+* **sumo** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
 * **rocko** - L4T R28.1 for TX1 and TX2, L4T R21.6 for TK1
     * **rocko-l4t-r28.2** - updates TX1 and TX2 to L4T R28.2.1, TK1 to L4T R21.7
 * **pyro** - L4T R24.2.1 for TX1, R27.1 for TX2
@@ -32,3 +30,4 @@ For each major OE-core branch update and for each L4T BSP update, the following 
 4. For development kits that have built-in cameras, verify image capture works using a gstreamer pipeline.
 5. Play a sample H.264 video with sound (output through HDMI).
 6. Run the `deviceQuery` and `UnifiedMemoryStreams` CUDA sample programs (not for TK1).
+7. Run one or more of the Vulkan sample program on the sato image to verify Vulkan support is working (not for TK1).
