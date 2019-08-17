@@ -1,7 +1,9 @@
 # Currently maintained branches #
 
+Last update: 17 Aug 2019
+
 Branches are named for the OE-Core branch name they track.
-* **master** - never stable, L4T R32.1 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
+* **master** - never stable, L4T R32.2 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 * **warrior** - L4T R32.1 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 * **thud** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
 * **thud-l4t-r28.3** - L4T R28.3 for TX1/TX2, L4T R21.7 for TK1
@@ -19,7 +21,7 @@ Older branches, no longer active
 * **jethro** - used for initial development, very out of date
 
 Work-in-progress branches: these are temporary, and should *not* be used for production work
-* **wip-l4t-r32.2** - L4T R32.2 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
+* **wip-l4t-r32.2** - L4T R32.2 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1, now obsolete
 * **wip-thud-l4t-r31.0.1** - original branch for Xavier bringup, now obsolete
 * **wip-thud-l4t-r31.1.0** - L4T R31.1.0/JetPack 4.1.1 Developer Preview content for Xavier, now obsolete
 * **wip-l4t-r32.1.0** - L4T R32.1.0/JetPack 4.2 update, now obsolete
