@@ -8,7 +8,7 @@ Branches are named for the OE-Core branch name they track.
 * **warrior-l4t-r32.2** - L4T R32.2 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 * **thud** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
 * **thud-l4t-r28.3** - L4T R28.3 for TX1/TX2, L4T R21.7 for TK1
-* **thud-l4t-r32.1** - L4T R32.1 for TX1/TX2, L4T R21.7 for TK1 (not yet fully working)
+* **thud-l4t-r32.1** - L4T R32.1 for TX1/TX2, L4T R21.7 for TK1 (not fully tested)
 
 Older branches, no longer active
 * **sumo** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
