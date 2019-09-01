@@ -1,9 +1,9 @@
 # Currently maintained branches #
 
-Last update: 18 Aug 2019
+Last update: 01 Sep 2019
 
 Branches are named for the OE-Core branch name they track.
-* **master** - never stable, L4T R32.2 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
+* **master** - never stable, L4T R32.2.1 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 * **warrior** - L4T R32.1 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 * **warrior-l4t-r32.2** - L4T R32.2 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 * **thud** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
