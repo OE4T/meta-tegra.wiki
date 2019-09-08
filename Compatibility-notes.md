@@ -1,3 +1,6 @@
+# Jetson-TK1 support
+The Jetson-TK1 is only supported up through the `warrior` branch. The GCC 5 toolchain required for TK1 builds (for CUDA in particular) cannot be used with later OE-Core releases.
+
 # OLDEST_KERNEL
 The kernel provided by NVIDIA for the Jetson TK1 is currently based on Linux 3.10, so you must set the OLDEST_KERNEL variable so that glibc will work properly.  The jetson-tk1 machine configuration file does this, but if you build for other cortexa15 machines, you'll need to set this in a distro configuration file so it's consistent across all machines with that architecture.
 
