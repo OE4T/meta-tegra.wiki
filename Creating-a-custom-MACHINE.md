@@ -3,7 +3,7 @@ The `meta-tegra` layer includes MACHINE definitions for NVIDIA's Jetson developm
 **IMPORTANT:** For any custom carrier board/hardware design, make sure you consult the appropriate Platform Adaptation and Bring-Up Guide document available from the [NVIDIA Developer Download site](https://developer.nvidia.com/embedded/downloads) to get all the details on how to customize the pinmux configuration and other low-level hardware configuration settings. _Failing to provide the correct settings could damage your device._
 
 # Jetson-TX1 #
-No additional build-time files are necessary for MACHINEs based on the Jetson-TX1 module. All customizations can be done in the device tree and/or U-Boot.  You'll need to point your build at you customized kernel and/or U-Boot repository and set variables in the machine `.conf` file for your custom device.
+No additional build-time files are necessary for MACHINEs based on the Jetson-TX1 module. All customizations can be done in the device tree and/or U-Boot.  You'll need to point your build at your customized kernel and/or U-Boot repository and set variables in the machine `.conf` file for your custom device.
 
 # Jetson-Nano #
 The only MACHINE-specific build-time file for Jetson-Nano is the SDCard layout file used by `recipes-bsp/sdcard-layout/sdcard-layout_1.0.bb`.  If you modify the partition layout for the SDCard, you'll need to supply a copy of the `sdcard-layout.in` file that matches the SDCard partitions you define in your customized version of the `flash_l4t_t210_spi_sd_p3448.xml` file from the L4T BSP.
