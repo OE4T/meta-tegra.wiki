@@ -11,7 +11,7 @@ Fortunately adding gcc7 does not require a lot of work to achieve if using the m
 ```
 GCCVERSION = "linaro-7.%"
 ```
-4. Add these lines to your ```build/conf/local.conf``` to prevent errors like "cannot compute suffix of object files" due to missing fmacro-prefix-map support on GCC7:
+4. Add these lines to your ```build/conf/local.conf``` to prevent errors like "cannot compute suffix of object files" due to missing fmacro-prefix-map support on GCC7 and based on the [default setting on the warrior branch](https://git.yoctoproject.org/cgit/cgit.cgi/poky/tree/meta/conf/bitbake.conf?h=warrior#n613):
 ```
 # GCC 7 doesn't support fmacro-prefix-map, results in "error: cannot compute suffix of object files: cannot compile"
 # Change the value from bitbake.conf DEBUG_PREFIX_MAP to remove -fmacro-prefix-map
