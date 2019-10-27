@@ -1,6 +1,4 @@
-Signing images and bootloader update payloads is currently a work in progress on the wip-secure-boot-tegra186 branch.
-
-Image signing is supported for Jetson-TX2 and Jetson AGX Xavier platforms. Full testing with a secured device has only been tested on Jetson-TX2. Support is for L4T R32.2.1 and later.
+Image signing is supported for Jetson-TX2 and Jetson AGX Xavier platforms. Full testing with a secured device has only been tested on Jetson-TX2. Support is for L4T R32.2.1 and later (master and zeus branches).
 
 ## Setting fuses for secure boot ##
 To enable secure boot on your device, follow the instructions in the [L4T BSP documentation](https://docs.nvidia.com/jetson/l4t/index.html) and the README included in the [L4T Secure Boot package](https://developer.nvidia.com/embedded/dlc/r32-2-1_Release_v1.0/TX2-AGX/secureboot_R32.2.1_aarch64.tbz2). Note that the `odmfuse.sh` script has a bug that causes fusing to fail on Jetson-TX2 devices; see [issue #193](https://github.com/madisongh/meta-tegra/issues/193) for an explanation and patch.
