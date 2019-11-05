@@ -1,10 +1,9 @@
 # Overview
-As mentioned in the README, OE-Core removed gcc7 from support starting with the warrior release.  However, CUDA 10 does not support gcc8.  This means you need to pull in another layer or changes which support gcc7 toolchain in order to support CUDA compile on meta tegra.
+As mentioned in the README, OE-Core removed gcc7 from support starting with the warrior release.  However, CUDA 10 does not support gcc8.  This means you need to pull in another layer or changes which support gcc7 toolchain in order to support CUDA 10.0.
 
-# Instructions
 Fortunately adding gcc7 does not require a lot of work to achieve if using the meta-linaro project.  See tested instructions below.
 
-## Warior Branch
+## Instructions for warrior branch
 1. Add the [meta-linaro-toolchain](https://git.linaro.org/openembedded/meta-linaro.git/) layer as a submodule in your project by cloning this project, checking out the appropriate branch (warrior).
 2. Use ```bitbake-layers add-layer``` to add the meta-linaro/meta-linaro-toolchain layer to your project in ```build/conf/bblayers.conf```.  You can add just the meta-linaro-toolchain folder and not the entire meta-linaro layer.
 3. Reference the GCC version in your ```build/conf/local.conf``` like this:
@@ -31,3 +30,4 @@ Add a .bbappend to your layer which removes the unsupported missing-attributes f
 TARGET_CPPFLAGS = "-I${STAGING_DIR_TARGET}${includedir}"
 CPPFLAGS_append_class-nativesdk = ""
 ```
+Note that the `libxcrypt` recipe in OE-Core's `warrior` branch was updated in September 2019 (for Yocto Project 2.7.2) to remove the compiler option that causes this error with older compilers.
