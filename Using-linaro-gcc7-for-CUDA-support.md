@@ -1,5 +1,5 @@
 # Overview
-As mentioned in the README.md, OE-Core removed gcc7 from support starting with the warrior release.  However, CUDA 10 does not support gcc8.  This means you need to pull in another layer or changes which support gcc7 toolchain in order to support CUDA compile on meta tegra.
+As mentioned in the README, OE-Core removed gcc7 from support starting with the warrior release.  However, CUDA 10 does not support gcc8.  This means you need to pull in another layer or changes which support gcc7 toolchain in order to support CUDA compile on meta tegra.
 
 # Instructions
 Fortunately adding gcc7 does not require a lot of work to achieve if using the meta-linaro project.  See tested instructions below.
