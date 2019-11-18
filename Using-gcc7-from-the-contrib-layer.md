@@ -22,3 +22,7 @@ DEBUG_PREFIX_MAP_remove = "-fmacro-prefix-map=${WORKDIR}=/usr/src/debug/${PN}/${
 ```
 
 **NOTE:** This configuration is applied in `contrib/conf/include/gcc-compat.conf`. No further actions are required if you have already required it in `build/conf/local.conf`.
+
+## See Also
+
+* [Working with NVIDIA Tegra BSP and Supporting Latest CUDA Versions, Leon Anavi, Yocto Dev Summit 2019](https://www.yoctoproject.org/working-with-nvidia-tegra-bsp-and-supporting-latest-cuda-versions-yocto-project-summit-2019/) [slides](https://wiki.yoctoproject.org/wiki/images/4/43/Yocto-dev-summit-leon-anavi-2019.pdf)
