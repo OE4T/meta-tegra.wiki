@@ -24,7 +24,7 @@ Older branches, no longer active
 * **jethro** - used for initial development, very out of date
 
 Work-in-progress branches: these are temporary, and should *not* be used for production work
-* **wip-l4t-r32.3.1** - L4T R32.3.1 for TX1/TX2/Xavier/Nano
+* **wip-zeus-l4t-r32.3.1** - L4T R32.3.1 for TX1/TX2/Xavier/Nano
 * **wip-l4t-r32.2** - L4T R32.2 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1, now obsolete
 * **wip-thud-l4t-r31.0.1** - original branch for Xavier bringup, now obsolete
 * **wip-thud-l4t-r31.1.0** - L4T R31.1.0/JetPack 4.1.1 Developer Preview content for Xavier, now obsolete
