@@ -3,7 +3,7 @@
 Last update: 08 Jan 2020
 
 Branches are named for the OE-Core branch name they track.
-* **master** - never stable, L4T R32.2.3 for TX1/TX2/Xavier/Nano
+* **master** - never stable, L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano
 * **zeus-l4t-r32.3.1** - L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano
 * **zeus** - L4T R32.2.3 for TX1/TX2/Xavier/Nano
 * **warrior** - L4T R32.1 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
