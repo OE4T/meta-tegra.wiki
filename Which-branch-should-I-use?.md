@@ -1,18 +1,20 @@
 # Currently maintained branches #
 
-Last update: 08 Jan 2020
+Last update: 16 Jan 2020
 
-Branches are named for the OE-Core branch name they track.
+Branches are named for the OE-Core branch name each one tracks.
+
+Active branches:
 * **master** - never stable, L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano
 * **zeus-l4t-r32.3.1** - L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano
 * **zeus** - L4T R32.2.3 for TX1/TX2/Xavier/Nano
 * **warrior** - L4T R32.1 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 * **warrior-l4t-r32.2** - L4T R32.2 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
+
+Older branches, no longer actively maintained:
 * **thud** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
 * **thud-l4t-r28.3** - L4T R28.3 for TX1/TX2, L4T R21.7 for TK1
 * **thud-l4t-r32.1** - L4T R32.1 for TX1/TX2, L4T R21.7 for TK1 (not fully tested)
-
-Older branches, no longer active
 * **sumo** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
 * **rocko** - L4T R28.1 for TX1 and TX2, L4T R21.6 for TK1
     * **rocko-l4t-r28.2** - updates TX1 and TX2 to L4T R28.2.1, TK1 to L4T R21.7
@@ -23,12 +25,7 @@ Older branches, no longer active
 * **krogoth** - L4T R24.1 for TX1
 * **jethro** - used for initial development, very out of date
 
-Work-in-progress branches: these are temporary, and should *not* be used for production work
-* **wip-zeus-l4t-r32.3.1** - L4T R32.3.1 for TX1/TX2/Xavier/Nano
-* **wip-l4t-r32.2** - L4T R32.2 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1, now obsolete
-* **wip-thud-l4t-r31.0.1** - original branch for Xavier bringup, now obsolete
-* **wip-thud-l4t-r31.1.0** - L4T R31.1.0/JetPack 4.1.1 Developer Preview content for Xavier, now obsolete
-* **wip-l4t-r32.1.0** - L4T R32.1.0/JetPack 4.2 update, now obsolete
+Work-in-progress branches: any branch prefixed with **wip-** is work in progress, and can radically change or be deleted at any time.
 
 ## Testing ##
 For each major OE-core branch update and for each L4T BSP update, the following tests are typically performed:
