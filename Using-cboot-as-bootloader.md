@@ -6,6 +6,13 @@ PREFERRED_PROVIDER_virtual/bootloader = "cboot-prebuilt"
 ```
 in your build configuration. If you do this, cboot directly loads the Linux kernel and initial ramdisk from the LNX partition, and the kernel image is not added to the root filesystem.
 
+*Note* that in L4T R32.2.x, cboot has issues if the kernel or the initrd is too large, at least on TX2 platforms,
+causing kernel panics at boot time. With L4T R32.3.1, the kernel size limitation appears to be resolved, but
+if you use a separate initrd (instead of building it into the kernel as an initramfs), there is still a limit
+of just a few megabytes on its size. If you plan to customize your kernel to build in more drivers, rather than
+leaving them as loadable modules, or if you need to build more functionality into your initial ram filesystem,
+use R32.3.1 and bundle the initramfs into your kernel.
+
 ## Building cboot from sources
 NVIDIA has, from time to time, made cboot source code available.  For Jetson AGX Xavier platforms, the most recent source release was with L4T R32.2.3, published in the L4T `public_sources` archive.
 
