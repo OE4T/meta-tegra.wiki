@@ -1,16 +1,21 @@
 Support for Wayland/Weston has been adapted from the open-source libraries and patches that NVIDIA has published, rather than using the binary-only libraries packaged into the L4T BSP.
 
-## DRM support
-Unlike their recent driver releases for x86 platforms, NVIDIA does not provide kernel-level support for DRM/KMS on Tegra. Instead, the BSP includes a stripped-down and not-quite-ABI-compatible copy of `libdrm.so` (binary-only, of course) to emulate a minimal amount of userspace DRM support for bootstrapping EGLStreams.
+## DRM/KMS support
+Starting with L4T R32.2.x, DRM/KMS support in the BSP is provided through a combination of a custom
+`libdrm.so` shared library and the `tegra-udrm` kernel module. The library intercepts some DRM API calls;
+any APIs it does not handle directly are passed through to the standard implementation of `libdrm`.
 
-This wasn't needed for running X11, since the BSP comes with an X display driver, but it is needed for running Weston. Unfortunately, the L4T `libdrm` library interfered with builds, since it causes segfaults when loaded into QEMU, which is used for generating GObject Introspection data files during a build.
+Builds that include `weston` will also include a configuration file (via the `tegra-udrm-probeconf` recipe)
+that loads the `tegra-udrm` module with the parameter `modeset=1`. This enables KMS support in the
+L4T-specific `libdrm` library. If your build includes a different Wayland-based compositor, you may also
+need to include this configuration file.
 
-To work around this issue, a shim library was created. On initialization, the shim checks if it's running on real hardware; if so, it dynamically loads all of the symbols from NVIDIA's `libdrm.so` and passes through all of the function calls to that library. If not, it has stubs that return error values for all of the libdrm APIs. Since none of the build-time emulation actually needs to call on any of these functions, this appears to work OK.
+(Earlier versions of L4T used a different custom `libdrm` implementation that had no KMS support and was
+not ABI-compatible with the standard `libdrm` implementation.)
 
 ## Mesa build changes
 The Mesa build has been changed to:
 * disable its DRI drivers for Tegra platforms, since they aren't supported there
-* patch EGL and GLES2 headers to include the NVIDIA-specific extension headers, which are installed from the Tegra Multimedia API SDK.
 * For L4T R32.1 and later, enable `libglvnd` support.
 
 ## xserver-xorg changes
@@ -23,7 +28,9 @@ Starting with L4T R32.1, the BSP uses [libglvnd](https://github.com/NVIDIA/libgl
 The [egl-wayland](https://github.com/NVIDIA/egl-wayland) extension is built from source, with an additional patch to correct an issue with detecting Wayland displays and surfaces. The recipe also installs the needed JSON file so that the extension can be found at runtime.
 
 ## weston-eglstream
-Besides the [EGLStream/EGLDevice patches for Weston](https://aur.archlinux.org/cgit/aur.git/?h=weston-eglstream) from ArchLinux, a couple of extra patches were needed to account for the pseudo-DRM support on Tegra.
+NVIDIA's patches for supporting Weston using the EGLStream/EGLDevice backend are maintained
+[in this repository](https://gitlab.freedesktop.org/ekurzinger/weston). As of L4T R32.2.x, no additional
+Tegra-specific patches are required.
 
 The `--use-egldevice` option gets added to the command line when starting Weston to activate this support.
 
