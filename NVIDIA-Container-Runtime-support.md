@@ -1,6 +1,9 @@
 Notes on integration of the Jetson-customized NVIDIA container runtime (beta version 0.9.0) with Docker support.
 See [this page](https://github.com/NVIDIA/nvidia-docker/wiki/NVIDIA-Container-Runtime-on-Jetson) for information on how this is integrated with the JetPack SDK.
 
+# Supported branches
+Support for the container runtime is available on the `zeus-l4t-r32.3.1` and `master` branches.
+
 # Layers required
 In addition to the OE-Core and meta-tegra layers, you will need the  [meta-virtualization](https://git.yoctoproject.org/cgit/cgit.cgi/meta-virtualization/) layer and the `meta-oe`, `meta-networking`, and `meta-python` layers from the [meta-openembedded](https://git.openembedded.org/meta-openembedded/) repository.
 
