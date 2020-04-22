@@ -11,12 +11,12 @@ Active branches:
 * **zeus** - L4T R32.2.3/JetPack 4.2.3 for TX1/TX2/Xavier/Nano
 * **warrior** - L4T R32.1/JetPack 4.2 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 * **warrior-l4t-r32.2** - L4T R32.2/JetPack 4.2.1 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
-* **thud-l4t-r32.3.1** - L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano
 
 Older branches, no longer actively maintained:
 * **thud** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
 * **thud-l4t-r28.3** - L4T R28.3 for TX1/TX2, L4T R21.7 for TK1
 * **thud-l4t-r32.1** - L4T R32.1 for TX1/TX2, L4T R21.7 for TK1 (not fully tested)
+* **thud-l4t-r32.3.1** - L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano
 * **sumo** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
 * **rocko** - L4T R28.1 for TX1 and TX2, L4T R21.6 for TK1
     * **rocko-l4t-r28.2** - updates TX1 and TX2 to L4T R28.2.1, TK1 to L4T R21.7
