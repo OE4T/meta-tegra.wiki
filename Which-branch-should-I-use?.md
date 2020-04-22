@@ -1,11 +1,12 @@
 # Currently maintained branches #
 
-Last update: 01 Mar 2020
+Last update: 22 Apr 2020
 
 Branches are named for the OE-Core branch name each one tracks.
 
 Active branches:
 * **master** - never stable, L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano
+* **dunfell** - L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano
 * **zeus-l4t-r32.3.1** - L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano
 * **zeus** - L4T R32.2.3/JetPack 4.2.3 for TX1/TX2/Xavier/Nano
 * **warrior** - L4T R32.1/JetPack 4.2 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
