@@ -1,18 +1,19 @@
 # Currently maintained branches #
 
-Last update: 22 Apr 2020
+Last update: 26 Apr 2020
 
 Branches are named for the OE-Core branch name each one tracks.
 
 Active branches:
-* **master** - never stable, L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano
+* **master** - never stable, L4T R32.4.2/JetPack 4.4DP for TX1/TX2/Xavier/Nano
+* **dunfell-l4t-r32.4.2** - L4T R32.4.2/JetPack 4.4DP for TX1/TX2/Xavier/Nano
 * **dunfell** - L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano
 * **zeus-l4t-r32.3.1** - L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano
 * **zeus** - L4T R32.2.3/JetPack 4.2.3 for TX1/TX2/Xavier/Nano
-* **warrior** - L4T R32.1/JetPack 4.2 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
-* **warrior-l4t-r32.2** - L4T R32.2/JetPack 4.2.1 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 
 Older branches, no longer actively maintained:
+* **warrior** - L4T R32.1/JetPack 4.2 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
+* **warrior-l4t-r32.2** - L4T R32.2/JetPack 4.2.1 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 * **thud** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
 * **thud-l4t-r28.3** - L4T R28.3 for TX1/TX2, L4T R21.7 for TK1
 * **thud-l4t-r32.1** - L4T R32.1 for TX1/TX2, L4T R21.7 for TK1 (not fully tested)
