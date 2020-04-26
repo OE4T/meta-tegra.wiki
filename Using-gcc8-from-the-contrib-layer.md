@@ -17,3 +17,9 @@ Follow the steps below to switch to GCC 8:
 ```
 GCCVERSION = "8.%"
 ```
+or
+```
+GCCVERSION_aarch64 = "8.%"
+```
+if you have other platforms (with other CPU architectures) in your build setup that require
+the latest toolchain provided by OE-Core.
