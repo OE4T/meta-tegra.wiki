@@ -14,7 +14,7 @@ leaving them as loadable modules, or if you need to build more functionality int
 use R32.3.1 and bundle the initramfs into your kernel.
 
 ## Building cboot from sources
-NVIDIA has, from time to time, made cboot source code available.  For Jetson AGX Xavier platforms, the most recent source release was with L4T R32.2.3, published in the L4T `public_sources` archive.
+NVIDIA has, from time to time, made cboot source code available.  For Jetson AGX Xavier platforms, the most recent source release was with L4T R32.2.3, published in the L4T `public_sources` archive. This copy of cboot was removed from L4T R32.3.1.  For L4T R32.4.2, cboot sources have been published again (for Xavier platforms only) as a separate download.
 
 Older releases (R28.x for TX2, R31.1 for Xavier) were restricted downloads.  You must use your Developer Network login credentials to download the source package from the appropriate L4T page on NVIDIA's website and store that tarball on your build host. The NVIDIA_DEVNET_MIRROR variable is used to locate the sources; see the recipes for more details on naming.
 
