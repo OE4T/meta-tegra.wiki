@@ -1,4 +1,4 @@
-This total-beginner's guide will walk you through the process of flashing a newly-generated image your Jetson development kit!  This is supported on all of the Jetson development kits -- TK1, TX1, TX2, Nano, and AGX Xavier -- on recent branches (`rocko` and later).
+This total-beginner's guide will walk you through the process of flashing a newly-generated image your Jetson development kit!  This is supported on all of the Jetson development kits -- TK1, TX1, TX2, Nano, AGX Xavier, and Xavier NX.
 
 
 * Before we begin, you'll need to generate your image with some extra settings. Add the following lines to the `local.conf` in your build directory:
