@@ -18,7 +18,12 @@ For the Jetson-TX2 family, there are several boot-time configuration files that 
 The recipe `recipes-bsp/tegra-binaries/tegra-flashvars_<bsp-version>.bb` installs a file called `flashvars` that identifies the boot-time configuration files that need to be processed by the `tegra186-flash-helper` script for feeding into NVIDIA's flashing tools.  You'll need to supply a customized copy of the `flashvars` file in your BSP layer, and the files listed in that file must be installed into `${datadir}/tegraflash` in the build sysroot by another recipe. The `recipes-bsp/tegra-binaries/tegra-bootfiles` recipe in `meta-tegra` extracts the files for the Jetson development kits from the L4T BSP package, so look there for more information. The specifics of the configuration files and variables required may vary from version to version of the L4T BSP, so be sure to review any changes when upgrading.
 
 # Jetson AGX Xavier #
-Jetson AGX Xavier systems are similar to Jetson-TX2, but (as of this writing) have only two customizable boot-time files - the BPMP device tree and the PMIC configuration.  Consult the NVIDIA documentation for the customization steps, and see the Jetson-TX2 section above on this page for how to integrate your custom files into the build.
+Jetson AGX Xavier systems are similar to Jetson-TX2, but (as of this writing) have only two version-dependent boot-time files - the BPMP device tree and the PMIC configuration.  Consult the NVIDIA documentation for customization steps, and see the Jetson-TX2 section above for information on how to integrate your custom files into the build.
+
+# Jetson Xavier NX
+Jetson Xavier NX systems are similar to Jetson AGX Xavier, but (as of this writing) have no version-dependent
+boot-time files.  Consult the NVIDIA documentation for customization steps, and see the Jetson-TX2 section above
+for information on how to integrate your customized files into the build.
 
 # Custom MACHINE definitions for existing hardware #
 If you need to define an alternate MACHINE configuration for an NVIDIA Jetson development kit without altering the boot-time configuration files for hardware initialization, you can have your MACHINE reuse the existing files in `meta-tegra`. For example, let's say you want to create `tegraflash` packages for the Jetson-TX2 development kit for both the default cboot->U-boot->Linux boot sequence as well as for booting directly from cboot to Linux, without U-Boot.  In your BSP or distro layer, you could add a machine configuration file called, for example, `conf/machine/jetson-tx2-cboot.conf` that looks like this:
