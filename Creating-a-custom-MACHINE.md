@@ -25,6 +25,16 @@ Jetson Xavier NX systems are similar to Jetson AGX Xavier, but (as of this writi
 boot-time files.  Consult the NVIDIA documentation for customization steps, and see the Jetson-TX2 section above
 for information on how to integrate your customized files into the build.
 
+# Customizing the kernel
+For custom hardware, you'll probably need to modify the kernel in at least one of the following ways:
+* Custom kernel configuration
+* Custom device tree
+* Adding patches
+
+Starting with the L4T R32.3.1-based branches, you can use the [Yocto Linux tools](https://www.yoctoproject.org/docs/3.1/kernel-dev/kernel-dev.html) to apply patches and configuration
+changes during the build, although it may be simpler to fork the [linux-tegra-4.9 repository](https://github.com/madisongh/linux-tegra-4.9) to apply patches, and supply your own `defconfig` file for
+the kernel configuration.  Having your own fork of the kernel sources should also be easier for creating a custom device tree. (You should also set the KERNEL_DEVICETREE variable in your machine configuration file appropriately.)
+
 # Custom MACHINE definitions for existing hardware #
 If you need to define an alternate MACHINE configuration for an NVIDIA Jetson development kit without altering the boot-time configuration files for hardware initialization, you can have your MACHINE reuse the existing files in `meta-tegra`. For example, let's say you want to create `tegraflash` packages for the Jetson-TX2 development kit for both the default cboot->U-boot->Linux boot sequence as well as for booting directly from cboot to Linux, without U-Boot.  In your BSP or distro layer, you could add a machine configuration file called, for example, `conf/machine/jetson-tx2-cboot.conf` that looks like this:
 ```
