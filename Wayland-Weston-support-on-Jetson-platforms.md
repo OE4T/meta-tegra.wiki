@@ -14,15 +14,13 @@ need to include this configuration file.
 not ABI-compatible with the standard `libdrm` implementation.)
 
 ## Mesa build changes
-The Mesa build has been changed to:
-* disable its DRI drivers for Tegra platforms, since they aren't supported there
-* For L4T R32.1 and later, enable `libglvnd` support.
+The Mesa build has been changed to enable `libglvnd` support, which creates the necessary vendor plugins of the EGL and GLX libraries and packages them as `libegl-mesa` and `libgl-mesa`.
 
 ## xserver-xorg changes
 The xserver-xorg build has also been changed to disable DRI and KMS support on Tegra platforms.
 
 ## libglvnd
-Starting with L4T R32.1, the BSP uses [libglvnd](https://github.com/NVIDIA/libglvnd) rather than including pre-built copies of the OpenGL/EGL/GLES libraries.
+Starting with L4T R32.1, the BSP uses [libglvnd](https://gitlab.freedesktop.org/glvnd/libglvnd) rather than including pre-built copies of the OpenGL/EGL/GLES libraries.
 
 ## egl-wayland
 The [egl-wayland](https://github.com/NVIDIA/egl-wayland) extension is built from source, with an additional patch to correct an issue with detecting Wayland displays and surfaces. The recipe also installs the needed JSON file so that the extension can be found at runtime.
@@ -33,6 +31,9 @@ NVIDIA's patches for supporting Weston using the EGLStream/EGLDevice backend are
 Tegra-specific patches are required.
 
 The `--use-egldevice` option gets added to the command line when starting Weston to activate this support.
+
+## XWayland
+XWayland appears to work.  For OpenGL (libGLX) applications on XWayland, include `libgl-mesa` in the image.
 
 ## Testing
 The following tests are performed:
