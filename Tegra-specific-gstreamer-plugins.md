@@ -4,3 +4,7 @@ Note that since the OpenMAX plugins package is flagged as commercially licensed,
 ```
 LICENSE_FLAGS_WHITELIST_append = " commercial_gstreamer1.0-omx-tegra"
 ```
+
+## Update 2020-09-17
+Starting with the branches using L4T R32.4.3 (`dunfell-l4t-r32.4.3` and later), the commercially-licensed flag was removed from the OpenMAX plugin recipe, as the sources are available and do not appear to contain any encumbered code.
+
