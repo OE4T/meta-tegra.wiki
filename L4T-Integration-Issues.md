@@ -34,4 +34,4 @@ MIPI camera support is also messy - the interdependencies between the drivers, t
 * The switch to libglvnd has been helpful fo GL/EGL support, and the libdrm shim is better than it was, but there are still many userland binary blobs and little-to-no information on which blobs are required for what functionality, and which can be replaced with either open source or with NVIDIA-released sources.
 * As mentioned above, cboot source releases, particularly for TX2, have been spotty.  Nice to finally see a LICENSE file accompanying the sources, though.
 * Would be nice to see some of the system-level support code released as source (e.g., power model/hinting, bootloader update engine).
-* Would be nice to [open source python bindings for deepstream](https://github.com/OE4T/meta-tegra/pull/425#issuecomment-697344330).
+* Would be nice to [open source python bindings for Deepstream](https://github.com/OE4T/meta-tegra/pull/425#issuecomment-697344330).
