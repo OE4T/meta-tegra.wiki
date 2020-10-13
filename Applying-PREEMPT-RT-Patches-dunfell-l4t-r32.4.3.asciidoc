@@ -17,7 +17,7 @@ user@pc:~/meta-tegra$ cat recipes-kernel/linux/linux-tegra_4.9.bb | grep -n SRCR
 3. `git clone https://github.com/you/linux-tegra-4.9`
 4. `cd linux-tegra-4.9`
 5. `git checkout 0be1a57448010ae60505acf4e2153638455cee7c`
-6. `get branch -b patches-l4t-r32.4-rt`
+6. `git branch -b patches-l4t-r32.4-rt`
 7. `cd scripts`
 8. `./rt-patch.sh apply-patches`
 9. `cd ..`
