@@ -49,4 +49,5 @@ For Jetson Xavier NX based machine types - `jetson-xavier-nx-*`, the `conf/machi
 ```
 require conf/machine/jetson-xavier-nx-devkit-emmc.conf
 MACHINEOVERRIDES = "cuda:tegra:tegra194:xavier-nx:jetson-xavier-nx-devkit-emmc:${MACHINE}"
+PACKAGE_EXTRA_ARCHS_append = " jetson-xavier-nx-devkit-emmc"
 ```
