@@ -7,12 +7,12 @@ Branches are named for the OE-Core branch name each one tracks.
 Active branches:
 * **master** - never stable, L4T R32.4.4/JetPack 4.4.1 for TX1/TX2/Xavier/Xavier-NX/Nano
 * **dunfell-l4t-r32.4.3** - L4T R32.4.3/JetPack 4.4 for TX1/TX2/Xavier/Xavier-NX/Nano
-* **dunfell-l4t-r32.4.2** - L4T R32.4.2/JetPack 4.4DP for TX1/TX2/Xavier/Xavier-NX/Nano (will soon be deprecated)
 * **dunfell** - L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano
 * **zeus-l4t-r32.3.1** - L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano
 * **zeus** - L4T R32.2.3/JetPack 4.2.3 for TX1/TX2/Xavier/Nano
 
 Older branches, no longer actively maintained:
+* **dunfell-l4t-r32.4.2** - L4T R32.4.2/JetPack 4.4DP for TX1/TX2/Xavier/Xavier-NX/Nano
 * **warrior** - L4T R32.1/JetPack 4.2 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 * **warrior-l4t-r32.2** - L4T R32.2/JetPack 4.2.1 for TX1/TX2/Xavier/Nano, L4T R21.7 for TK1
 * **thud** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
