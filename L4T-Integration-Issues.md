@@ -8,7 +8,7 @@ There have been improvements in this area, with more consistency between release
 
 * Why separate L4T packages for t210 and t186/t194? This is an ongoing maintenance headache.  One package for all supported hardware would be helpful.
 * L4T releases supporting only a subset of available hardware.
-* General upgrading issues - apparently no consideration given to products needing to upgrade from one version of L4T to another without manual re-flashing via USB. No documentation on interdependencies between various bootloader/binary blob components, the kernel, and userland libraries, making planning for upgrades difficult.
+* General upgrading issues - apparently no consideration given to products needing to upgrade from one version of L4T to another without manual re-flashing via USB. No documentation on interdependencies between various bootloader/binary blob components, the kernel, and userland libraries, making planning for upgrades difficult.  Custom partitioning is difficult to maintain across releases with [flash.xml layouts which change](https://github.com/OE4T/meta-mender-community/pull/5) in [non compatible ways](https://github.com/OE4T/meta-mender-community/pull/6).
 * Spotty releases of cboot sources, particularly for t186.
 * URL/path/filename/version numbering changes "under the hood" from release to release. Relatively minor, and probably doesn't affect their primary customers (SDK Manager users).
 * Using identical package names with different content - in particular, tensorRT packages in JetPack are different between DLA (Xavier) and non-DLA platforms, but the packages are named identically.
