@@ -34,10 +34,14 @@ Work-in-progress branches: any branch prefixed with **wip-** is work in progress
 
 ## Testing ##
 For each major OE-core branch update and for each L4T BSP update, the following tests are typically performed:
-1. Verify that `core-image-sato` builds for all platforms, and `core-image-weston` builds for all platforms where Weston is supported.
-2. Build OpenCV with CUDA supported enabled (not for TK1).
+1. Verify builds of X11 (Sato) and Weston images.
+2. Build OpenCV with CUDA supported enabled.
 3. Flash and boot sato and weston images on development kit hardware, using HDMI for video output and a USB keyboard and mouse.
-4. For development kits that have built-in cameras, verify image capture works using a gstreamer pipeline.
+4. Verify Argus image capture works using a gstreamer pipeline. For dev kits lacking a built-in MIPI camera, use a Raspberry Pi V2 camera module.  On the AGX Xavier dev kit, use a USB camera.
 5. Play a sample H.264 video with sound (output through HDMI).
-6. Run the `deviceQuery` and `UnifiedMemoryStreams` CUDA sample programs (not for TK1).
-7. Run one or more of the Vulkan sample program on the sato image to verify Vulkan support is working (not for TK1).
+6. Run a gstreamer pipeline to verify the nvjpeg plugin.
+7. Run the `deviceQuery` and `UnifiedMemoryStreams` CUDA sample programs.
+8. Use `vulkaninfo` to verify Vulkan support.
+9. Run the deepstream-test1 application from the L4T DeepStream SDK container on [NGC](https://ngc.nvidia.com) to verify container support.
+
+The [OE4T demo distro](https://github.com/OE4T/tegra-demo-distro) is used for testing.
