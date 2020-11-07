@@ -20,7 +20,9 @@ This total-beginner's guide will walk you through the process of flashing a newl
 
 * Plug a micro-USB cable into the board's USB0 port and connect it to your host machine. For Jetson Xavier AGX development kits, use the USB-C connector on the board.
 
-* On your board, while holding the recovery button (REC), press reset (RST) to boot into recovery mode. You'll see the lights briefly flash off and on.  You may need to hold the REC button down for at least three seconds after releasing RST to have the device fully switch to recovery mode.  For the Nano carrier board, unless you have connected buttons to the header pins, use a jumper (REC to GND) to put the device into recovery mode when the device is powered on.
+* On your board, while holding the recovery button (REC), press reset (RST) to boot into recovery mode. You'll see the lights briefly flash off and on.  You may need to hold the REC button down for at least three seconds after releasing RST to have the device fully switch to recovery mode.  
+  * For the Nano carrier board, unless you have connected buttons to the header pins, use a jumper (FRC to GND) to put the device into recovery mode when the device is powered on.  The location of the FRC pin varies based on the version of carrier board in use.  See [this link](https://docs.nvidia.com/jetson/l4t/index.html#page/Tegra%2520Linux%2520Driver%2520Package%2520Development%2520Guide%2Fquick_start.html%23wwpID0E0BE0HA) for details.  For carrier board revision A02, these are pins 3 and 4 of J40, which is located near the camera header.  For carrier board revision B01, these are pins 9 and 10 of J50, which is located on the edge of the carrier board under the Jetson module.
+
 
 * Now, simply `sudo ./doflash.sh`, wait for it to do its thing, and voila! The script will cold-reboot the Jetson, and you've got a hot new image flashed! 
   * **Note**: Depending on your python configuration, you may need to modify the second line of `doflash.sh` from something like `tegraflash.py --bl cboot.bin...` to `python tegraflash.py --bl cboot.bin...`
