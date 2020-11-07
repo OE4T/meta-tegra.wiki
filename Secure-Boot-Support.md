@@ -20,8 +20,10 @@ The additional arguments will be passed through to the flash-helper script and a
 ## Manual signing ##
 If you prefer not to have the signing occur during your build, you can manually add the necessary arguments to your invocation of `doflash.sh` after unpacking the `tegraflash` package.  For example:
 ```
-$ ./doflash.sh -u /path/to/signing-key.pem -v /path/to-encryption-key
+$ BOARDID=<boardid> FAB=<fab> BOARDSKU=<boardsku> BOARDREV=<boardrev> ./doflash.sh -u /path/to/signing-key.pem -v /path/to-encryption-key
 ```
+The environment variable settings you need on the command will vary from target to target; consult the "Signing and Flashing Boot Files" section of the [L4T BSP documentation](https://docs.nvidia.com/jetson/l4t/index.html) for the specifics.
+
 With recent branches, BUP generation can also be performed manually.  The `tegraflash` package includes a `generate_bup_payload.sh` script that can be run with the same `-u` (and, if applicable `-v`) options to generate a BUP payload manually.
 
 ## Using a code signing server ##
