@@ -31,7 +31,8 @@ MIPI camera support is also messy - the interdependencies between the drivers, t
 * The multi-repo kernel sources and "overlay" Kbuild changes are a nuisance.
 * The Android patches make it more difficult to stay up-to-date with security patches.
 * Stop doing Coverity runs and "fixing" issues found in static analysis in the upstream kernel code - stick to just your downstream code.  Ran across several bad fixes or conflicts with upstream fixes.
-* The switch to libglvnd has been helpful fo GL/EGL support, and the libdrm shim is better than it was, but there are still many userland binary blobs and little-to-no information on which blobs are required for what functionality, and which can be replaced with either open source or with NVIDIA-released sources.
+* The switch to libglvnd has been helpful for GL/EGL support, and the libdrm shim is better than it was, but there are still many userland binary blobs and little-to-no information on which blobs are required for what functionality, and which can be replaced with either open source or with NVIDIA-released sources.
 * As mentioned above, cboot source releases, particularly for TX2, have been spotty.  Nice to finally see a LICENSE file accompanying the sources, though.
 * Would be nice to see some of the system-level support code released as source (e.g., power model/hinting, bootloader update engine).
 * Would be nice to [open source python bindings for Deepstream](https://github.com/OE4T/meta-tegra/pull/425#issuecomment-697344330).
+* Using publicly shared git repositories as a part of open source software release flow would make it much easier to track updates to packages, see reasons for updates, and integrate/submit upstream patches.  See [this discussion](https://github.com/OE4T/meta-tegra/issues/486#issuecomment-723588609).
