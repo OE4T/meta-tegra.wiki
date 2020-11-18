@@ -1,5 +1,3 @@
-# Work In Progress
-
 Thank you for contributing to the OE4T project!  Your contributions are greatly appreciated!
 
 # Submitting Issues
