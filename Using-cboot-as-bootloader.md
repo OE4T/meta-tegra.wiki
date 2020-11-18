@@ -4,7 +4,7 @@ For Jetson AGX Xavier, NVIDIA provides only **cboot** as the bootloader, so ther
 ```
 PREFERRED_PROVIDER_virtual/bootloader = "cboot-prebuilt"
 ```
-in your build configuration. If you do this, cboot directly loads the Linux kernel and initial ramdisk from the LNX partition, and the kernel image is not added to the root filesystem.
+in your build configuration. If you do this, cboot directly loads the Linux kernel and initial ramdisk from the `kernel` (or `kernel_b`) partition, and the kernel image is not added to the root filesystem.
 
 For branches with L4T R32.4.3 and later (`dunfell-l4t-r32.4.3`, `gatesgarth` and later branches), cboot is now built from sources by default, rather than using the prebuilt copy that comes with the L4T kit, so you should specify `cboot-t18x` instead of `cboot-prebuilt` for the PREFERRED_PROVIDER setting.
 
@@ -46,3 +46,6 @@ For Xavier (tegra194/t19x) platforms, the following PACKAGECONFIG options are av
 | shell                | enables the countdown pause during boot to break into the cboot "shell"         |
 
 Note that removing the `bootdev-select` option has no effect on builds for the Xavier NX development kit; the recipe always enables that option for that target, since it is required for booting from the SDcard.
+
+# Jetson TX1/Nano platforms
+While NVIDIA does ship a pre-built version of cboot for the tegra210 platforms (TX1 and Nano), they do not provide source code.  U-Boot on those platforms is the user-modifiable bootloader for those platforms.
