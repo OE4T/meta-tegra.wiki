@@ -48,4 +48,4 @@ For Xavier (tegra194/t19x) platforms, the following PACKAGECONFIG options are av
 Note that removing the `bootdev-select` option has no effect on builds for the Xavier NX development kit; the recipe always enables that option for that target, since it is required for booting from the SDcard.
 
 # Jetson TX1/Nano platforms
-While NVIDIA does ship a pre-built version of cboot for the tegra210 platforms (TX1 and Nano), they do not provide source code.  U-Boot on those platforms is the user-modifiable bootloader for those platforms.
+While NVIDIA does ship a pre-built version of cboot for the tegra210 platforms (TX1 and Nano), they do not provide source code.  U-Boot is the user-modifiable bootloader for those platforms.
