@@ -3,7 +3,7 @@ Thank you for contributing to the OE4T project!  Your contributions are greatly 
 # Submitting Issues
 
 Use the Issues tab in [meta-tegra](https://github.com/OE4T/meta-tegra/issues) for issues specific to the meta-tegra layer.
-For general build issues or questions about getting started with your build setup please use the issues tab on [tegra-demo-distro](https://github.com/OE4T/tegra-demo-distro).
+For general build issues or questions about getting started with your build setup please use the issues tab on [tegra-demo-distro](https://github.com/OE4T/tegra-demo-distro/issues).  For mender specific issues, use [OE4T's meta-mender-community](https://github.com/OE4T/meta-mender-community/issues) repo.
 
 When reporting build or runtime issues, please include as much information about your environment as you can. For example, the target
 hardware you are building for, branch/version information, etc.
