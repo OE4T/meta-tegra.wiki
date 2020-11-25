@@ -50,3 +50,63 @@ SUBSYSTEMS=="usb", ATTRS{idVendor}=="0955", ATTRS{idProduct}=="7e19", GROUP="plu
 SUBSYSTEMS=="usb", ATTRS{idVendor}=="0955", ATTRS{idProduct}=="7f21", GROUP="plugdev"
 ```
 Add these rules to a file under `/etc/udev/rules.d` on your development host, then reboot or restart udev (or `systemd-udevd`) to have them take effect.
+
+## Issues during flashing
+If you run ```sudo ./doflash.sh``` and flashing is started but then it hang in some step like:
+```
+[   1.7586 ] Flashing the device
+[   1.7611 ] tegradevflash --pt flash.xml.bin --storageinfo storage_info.bin --create
+[   1.7636 ] Cboot version 00.01.0000
+[   1.7659 ] Writing partition GPT with gpt.bin
+[   1.7666 ] [................................................] 100%
+[   1.7707 ] Writing partition PT with flash.xml.bin
+[  15.9892 ] [................................................] 100%
+[  15.9937 ] Writing partition NVC with nvtboot.bin.encrypt
+[  16.2433 ] [................................................] 100%
+[  16.2569 ] Writing partition NVC_R with nvtboot.bin.encrypt
+[  26.2706 ] [................................................] 100%
+[  26.2877 ] Writing partition VER_b with jetson-nano-qspi-sd_bootblob_ver.txt
+[  36.3103 ] [................................................] 100%
+[  36.3202 ] Writing partition VER with jetson-nano-qspi-sd_bootblob_ver.txt
+[  36.5833 ] [................................................] 100%
+[  36.5927 ] Writing partition APP with test-image.ext4.img
+[  36.8548 ] [................................................] 100%
+```
+
+or if e.g following:
+```
+[   1.9394 ] 00000007: Written less bytes than expected
+[  21.7219 ] 
+Error: Return value 7
+Command tegradevflash --pt flash.xml.bin --storageinfo storage_info.bin --create
+```
+
+It's good to connect serial console which in above case will print something like:
+```
+[0020.161] device_write_gpt: Erasing boot device spiflash0
+[0039.824] Erasing Storage Device
+[0039.827] Writing protective mbr
+[0039.833] Error in command_complete 18003 int_status
+[0039.840] Error in command_complete 18003 int_status
+[0039.847] Error in command_complete 18003 int_status
+[0039.852] sending the command failed 0xffffffec in sdmmc_send_command at 109
+[0039.859] switch command send failed 0xffffffec in sdmmc_send_switch_command at 470
+[0039.866] switch cmd send failed 0xffffffec in sdmmc_select_access_region at 1301
+[0039.876] Error in command_complete 18001 int_status
+[0039.883] Error in command_complete 18001 int_status
+[0039.890] Error in command_complete 18001 int_status
+[0039.895] sending the command failed 0xffffffec in sdmmc_send_command at 109
+[0039.902] setting block length failed 0xffffffec in sdmmc_block_io at 945
+[0039.909] block I/O failed 0xffffffec in sdmmc_io at 1215
+[0039.914] block write failed 0xffffffec in sdmmc_bdev_write_block at 178
+[0039.921] device_write_gpt: failed to write protective mbr
+[0039.926] Number of bytes written -20
+[0039.930] Written less bytes than expected with error 0x7
+[0039.935] Write command failed for GPT partition
+```
+
+Things to try:
+* ! USB cable must be plugged directly to PC host (don't use USB hub otherwise issues like described above will be hit) !
+* verify USB cable quality (try to use another one)
+* power off/on device and try flashing again
+* 
