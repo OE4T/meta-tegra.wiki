@@ -106,7 +106,7 @@ It's good to connect serial console which in above case will print something lik
 ```
 
 Things to try:
-* ! USB cable must be plugged directly to PC host (don't use USB hub otherwise issues like described above will be hit) !
+* ! USB cable must be plugged directly to PC host (don't use USB hub otherwise issues like described above will appear) !
 * verify USB cable quality (try to use another one)
 * power off/on device and try flashing again
-* 
+
