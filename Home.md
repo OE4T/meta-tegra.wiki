@@ -2,4 +2,4 @@ Welcome! Here you'll find some useful pages and notes on using the meta-tegra la
 
 To join the OE4T slack channel, use [this link](https://join.slack.com/t/oe4t/shared_invite/zt-jerr9ahc-JiHJzVXuIZ~HAe4iE5fZrQ).
 
-See the thread at https://github.com/OE4T/meta-tegra/issues/426 for communication related discussions and monthly meeting schedules.
+See the thread at https://github.com/OE4T/meta-tegra/discussions/515 for monthly meeting schedules.
