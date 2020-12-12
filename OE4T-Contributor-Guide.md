@@ -1,4 +1,7 @@
+* TODO: Replace with link to the CONTRIBUTING.md after https://github.com/OE4T/meta-tegra/pull/520 *
+
 Thank you for contributing to the OE4T project!  Your contributions are greatly appreciated!
+
 
 # Submitting Issues
 
