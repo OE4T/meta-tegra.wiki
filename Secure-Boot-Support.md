@@ -17,6 +17,14 @@ TEGRA_SIGNING_ARGS = "-u /path/to/signing-key.pem -v /path/to/encryption-key"
 ```
 The additional arguments will be passed through to the flash-helper script and all files will be signed (and boot files will be encrypted, if the `-v` option is provided) during the build. The `doflash.sh` script in the resulting `tegraflash` package will flash the signed files to the devices.  This is similar to the `flashcmd.txt` script you would get if you used the L4T `flash.sh` script with the `--no-flash` option as mentioned in the NVIDIA secure boot documentation.
 
+### Kernel and DTB encryption ###
+Starting with L4T R32.5.0, cboot on tegra186 (TX2) and tegra194 (Xavier) platforms expect the kernel (boot.img) and kernel device tree
+to be encrypted as well as signed. This encryption is performed by a service in Trusty and uses a different encryption key than the one
+used for encrypting the bootloaders.  See the L4T documentation for information on setting this up.
+
+If you have set up kernel/DTB encryption on your device, add `--user_key /path/to/kernel-encryption-key` to `TEGRA_SIGNING_ARGS`.
+If you do not go through the extra steps of setting up a kernel encryption key, an all-zeros key will be used by default.
+
 ## Manual signing ##
 If you prefer not to have the signing occur during your build, you can manually add the necessary arguments to your invocation of `doflash.sh` after unpacking the `tegraflash` package.  For example:
 ```
