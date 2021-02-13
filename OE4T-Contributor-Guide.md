@@ -1,1 +1,1 @@
-See [The CONTRIBUTING.md](https://github.com/OE4T/meta-tegra/blob/master/CONTRIBUTING.md) file for details.
+See the [CONTRIBUTING.md](https://github.com/OE4T/meta-tegra/blob/master/CONTRIBUTING.md) file for details.
