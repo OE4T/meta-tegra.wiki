@@ -1,5 +1,7 @@
 This total-beginner's guide will walk you through the process of flashing a newly-generated image your Jetson development kit!  This is supported on all of the Jetson development kits -- TK1, TX1, TX2, Nano, AGX Xavier, and Xavier NX.
 
+**Note:** Starting with L4T R32.5.0, the NVIDIA flashing tools expect the `dtc` command to be on your PATH for some of the Jetson
+platforms. Install the package that supplies this command (on Ubuntu, `device-tree-compiler`) before flashing your Jetson.
 
 * If you're using a branch based off an older version of L4T (anything older than L4T R32.3.1), you'll need to generate your image with some extra settings. Add the following lines to the `local.conf` in your build directory:
 
