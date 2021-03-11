@@ -13,6 +13,7 @@ There have been improvements in this area, with more consistency between release
 * URL/path/filename/version numbering changes "under the hood" from release to release. Relatively minor, and probably doesn't affect their primary customers (SDK Manager users).
 * Using identical package names with different content - in particular, tensorRT packages in JetPack are different between DLA (Xavier) and non-DLA platforms, but the packages are named identically.
 * Better separation between host-side and target-side files in L4T releases would be helpful. Breaking the software components down further and releasing them individually, instead of big-bang releases, would help with getting fixes out in a more timely fashion, too.
+* Support for a more standardized way of partitioning through WIC or a similar tool, see [discussion here](https://github.com/OE4T/meta-tegra/discussions/620)
 
 # Tooling issues
 The tools are quite difficult to use outside of the L4T directory tree.  The shell script (`flash.sh`) -> python (`tegraflash.py`) -> binary tools flow isn't inherently bad, but the python layer is poorly implemented, the binary tools have quirks/bugs that are difficult to debug (and have no documentation), and the shell scripts have several hacks to deal with differences between chips/modules, spread all over.  Features like multi-target BUP generation appear to be an afterthought and involve more layers of scripts that repeat a lot of operations, slowing down execution substantially (particularly with code signing) for every new hardware variant introduced.
