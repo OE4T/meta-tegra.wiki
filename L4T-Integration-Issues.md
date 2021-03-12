@@ -30,7 +30,7 @@ MIPI camera support is also messy - the interdependencies between the drivers, t
 # Kernel and general open-source support
 * Kernel releases stay stuck at a particular LTS point release for too long - 4.9.140 being the latest.
 * The multi-repo kernel sources and "overlay" Kbuild changes are a nuisance.
-* The Android patches make it more difficult to stay up-to-date with security patches.
+* The Android patches make it more difficult to stay up-to-date with security patches and can [cause issues when compiling drivers](https://github.com/OE4T/linux-tegra-4.9/pull/24).
 * Stop doing Coverity runs and "fixing" issues found in static analysis in the upstream kernel code - stick to just your downstream code.  Ran across several bad fixes or conflicts with upstream fixes.
 * The switch to libglvnd has been helpful for GL/EGL support, and the libdrm shim is better than it was, but there are still many userland binary blobs and little-to-no information on which blobs are required for what functionality, and which can be replaced with either open source or with NVIDIA-released sources.
 * As mentioned above, cboot source releases, particularly for TX2, have been spotty.  Nice to finally see a LICENSE file accompanying the sources, though.
