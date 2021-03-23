@@ -4,6 +4,9 @@ The `meta-tegra` layer includes MACHINE definitions for NVIDIA's Jetson developm
 
 Boot-time hardware configuration and boot flash programming is particularly complicated for Jetson modules, and varies substantially between models. Consult a recent version of the [L4T Driver Package Documentation](https://docs.nvidia.com/jetson/archives/l4t-archived/l4t-322/index.html), particularly the "BSP Customization" and "Bootloader" chapters, for background information.  As mentioned above, the Platform Adaptation documentation is also a good reference.
 
+**NOTE:** Due to restrictions in the implementation of bootloader update payloads, the length of your custom MACHINE name should
+be 31 characters or less.
+
 # Jetson-TX1 #
 No additional build-time files are necessary for MACHINEs based on the Jetson-TX1 module. All customizations can be done in the device tree and/or U-Boot.  You'll need to point your build at your customized kernel and/or U-Boot repository and set variables in the machine `.conf` file for your custom device.
 
