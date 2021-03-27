@@ -13,6 +13,7 @@ platforms. Install the package that supplies this command (on Ubuntu, `device-tr
   This will generate an additional flashing script along with the image that we'll use to program the bootloader, rootfs, and other necessary artifacts to the Jetson's on-board eMMC (or boot flash and SDcard, for Nano SKU 0000). While you're generating the image with these new settings, feel free to continue on to the next step (or go get a soda or something).
 
 * Bitbake should have now made a new zip file or compressed tar archive (depending on which branch/version youare building) called `<image-type>-${MACHINE}.tegraflash.zip` or `<image-type>-${MACHINE}.tegraflash.tar.gz` in the image output directory (`tmp/deploy/images/${MACHINE}`). Extract this to somewhere else that's convenient.  The package includes copies of the necessary tools for flashing the device, as well as the image and bootloader files that will be put there. **NOTE** that some users have reported problems using graphical file management tools to unpack the `tegraflash.tar.gz` files, resulting in unreadable rootfs partitions, so you should use command-line `tar`.
+  * The tegraflash unzip and deploy step can be optionally automated with a script like the one at [this link](https://github.com/OE4T/tegra-demo-distro/blob/master/layers/meta-tegrademo/scripts/oe4t-tegraflash-deploy).
 
 * (Pre-L4T R32.3.1) For the Jetson Nano development kit (module SKU 0000 with QSPI flash and SDcard), you will also need the SDcard image: `<image-type>-${MACHINE}.sdcard`. Copy that image onto an SDcard directly from you development machine with `dd if=<image-name> of=/dev/<sdcard-device> bs=1M conv=fsync`.  You may need to use `sudo` for this. The default SDcard image size is 16GiB, so this could take a few minutes. Once done, properly eject the SDcard from your host and insert it into the slot on the underside of the Nano module.
 
@@ -30,11 +31,14 @@ platforms. Install the package that supplies this command (on Ubuntu, `device-tr
 
 * Now, simply `sudo ./doflash.sh`, wait for it to do its thing, and voila! The script will cold-reboot the Jetson, and you've got a hot new image flashed! 
   * **Note**: Depending on your python configuration, you may need to modify the second line of `doflash.sh` from something like `tegraflash.py --bl cboot.bin...` to `python tegraflash.py --bl cboot.bin...`
+  * The tegraflash unzip and deploy step can be optionally automated with a script like the one at [this link](https://github.com/OE4T/tegra-demo-distro/blob/master/layers/meta-tegrademo/scripts/oe4t-tegraflash-deploy).
 
 * (L4T R32.3.1 and later) For the Jetson Nano development kit with module SKU 0000 (MACHINE `jetson-nano-qspi-sd`), the tegraflash package also includes a `dosdcard.sh` script that you can use to format an SDcard image or write to an SDcard inserted into a card reader/writer on you host system directly. However, you should flash the device via USB at least once (with the SDcard inserted) to ensure that the QSPI flash has been updated with the current bootloader.
 
 ## Flashing without root access
-To avoid having to use `sudo` or be root to program the Jetson flash, add some udev rules to put the USB interface into a group that you belong to.  For example:
+To avoid having to use `sudo` or be root to program the Jetson flash, add some udev rules to put the USB interface into a group that you belong to.  The script at [this link](https://github.com/OE4T/tegra-demo-distro/blob/master/layers/meta-tegrademo/scripts/setup-udev-rules) can be used to automate this task.
+
+For example:
 ```
 # Jetson TK1
 SUBSYSTEMS=="usb", ATTRS{idVendor}=="0955", ATTRS{idProduct}=="7140", GROUP="plugdev"
