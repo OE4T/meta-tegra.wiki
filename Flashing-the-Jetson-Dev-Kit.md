@@ -1,63 +1,171 @@
-This total-beginner's guide will walk you through the process of flashing a newly-generated image your Jetson development kit!  This is supported on all of the Jetson development kits -- TK1, TX1, TX2, Nano, AGX Xavier, and Xavier NX.
+This total-beginner's guide will walk you through the process of flashing a newly-generated image your Jetson development kit! The instructions
+here are for branches based off L4T R32.4.3 and later. (For earlier releases, click the `Page History` button to go back to an
+earlier revision of the page.)
 
-**Note:** Starting with L4T R32.5.0, the NVIDIA flashing tools expect the `dtc` command to be on your PATH for some of the Jetson
-platforms. Install the package that supplies this command (on Ubuntu, `device-tree-compiler`) before flashing your Jetson.
+## Prerequisites
 
-* If you're using a branch based off an older version of L4T (anything older than L4T R32.3.1), you'll need to generate your image with some extra settings. Add the following lines to the `local.conf` in your build directory:
+Before you get started, you'll need the following:
 
-        IMAGE_CLASSES += "image_types_tegra"               
-        IMAGE_FSTYPES = "tegraflash"
+* A suitable USB cable. For most Jetsons, this is a type A to micro-B cable, but for the AGX Xavier dev kit, you'll need a USB-C cable.
+As NVIDIA mentions in their documentation, it's important to use a good-quality cable for successful flashing.
 
-  If you're using a branch based of L4T R32.3.1 or later, those settings are included in the machine configuration files, so no modification to your `local.conf` file is required.
+* A free USB port on your development machine. The flashing tools work best if you can connect directly to a port on your system,
+rather than using a USB hub.
 
-  This will generate an additional flashing script along with the image that we'll use to program the bootloader, rootfs, and other necessary artifacts to the Jetson's on-board eMMC (or boot flash and SDcard, for Nano SKU 0000). While you're generating the image with these new settings, feel free to continue on to the next step (or go get a soda or something).
+* For L4T R32.5.0 and later, you must have the `dtc` command in your PATH, since the NVIDIA tools use that command when preparing
+the boot files for some of the Jetsons. On Ubuntu systems, that command is provided by the `device-tree-compiler` package.
 
-* Bitbake should have now made a new zip file or compressed tar archive (depending on which branch/version youare building) called `<image-type>-${MACHINE}.tegraflash.zip` or `<image-type>-${MACHINE}.tegraflash.tar.gz` in the image output directory (`tmp/deploy/images/${MACHINE}`). Extract this to somewhere else that's convenient.  The package includes copies of the necessary tools for flashing the device, as well as the image and bootloader files that will be put there. **NOTE** that some users have reported problems using graphical file management tools to unpack the `tegraflash.tar.gz` files, resulting in unreadable rootfs partitions, so you should use command-line `tar`.
-  * The tegraflash unzip and deploy step can be optionally automated with a script like the one at [this link](https://github.com/OE4T/tegra-demo-distro/blob/master/layers/meta-tegrademo/scripts/oe4t-tegraflash-deploy).
+While not required, a serial console connection is very useful, particularly with troubleshooting flashing problems, since
+the bootloaders only write messages to the serial console.
 
-* (Pre-L4T R32.3.1) For the Jetson Nano development kit (module SKU 0000 with QSPI flash and SDcard), you will also need the SDcard image: `<image-type>-${MACHINE}.sdcard`. Copy that image onto an SDcard directly from you development machine with `dd if=<image-name> of=/dev/<sdcard-device> bs=1M conv=fsync`.  You may need to use `sudo` for this. The default SDcard image size is 16GiB, so this could take a few minutes. Once done, properly eject the SDcard from your host and insert it into the slot on the underside of the Nano module.
+### For SDcard-based development kits
 
-* (L4T R32.3.1 and later) For the Jetson Nano development kit (module SKU 0000 with QSPI flash and SDcard), you should insert an SDcard into your device before flashing.
+If you have a Jetson Nano or Jetson Xavier NX development kit, you'll need a good-quality MicroSDHC/SDXC card, preferably
+16GB or larger. Higher-speed cards (at least UHS-I) are preferred, particularly if you plan to program the SDcard through
+an SDcard reader/writer on your development host. The reader/writer should be high-speed also, and connected through a
+high-speed I/O interface (e.g., USB 3.1).
 
-* Now, make sure the board is plugged in and powered on before continuing. 
+Programming an SDcard in a reader/writer attached to your host is also faster (*much* faster) if you have the `bmaptool`
+command in your PATH. On Ubuntu systems, that command is provided by the `bmap-tools` package. (But note that `bmaptool`
+requires `sudo`.)
 
-* Plug a micro-USB cable into the board's USB0 port and connect it to your host machine. For Jetson Xavier AGX development kits, use the USB-C connector on the board.
+The Jetson AGX Xavier development kit also supports booting from a MicroSD card instead of the on-board eMMC, with some
+limitations.
 
-* On your board, while holding the recovery button (REC), press reset (RST) to boot into recovery mode. You'll see the lights briefly flash off and on.  You may need to hold the REC button down for at least three seconds after releasing RST to have the device fully switch to recovery mode.  
-  * For the Nano carrier board, unless you have connected buttons to the header pins, use a jumper (FRC to GND) to put the device into recovery mode when the device is powered on.  The location of the FRC pin varies based on the version of carrier board in use.  See [this link](https://docs.nvidia.com/jetson/l4t/index.html#page/Tegra%2520Linux%2520Driver%2520Package%2520Development%2520Guide%2Fquick_start.html%23wwpID0E0BE0HA) for details.  For carrier board revision A02, these are pins 3 and 4 of J40, which is located near the camera header.  See the image below: ![Nano A02 pins](https://user-images.githubusercontent.com/227565/112763078-4475dd80-8fc0-11eb-8670-a2d13f0c5083.png) For carrier board revision B01, these are pins 9 and 10 of J50, which is located on the edge of the carrier board under the Jetson module.
-  * For the Xavier NX carrier board, unless you have connected buttons to the header pins, use a jumper (REC to GND) to put the device into recovery mode when the device is powered on.  See [this link](https://docs.nvidia.com/jetson/l4t/index.html#page/Tegra%2520Linux%2520Driver%2520Package%2520Development%2520Guide%2Fquick_start.html%23wwpID0E0BE0HA) for details.  For carrier board revision A01 these are pins 9 and 10 on J14.  See picture below: 
-![xavier nx reset pins](https://user-images.githubusercontent.com/227565/111883169-49fb7400-897f-11eb-8a66-13708c6b24ab.png)
+### Avoiding sudo
+
+You can avoid using `sudo` during the flashing/SDcard writing process (except for using `bmaptool`, as noted above)
+by adding yourself to suitable groups and installing a `udev` rules file to give yourself access to the Jetsons via
+USB. The following instructions are for Ubuntu; other distros may have other groups or require additional setup.
+
+* For SDcard writing, add yourself to group `disk`.
+* For USB flashing, add yourself to group `plugdev`.
+
+You can use [this script](https://github.com/OE4T/tegra-demo-distro/blob/master/layers/meta-tegrademo/scripts/setup-udev-rules) to
+install the `udev` rules that grant the `plugdev` group write access to the Jetson devices when they are connected
+in recovery mode to your development host.
+
+Note that after changing your group membership and/or `udev` rules, you may need to reboot your development
+host for the changes to take effect. It's worth this extra setup, though, to elminate the need for root access.
 
 
-* Now, simply `sudo ./doflash.sh`, wait for it to do its thing, and voila! The script will cold-reboot the Jetson, and you've got a hot new image flashed! 
-  * **Note**: Depending on your python configuration, you may need to modify the second line of `doflash.sh` from something like `tegraflash.py --bl cboot.bin...` to `python tegraflash.py --bl cboot.bin...`
-  * The tegraflash unzip and deploy step can be optionally automated with a script like the one at [this link](https://github.com/OE4T/tegra-demo-distro/blob/master/layers/meta-tegrademo/scripts/oe4t-tegraflash-deploy).
+## Building a tegraflash package
 
-* (L4T R32.3.1 and later) For the Jetson Nano development kit with module SKU 0000 (MACHINE `jetson-nano-qspi-sd`), the tegraflash package also includes a `dosdcard.sh` script that you can use to format an SDcard image or write to an SDcard inserted into a card reader/writer on you host system directly. However, you should flash the device via USB at least once (with the SDcard inserted) to ensure that the QSPI flash has been updated with the current bootloader.
+All of the Jetson machine configurations add a `tegraflash` image type by default, which generates a compressed tarball
+contains all of the files, tools, and scripts for flashing the device and/or creating a fully-populated SDcard. If you've
+successfully run a bitbake build of an image, you should see a file called
 
-## Flashing without root access
-To avoid having to use `sudo` or be root to program the Jetson flash, add some udev rules to put the USB interface into a group that you belong to.  The script at [this link](https://github.com/OE4T/tegra-demo-distro/blob/master/layers/meta-tegrademo/scripts/setup-udev-rules) can be used to automate this task.
+    <image-type>-${MACHINE}.tegraflash.tar.gz
 
-For example:
-```
-# Jetson TK1
-SUBSYSTEMS=="usb", ATTRS{idVendor}=="0955", ATTRS{idProduct}=="7140", GROUP="plugdev"
-# Jetson TX1
-SUBSYSTEMS=="usb", ATTRS{idVendor}=="0955", ATTRS{idProduct}=="7721", GROUP="plugdev"
-# Jetson TX2
-SUBSYSTEMS=="usb", ATTRS{idVendor}=="0955", ATTRS{idProduct}=="7c18", GROUP="plugdev"
-# Jetson TX2i
-SUBSYSTEMS=="usb", ATTRS{idVendor}=="0955", ATTRS{idProduct}=="7018", GROUP="plugdev"
-# Jetson TX2-4GB
-SUBSYSTEMS=="usb", ATTRS{idVendor}=="0955", ATTRS{idProduct}=="7418", GROUP="plugdev"
-# Jetson AGX Xavier
-SUBSYSTEMS=="usb", ATTRS{idVendor}=="0955", ATTRS{idProduct}=="7019", GROUP="plugdev"
-# Jetson Xavier NX
-SUBSYSTEMS=="usb", ATTRS{idVendor}=="0955", ATTRS{idProduct}=="7e19", GROUP="plugdev"
-# Jetson Nano
-SUBSYSTEMS=="usb", ATTRS{idVendor}=="0955", ATTRS{idProduct}=="7f21", GROUP="plugdev"
-```
-Add these rules to a file under `/etc/udev/rules.d` on your development host, then reboot or restart udev (or `systemd-udevd`) to have them take effect.
+in the directory `$BUILDDIR/tmp/deploy/images/${MACHINE}`.
+
+### Using an SDcard with the Jetson AGX Xavier
+
+By default, the `tegraflash` package for the AGX Xavier is set up for flashing the on-board eMMC. If you want to
+boot your Xavier off an SDcard instead, you should add the following to your build configuration (e.g., in
+`$BUILDDIR/conf/local.conf`):
+
+    TEGRA_ROOTFS_AND_KERNEL_ON_SDCARD = "1"
+	ROOTFSPART_SIZE = "15032385536"
+
+The `ROOTFSPART_SIZE` setting is for a 16GB SDcard; adjust the size as needed for a larger or smaller card.
+
+With these settings in place, the resulting `tegraflash` package supports flashing the bootloader file to
+the on-board eMMC, moving the kernel, device tree, and rootfs on the SDcard. Note that this is *only* supported
+for the Jetson AGX Xavier, and that SDcard booting *does not* support the bootloader redundancy features.
+
+## Unpacking the tegraflash package
+
+To flash your Jetson, or create an SDcard image, create an empty directory and use the `tar` command to
+unpack the `tegraflash` pacakge into it:
+
+    $ mkdir ~/tegraflash
+	$ cd ~/tegraflash
+	$ tar -x -f $BUILDDIR/tmp/deploy/images/${MACHINE}/<image-type>-${MACHINE}.tegraflash.tar.gz
+
+Be sure to use the `tar` command from a terminal window. Some users have reported issues with incorrect
+results when extracting files using GUI-based tools.
+
+## Setting up for flashing
+
+1. Start with your Jetson powered off. (NVIDIA recommends connecting hardware only while the device is powered off.)
+2. Connect the USB cable from your Jetson to your development host.
+3. Insert an SDcard into the slot on the module, if needed.
+4. Power on the Jetson and put it into recovery mode.
+
+For SDcard-based Jetsons (Nano and Xavier NX), you have the option of programming the SDcard contents
+either during USB flashing or separately using an SDcard reader/writer on your development host. If
+you program the SDcard separately, perform that step first and insert the already-programmed card
+into the slot on the module in step 3 above. (When using an SDcard with the AGX Xavier, you *must*
+pre-program the SDcard first.)
+
+To verify that the device is in recovery mode and that the USB cable is connected properly, use the
+following command:
+
+    $ lsusb -d 0955:
+	Bus 001 Device 006: ID 0955:7c18 NVIDIA Corp. T186 [TX2 Tegra Parker] recovery mode
+
+If you don't see your Jetson listed, double-check the cable and try the recovery mode sequence
+again.
+
+### Recovery mode jumpers and buttons
+
+The different Jetson develpoment kits have different mechanisms for entering recovery mode.
+
+#### Jetson TX1 and TX2 development kits
+
+Press *and hold* the REC ("recovery") button, press and release the RST ("reset") button. Continue
+to hold the REC button for 3-4 seconds, then release.
+![TX1-TX2 buttons](/images/TX1-TX2-Devkit-RecoveryMode-Button.jpg)
+
+#### Jetson AGX Xavier development kit
+
+Press *and hold* the center button, and press and release the reset button (on the right).
+![AGX Xavier buttons](/images/AGX-Xavier-RecoveryMode-Button.jpg)
+
+#### All Jetson Nano, Xavier NX development kits
+
+Connect a jumper between the 3rd and 4th pins from the right hand side of "button header"
+underneath the back of the module (FRC and GND; see the labeling on the underside of the
+carrier board). The module will power up in recovery mode automatically.
+![Nano-Xavier pins](/images/Nano-NX-RecoveryMode-Jumper.jpg)
+
+For the older Jetson Nano rev A02 carrier boards, the FRC pin is in the 8-pin header next to
+the module, beside the MIPI-CSI camera interface. The pins are labeled on the underside of
+the carrier board.
+![Nano A02 pins](https://user-images.githubusercontent.com/227565/112763078-4475dd80-8fc0-11eb-8670-a2d13f0c5083.png)
+
+## Writing an SDcard
+
+If you want to program the SDcard contents directly onto the card from your development host:
+
+1. Insert the card into the reader/writer on your host.
+2. *Carefully* determine the device name for the card. **Using the wrong device name could destroy your host's filesystems.**
+3. Run the `dosdcard.sh` script to program the card.
+
+Here is an example, for a system where `/dev/sda` is the device name of the card:
+
+    $ ./dosdcard.sh /dev/sda
+
+Remember to use `sudo`, if needed. The script will ask you to confirm before writing (which you can
+skip by adding `-y` to the command above).
+
+### Creating an SDcard image
+
+You can also create an SDcard image file that can later be written to one or more cards:
+
+    $ ./dosdcard.sh <filename>
+
+The resulting file will be quite large, and writing the image can take a long time.
+
+## Flashing the Jetson
+
+Once everything is set up, use the `doflash.sh` script to program the Jetson:
+
+    $ ./doflash.sh
+
+Remember to use `sudo` to invoke the script, if needed.  If successful, the Jetson will be rebooted
+into your just-built image automatically after flashing is complete.
 
 ## Issues during flashing
 If you run ```sudo ./doflash.sh``` and flashing is started but then it hang in some step like:
