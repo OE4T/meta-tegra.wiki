@@ -116,19 +116,19 @@ The different Jetson develpoment kits have different mechanisms for entering rec
 
 Press *and hold* the REC ("recovery") button, press and release the RST ("reset") button. Continue
 to hold the REC button for 3-4 seconds, then release.
-![TX1-TX2 buttons](/images/TX1-TX2-Devkit-RecoveryMode-Button.jpg)
+[[images/TX1-TX2-Devkit-RecoveryMode-Button.jpg|alt=TX1-TX2 buttons]]
 
 #### Jetson AGX Xavier development kit
 
 Press *and hold* the center button, and press and release the reset button (on the right).
-![AGX Xavier buttons](/images/AGX-Xavier-RecoveryMode-Button.jpg)
+[[images/AGX-Xavier-RecoveryMode-Button.jpg|alt=AGX Xavier buttons]]
 
 #### All Jetson Nano, Xavier NX development kits
 
 Connect a jumper between the 3rd and 4th pins from the right hand side of "button header"
 underneath the back of the module (FRC and GND; see the labeling on the underside of the
 carrier board). The module will power up in recovery mode automatically.
-![Nano-Xavier pins](/images/Nano-NX-RecoveryMode-Jumper.jpg)
+[[images/Nano-NX-RecoveryMode-Jumper.jpg|alt=Nano-Xavier pins]]
 
 For the older Jetson Nano rev A02 carrier boards, the FRC pin is in the 8-pin header next to
 the module, beside the MIPI-CSI camera interface. The pins are labeled on the underside of
