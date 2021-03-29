@@ -1,5 +1,5 @@
 This total-beginner's guide will walk you through the process of flashing a newly-generated image your Jetson development kit! The instructions
-here are for branches based off L4T R32.4.3 and later. (For earlier releases, click the `Page History` button to go back to an
+here are for branches based off L4T R32.4.3 and later. (For earlier releases, click the revisions count, under the title, to go back to an
 earlier revision of the page.)
 
 ## Prerequisites
@@ -46,7 +46,7 @@ install the `udev` rules that grant the `plugdev` group write access to the Jets
 in recovery mode to your development host.
 
 Note that after changing your group membership and/or `udev` rules, you may need to reboot your development
-host for the changes to take effect. It's worth this extra setup, though, to elminate the need for root access.
+host for the changes to take effect. It's worth this extra setup, though, to eliminate the need for root access.
 
 
 ## Building a tegraflash package
@@ -77,7 +77,7 @@ for the Jetson AGX Xavier, and that SDcard booting *does not* support the bootlo
 ## Unpacking the tegraflash package
 
 To flash your Jetson, or create an SDcard image, create an empty directory and use the `tar` command to
-unpack the `tegraflash` pacakge into it:
+unpack the `tegraflash` package into it:
 
     $ mkdir ~/tegraflash
 	$ cd ~/tegraflash
