@@ -167,6 +167,10 @@ Once everything is set up, use the `doflash.sh` script to program the Jetson:
 Remember to use `sudo` to invoke the script, if needed.  If successful, the Jetson will be rebooted
 into your just-built image automatically after flashing is complete.
 
+## Automating Unpack and Flash Steps
+
+You can use [this script](https://github.com/OE4T/tegra-demo-distro/blob/master/layers/meta-tegrademo/scripts/oe4t-tegraflash-deploy) if desired to automate the steps associated with unpacking and running the `./doflash.sh` script for tegraflashing.
+
 ## Issues during flashing
 If you run ```sudo ./doflash.sh``` and flashing is started but then it hang in some step like:
 ```
