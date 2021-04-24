@@ -1,6 +1,6 @@
-Jetpack 4.3 content as well as [CUDA host tool support](https://github.com/OE4T/meta-tegra/wiki/L4T-Integration-Issues) is not currently anonymously downloadable from NVIDIA's servers and requires an `NVIDIA_DEVNET_MIRROR` setup with the path to SDK manager downloads.  
+Jetpack 4.3 content as well as [CUDA host tool support before this PR](https://github.com/OE4T/meta-tegra/pull/677) was not anonymously downloadable from NVIDIA's servers and requires an `NVIDIA_DEVNET_MIRROR` setup with the path to SDK manager downloads.  
 
-Attempting to build recipes which require host tool CUDA support will fail with message:
+Attempting to build recipes which require host tool CUDA support will faied with message:
 ```
 ERROR: Nothing PROVIDES 'cuda-binaries-ubuntu1804-native'
 cuda-binaries-ubuntu1804-native was skipped: Recipe requires NVIDIA_DEVNET_MIRROR setup
