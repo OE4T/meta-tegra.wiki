@@ -118,7 +118,8 @@ These are the steps performed by `tegra-sysinstall`:
 
 5. The boot partitions are initialized by `chroot`ing into the just-installed APP partition
    to run `tegra-bootloader-update --initialize` using the BUP payload and
-   `/usr/share/tegra-boot-tools/boot-partitions.conf` configuration file.
+   `/usr/share/tegra-boot-tools/boot-partitions.conf` configuration file from the just-installed
+   rootfs.
 
 Once the above steps are complete, the device can be rebooted, and should boot into
 the 32.5.0-based image.
