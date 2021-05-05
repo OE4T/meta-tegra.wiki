@@ -18,7 +18,8 @@ Possible applications:
   
 This page walks through a basic example of how to do this, using
 tools and scripts that you can modify/adapt as needed. The example
-uses a Jetson-TX2 development kit target.
+uses a Jetson-TX2 development kit target; it has also been tested
+with Xavier and Nano development kits.
 
 # Overview of the process
 
@@ -72,7 +73,7 @@ Linux kernel. The following example uses the latter approach.
   tarball for the rootfs.
 
 * The [sysinstall-upgrader-initramfs](https://github.com/madisongh/test-distro/blob/warrior/layers/meta-testdistro/recipes-upgrader/images/sysinstall-upgrader-initramfs.bb) recipe
-  in the warrior/R32.1-based tree builds a BUP payload containing the kernel and initrd suitable for installing with `nv_update_engine` on a system running an R32.1-based image.
+  in the warrior/R32.1-based tree builds a BUP payload containing the kernel and initrd suitable for installing with `nv_update_engine` on a system running an R32.1-based image. (Note that for platforms using U-Boot, installing the initrd would require a different process.)
 
 * The `core-image-base` image from the warrior/R32.1 tree was used as the starting point for the example.
 
@@ -141,3 +142,8 @@ the 32.5.0-based image.
   the `/usr/share/tegra-sysinstall/partition_table` configuration file in the
   initramfs gets correctly generated from the same flash layout XML file that you are
   using for the *image you are upgrading to*.
+
+* Any power interruption or other event that causes the device to reset or reboot, or
+  otherwise interrupt the reflashing process, will render the device unbootable. Since
+  the process can take several minutes (depending on the specific hardware, size of the
+  image being installed, etc.), use of this process should be managed carefully.
