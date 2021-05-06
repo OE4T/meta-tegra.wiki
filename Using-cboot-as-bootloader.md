@@ -11,7 +11,7 @@ For branches with L4T R32.4.3 and later (`dunfell-l4t-r32.4.3`, `gatesgarth` and
 *Note* that in L4T R32.2.x, cboot has issues if the kernel or the initrd is too large, at least on TX2 platforms,
 causing kernel panics at boot time. With L4T R32.3.1, the kernel size limitation appears to be resolved, but
 if you use a separate initrd (instead of building it into the kernel as an initramfs), there is still a limit
-of just a few megabytes on its size. If you plan to customize your kernel to build in more drivers, rather than
+of just a few megabytes on its size (the relevant definitions (for the TX2) are probably in bootloader/partner/t18x/common/include/soc/t186/tegrabl_sdram_usage.h in the cboot sources). If you plan to customize your kernel to build in more drivers, rather than
 leaving them as loadable modules, or if you need to build more functionality into your initial ram filesystem,
 use R32.3.1 and bundle the initramfs into your kernel.
 
