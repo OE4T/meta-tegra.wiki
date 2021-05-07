@@ -125,6 +125,11 @@ These are the steps performed by `tegra-sysinstall`:
 Once the above steps are complete, the device can be rebooted, and should boot into
 the 32.5.0-based image.
 
+(Please note that the `tegra-sysinstall` scripts were developed to test support for
+secure boot combined with LUKS encrypted filesystems and programming a unique machine
+ID in the odm_reserved fuses, so there are several functions in the scripts that can
+be ignored/skipped for testing the installation process.)
+
 # Things to watch out for
 
 * If the initramfs with the installation tools is too large for cboot to handle properly
