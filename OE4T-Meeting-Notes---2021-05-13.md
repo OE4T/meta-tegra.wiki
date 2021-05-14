@@ -28,7 +28,8 @@ See https://forums.developer.nvidia.com/t/jetson-software-roadmap-for-2h-2021-an
     * CBoot to be replaced by UEFI
     * Trusty to be replaced by OP-TEE 
 
-### Release Engineering/Integration Issues Discussion
+## Release Engineering/Integration Issues Discussion
+
 * See updates on this page at https://github.com/OE4T/meta-tegra/wiki/L4T-Integration-Issues 
 * NVIDIA is requesting additional information about libglvnd and libdrm and motivation behind replacing with open source components.
 
