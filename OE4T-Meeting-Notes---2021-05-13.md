@@ -30,6 +30,7 @@ See https://forums.developer.nvidia.com/t/jetson-software-roadmap-for-2h-2021-an
 
 ### Release Engineering/Integration Issues Discussion
 * See updates on this page at https://github.com/OE4T/meta-tegra/wiki/L4T-Integration-Issues 
+* NVIDIA is requesting additional information about libglvnd and libdrm and motivation behind replacing with open source components.
 
 Meeting Time:
 The next meeting will be June 10th at 9AM MDT: https://teamup.com/event/show/id/46LNB1AeCn35BtzspAq6m8Bwmzhy18 
