@@ -23,7 +23,7 @@ See new meta-tegra-community repository at https://github.com/OE4T/meta-tegra-co
 ## Jetson Roadmap Update
 
 See https://forums.developer.nvidia.com/t/jetson-software-roadmap-for-2h-2021-and-2022/177721 and https://developer.nvidia.com/embedded/develop/roadmap 
-* Jetpack 4.6 will be the last release for Nano, Nano 2GB, Jetson TX2 and Jetson TX2.
+* Jetpack 4.6 will be the last release for Nano, Nano 2GB, Jetson TX1, and Jetson TX2.
 * Jetpack 5.0 preview release Q1-2022 and production 2H-2022
     * CBoot to be replaced by UEFI
     * Trusty to be replaced by OP-TEE 
