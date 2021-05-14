@@ -103,6 +103,12 @@ Linux kernel. The following example uses the latter approach.
 
 9. `tegra-sysinstall` to start the installation process.
 
+This section could be customized for a specific delivery mechanism.  For instance, 
+instead of using wget to download the BUP payload, the package could be delivered through 
+your preferred update mechanism.  If using an A/B update scheme like the one used for 
+`tegrademo-mender` it should be possible to use the filesystem in the new boot partition 
+to host the BUP payload and image content.
+
 ## Installation steps
 
 These are the steps performed by `tegra-sysinstall`:
@@ -152,3 +158,9 @@ be ignored/skipped for testing the installation process.)
   otherwise interrupt the reflashing process, will render the device unbootable. Since
   the process can take several minutes (depending on the specific hardware, size of the
   image being installed, etc.), use of this process should be managed carefully.
+
+
+# Video walkthrough
+
+See the [OE4T May 2021 meeting video](https://youtu.be/8Rc46O9Fyu4) and [notes](https://github.com/OE4T/meta-tegra/wiki/OE4T-Meeting-Notes---2021-05-13)
+for initial discussion and walkthrough of the content discussed here.
