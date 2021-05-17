@@ -1,6 +1,6 @@
 # SPI support on 40 pin header - Jetson Nano devkit
 
-For enabling SPI support for Jetson Nano please use this [patch](https://github.com/OE4T/meta-tegra/files/6452741/0001-nvidia-platform-t210-enable-SPI0-pins-on-40-pin-head.patch.txt). This path cover `Jetson nano` (eMMC and SDcard version) only.
+For enabling SPI support for Jetson Nano please use this [patch](https://github.com/OE4T/meta-tegra/files/6452741/0001-nvidia-platform-t210-enable-SPI0-pins-on-40-pin-head.patch.txt). This patch cover `Jetson nano` (eMMC and SDcard version) only.
 
 SPI devices after adding patch are available on `/dev/spidev0.0` and `/dev/spidev0.1` (as generic spidev devices). You can use `spidev_test` tool and shortcut `MOSI`/`MISO` pins to test if communication is working as expected.
 
