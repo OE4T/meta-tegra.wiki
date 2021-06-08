@@ -164,3 +164,8 @@ be ignored/skipped for testing the installation process.)
 
 See the [OE4T May 2021 meeting video](https://youtu.be/8Rc46O9Fyu4) and [notes](https://github.com/OE4T/meta-tegra/wiki/OE4T-Meeting-Notes---2021-05-13)
 for initial discussion and walkthrough of the content discussed here.
+
+# Testing
+
+* Jetson TX2 - upgrade from [L4T R32.1-based build](https://github.com/madisongh/test-distro/tree/warrior/) to [L4T R32.4.3-based build](https://github.com/BoulderAI/tegra-demo-distro/tree/dunfell-l4t-r32.4.3+ota-components)
+* Jetson TX2 - upgrade from custom Sumo+L4T R28.1-based build to [L4T R32.4.3-based build](https://github.com/BoulderAI/tegra-demo-distro/tree/dunfell-l4t-r32.4.3+ota-components)
