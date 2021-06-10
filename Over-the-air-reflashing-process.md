@@ -57,7 +57,12 @@ Linux kernel. The following example uses the latter approach.
   contents for all of the boot partitions. The stock L4T BUP payload generator does
   **not** include all of the boot partition contents.  [Recent commits into meta-tegra](https://github.com/OE4T/meta-tegra/commit/3e9d2bcedc812ff77a4e93da9cc4b05e1877591c)
   include patches for the generator to include the missing pieces for TX2 and Xavier
-  platforms.
+  platforms. **Update 10 Jun 2021:** The additions to the BUP payload turned out to be
+  incompatible with the stock L4T `nv_upgrade_engine` bootloader update program on the
+  TX2 and were reworked [here](https://github.com/OE4T/meta-tegra/commit/ab3f5bc5b178762245469dbc90ba9312bc06f369)
+  to create an alternate payload that contains the full complement of boot partitions
+  for TX2-based platforms.
+  
   
 * The `tegra-sysinstall` script expects the new rootfs image to be in tarball form,
   and does not perform any authentication or sanity checking on the image, so it is
