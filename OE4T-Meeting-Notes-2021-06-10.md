@@ -44,5 +44,5 @@ https://youtu.be/qGXTvvsG3Ww
       * tegra-sysinstall should repartition flash, immediately write a bootloader payload, maybe not the final one but one capable of recovery.
       * Write artifacts some place where they persist across reboot.  Then proceed with rebooting filesystems, rootfs in place, final bootloader in place.
     * Dan and Atharva will work to define some ideas for OTA recovery for the next month’s meeting.
-# Meeting Time:
+# Next Meeting:
 The next meeting will be July 8th at 9AM MDT: https://teamup.com/event/show/id/pus6eH33R7WkF32Kjm5DHFoTRF9GLP 
