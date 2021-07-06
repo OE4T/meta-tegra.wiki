@@ -158,6 +158,22 @@ You can also create an SDcard image file that can later be written to one or mor
 
 The resulting file will be quite large, and writing the image can take a long time.
 
+### SPI flash on SDcard-based kits
+
+The SDcard-based development kits store some (in some cases, all) of the bootloader
+content on a SPI flash device on the Jetson module. You must ensure that the bootloader content 
+in this flash device is compatible with the layout on the SDcard you create, since the
+early-stage boot data is programmed with the locations/sizes of SDcard-resident partitions,
+and cannot read the GPT partition table at runtime. To do this, you must perform a USB flash
+to program the SPI flash **at least once** on you development kit, by following the
+steps in the next section.
+
+Once the SPI flash has been programmed correctly, you should be able to update just
+by writing new SDcard images unless you make changes in your build that affect one
+of the boot-related partitions residing in the SPI flash, or change the flash layout
+XML in a way that alters the location/size of one of the SDcard-resident boot partitions
+(if there are any).
+
 ## Flashing the Jetson
 
 Once everything is set up, use the `doflash.sh` script to program the Jetson:
@@ -166,6 +182,13 @@ Once everything is set up, use the `doflash.sh` script to program the Jetson:
 
 Remember to use `sudo` to invoke the script, if needed.  If successful, the Jetson will be rebooted
 into your just-built image automatically after flashing is complete.
+
+For SDcard-based development kits, you can program *just* the boot partitions in the SPI flash with:
+
+    $ ./doflash.sh --spi-only
+
+You should insert your programmed SDcard in the slot on the Jetson before performing this step, so
+when the Jetson reboots after the flashing process completes, it will boot into your image.
 
 ## Automating Unpack and Flash Steps
 
