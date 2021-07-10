@@ -1,7 +1,7 @@
 # Video:
 https://youtu.be/yv1rvt0Kgzo 
 # Attendees: 
-6
+8
 
 # Topics
 ## Jetpack 4.6 EA
