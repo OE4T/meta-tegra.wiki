@@ -27,7 +27,7 @@ https://youtu.be/yv1rvt0Kgzo
  * Planning to keep both in [tegra-test-distro](https://github.com/madisongh/tegra-test-distro) for the time being.  Meta-tegra support layer in tegra-demo-distro could migrate out to the [community repo](https://github.com/OE4T/meta-tegra-community).  Looking for people to support bringing it into tegra-demo-distro or the community meta layer.
  * Discussed a rescue mode option to recover both partitions, and how to use this partition as Nvidia intended.  We are not sure how to force the system to boot into that mode.  NVIDIA has partitions reserved for this, but haven’t documented how to use it yet.  This may be clarified with the Jetpack 4.6 release, and we should possibly revisit afterward.
  * Discussed questions about tegra-bootinfo and how this is setup through initramfs.
-## glibc compatibility.
+## glibc compatibility
  * See slack thread at https://oe4t.slack.com/archives/C01BTRXHGQ5/p1624383216192400
  * We didn’t cover this month but will include this in the agenda for next month.
 # Next Meeting:
