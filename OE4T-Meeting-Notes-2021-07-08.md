@@ -15,15 +15,15 @@ https://youtu.be/yv1rvt0Kgzo
 * In hindsight, nano mender tegra integration probably shouldn’t have changed the uboot environment size.  We may not need to or be able to solve cross upgrade problems generically but could give documentation, warning messages/error messages.
 ## swupdate and RAUC integration into test distro
  * [RAUC Integration Notes](https://github.com/madisongh/tegra-test-distro/wiki/RAUC-integration-notes)
- ** Makes use of kernel features we don’t have turned on by default
- ** Makes use of kernel crypto features which don't work with Nvidia kernel.  Needed to turn off sha256 support.
- ** Doesn’t do direct download into an alternate partition.
- ** Matt has demonstrated hawkbit support.
+    * Makes use of kernel features we don’t have turned on by default
+    * Makes use of kernel crypto features which don't work with Nvidia kernel.  Needed to turn off sha256 support.
+    * Doesn’t do direct download into an alternate partition.
+    * Matt has demonstrated hawkbit support.
  * [swupdate Integration Notes](https://github.com/madisongh/tegra-test-distro/wiki/swupdate-integration-notes)
- ** Very lightweight, very configurable.  Designed for very small systems, possibly very complex systems.
- ** Support direct streaming into partitions.
- ** Matt Demonstrated hawkbit support.  Required patches for cboot integration to support Hawkbit.
- ** Signing was very straightforward and easy to implement, very fast to sign, smaller payloads for signing.
+    * Very lightweight, very configurable.  Designed for very small systems, possibly very complex systems.
+    * Support direct streaming into partitions.
+    * Matt Demonstrated hawkbit support.  Required patches for cboot integration to support Hawkbit.
+    * Signing was very straightforward and easy to implement, very fast to sign, smaller payloads for signing.
  * Planning to keep both in [tegra-test-distro](https://github.com/madisongh/tegra-test-distro) for the time being.  Meta-tegra support layer in tegra-demo-distro could migrate out to the [community repo](https://github.com/OE4T/meta-tegra-community).  Looking for people to support bringing it into tegra-demo-distro or the community meta layer.
  * Discussed a rescue mode option to recover both partitions, and how to use this partition as Nvidia intended.  We are not sure how to force the system to boot into that mode.  NVIDIA has partitions reserved for this, but haven’t documented how to use it yet.  This may be clarified with the Jetpack 4.6 release, and we should possibly revisit afterward.
  * Discussed questions about tegra-bootinfo and how this is setup through initramfs.
