@@ -174,3 +174,4 @@ for initial discussion and walkthrough of the content discussed here.
 
 * Jetson TX2 - upgrade from [L4T R32.1-based build](https://github.com/madisongh/test-distro/tree/warrior/) to [L4T R32.4.3-based build](https://github.com/BoulderAI/tegra-demo-distro/tree/dunfell-l4t-r32.4.3+ota-components)
 * Jetson TX2 - upgrade from custom Sumo+L4T R28.1-based (U-Boot) build to [L4T R32.4.3-based build](https://github.com/BoulderAI/tegra-demo-distro/tree/dunfell-l4t-r32.4.3+ota-components)
+* Jetson TX2 - upgrade from [L4T R32.1-based build](https://github.com/madisongh/test-distro/tree/warrior/) to [L4T R32.4.3-based build](https://github.com/OE4T/tegra-demo-distro/tree/dunfell-l4t-r32.4.3)
