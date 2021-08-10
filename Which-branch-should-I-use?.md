@@ -1,17 +1,18 @@
 # Currently maintained branches #
 
-Last update: 15 Jul 2021
+Last update: 01 Aug 2021
 
 Branches are named for the OE-Core branch name each one tracks.
 
 Active branches:
 * **master** - never stable, [L4T R32.5.2/JetPack 4.5.1](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.5.2-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 * **hardknott** - [L4T R32.5.2/JetPack 4.5.1](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.5.2-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
+* **dunfell** - [L4T R32.6.1/JetPack 4.6](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.6.1-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 * **dunfell-l4t-r32.5.0** - [L4T R32.5.2/JetPack 4.5.1](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.5.2-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 * **dunfell-l4t-r32.4.3** - [L4T R32.4.3/JetPack 4.4](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.4.3-Notes) for TX1/TX2/Xavier/Xavier-NX/Nano
-* **dunfell** - [L4T R32.3.1/JetPack 4.3](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.3.1-Notes) for TX1/TX2/Xavier/Nano
 
 Deprecated branches that may receive less attention:
+* **dunfell-l4t-r32.3.1** - [L4T R32.3.1/JetPack 4.3](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.3.1-Notes) for TX1/TX2/Xavier/Nano
 * **gatesgarth** - [L4T R32.4.4/JetPack 4.4.1](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.4.4-Notes) for TX1/TX2/Xavier/Xavier-NX/Nano/Nano-2GB
 
 Older branches, no longer actively maintained:
