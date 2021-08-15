@@ -1,5 +1,7 @@
 # Video:
 https://youtu.be/gFC0Unmc8lc 
+ * Unfortunately this one has audio issues didn't include audio capture for attendees.
+
 # Attendees: 
 11
 
