@@ -176,3 +176,9 @@ for initial discussion and walkthrough of the content discussed here.
 to [L4T R32.4.3-based build](https://github.com/OE4T/tegra-demo-distro/tree/dunfell-l4t-r32.4.3)
 * Jetson TX2 - upgrade from custom Sumo+L4T R28.1-based (U-Boot) build to 
 [L4T R32.4.3-based build](https://github.com/OE4T/tegra-demo-distro/tree/dunfell-l4t-r32.4.3)
+
+# Mender Integration
+
+Here are the patches for adding basic [Mender integration with OTA Reflashing Process](https://drive.google.com/drive/folders/1Wr84SaTgTy9B9l7tpnCzSPy_Vy-9sLzc?usp=sharing).
+Thanks to Arnstein Kleven's initial scripts for doing this and input on reflashing process.
+High-level overview for the upgrade process is highlighted  here - [Reflashing OTA Mender](https://drive.google.com/file/d/1OT3DwRKbI709g5f0kOynbSM-160UfqIS/view?usp=sharing).
