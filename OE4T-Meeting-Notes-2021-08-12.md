@@ -44,7 +44,7 @@ https://youtu.be/gFC0Unmc8lc
 * Tried on NX and Nano.
 * Haven’t tried with secureboot yet, will look at that next.
 * Currently using 32.4.3, queued up to move to 32.5.2
-** See related comment at [this post](https://github.com/OE4T/meta-tegra/discussions/798#discussioncomment-1359159) shared later.
+* See related comment at [this post](https://github.com/OE4T/meta-tegra/discussions/798#discussioncomment-1359159) shared later.
 
 ## Reflashing OTA using Mender
 * Have deployed successfully in production deployment for Jetpack 3.3 to 4.4.  Check in with Atharva on slack if you would like to collaborate on further improvements/productization.
