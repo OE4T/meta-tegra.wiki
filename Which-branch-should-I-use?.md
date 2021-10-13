@@ -25,7 +25,7 @@ Older branches, no longer actively maintained:
 * **thud-l4t-r28.3** - L4T R28.3 for TX1/TX2, L4T R21.7 for TK1
 * **thud-l4t-r32.1** - L4T R32.1 for TX1/TX2, L4T R21.7 for TK1 (not fully tested)
 * **thud-l4t-r32.3.1** - L4T R32.3.1/JetPack 4.3 for TX1/TX2/Xavier/Nano (not fully tested)
-* **sumo** - L4T R28.2.1 for TX1 and TX2, L4T R21.7 for TK1
+* **sumo** - L4T R28.4.0 for TX1 and TX2, L4T R21.7 for TK1
 * **rocko** - L4T R28.1 for TX1 and TX2, L4T R21.6 for TK1
     * **rocko-l4t-r28.2** - updates TX1 and TX2 to L4T R28.2.1, TK1 to L4T R21.7
 * **pyro** - L4T R24.2.1 for TX1, R27.1 for TX2
