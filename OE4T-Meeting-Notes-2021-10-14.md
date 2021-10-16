@@ -25,7 +25,7 @@ https://youtu.be/hJKyizHBBKI
 # TensorRT included from source
 * See https://github.com/OE4T/meta-tegra/pull/799
 * If you just need what NVIDIA packages, using the prebuilt is fine.  Will use the default prebuilt binary until we have clear evidence going from source would be a better approach.
-** Have noticed in the past that building a component from source gave different results from prebuilt.  Some concern that the prebuilt components might be built with different settings, etc.
+  * Have noticed in the past that building a component from source gave different results from prebuilt.  Some concern that the prebuilt components might be built with different settings, etc.
 # Triton Inference Server
 * New feature on Jetpack 4.6.  Recent presentation from NVIDIA recommended using Triton because it’s frontend and backend.  Using TensorRT behind the scenes.
 * Ridgerun may be able to provide the implementation.  Already starting work for one customer.  Will have an update by the next meeting.
