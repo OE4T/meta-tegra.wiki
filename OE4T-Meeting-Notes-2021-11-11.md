@@ -14,7 +14,7 @@ https://youtu.be/hr4B7H4rnfQ
   * It’s not currently possible to use Deepstream 6 in master.  Deepstream 6.0 has libraries linked against OpenSSL 1.1.1.  OE core master updated to version 3, which is not backward compatible.
     * Have deleted deepstream recipes in master, and opened an issue to track at https://github.com/OE4T/meta-tegra/issues/845
     * May be able to address with a new recipe for openssl 1.1.1 which can be built/installed alongside openssl3.  This may be the only way to address, unless NVIDIA updates (other than running in docker).
-  * Master will become Kirkstone, will have potential compatibility issues between now and Kirkstone release for any issues like Open SSL versions. We need to be prepared to support for several years to support existing hardware, since L4T r 32.4 will be the last release for these platforms.
+  * Master will become Kirkstone, will have potential compatibility issues between now and Kirkstone release for any issues like Open SSL versions. We need to be prepared to support for several years to support existing hardware, since L4T r 32.6 will be the last release for these platforms.
   * Triton inference server dependencies - don’t impact builds on dunfell or honister, do impact master due to dependency tracking.  Triton inference server SDK, Rivermax SDK dependencies.  Need recipe for Triton inference server and Rivermax in order to add to master.
   * Deepstream 6 and Triton support may be ultimately migrated to meta-tegra-community since they aren’t part of the base BSP.
 * CI/CD setups and docker builds
