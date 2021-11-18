@@ -24,7 +24,7 @@ https://youtu.be/hr4B7H4rnfQ
     * See docker support scripts at https://github.com/mandraga/tegra-demo-distro/tree/sumo-l4t-r28.4.0
   * One member is using gitlab, pipelines with builds on check in.  Not doing CD but have CI pipelines.  Some testing on edge compute platforms.
   * Brief discussion of state of qemu emulation, not currently possible to simulate enough in qemu to make this useful for CI automated testing.
-  * Matt uses spot instances in AWS and https://github.com/madisongh/autobuilder to run all builds, based off [buildbot](https://buildbot.net/).  Shared state and downloads are mirrored in S3, special S3 fetcher which replaces standard one in OE core.  This allows you to share connections to AWS, speeds things up considerably.  Not typically using containers for builds, containers are only used to reproduce older builds.
+  * Matt uses spot instances in AWS and https://github.com/madisongh/autobuilder to run all builds, based off [buildbot](https://buildbot.net/).  Shared state and downloads are mirrored in S3, special S3 fetcher which replaces standard one in OE core.  This allows you to share connections to AWS, speeds things up considerably.  See more detail in [this page](https://github.com/madisongh/tegra-test-distro/wiki/Using-AWS-S3-for-sstate-and-downloads-mirrors). Not typically using containers for builds, containers are only used to reproduce older builds.
   * Brief discussion about [LAVA](https://www.lavasoftware.org/). Meant for hardware testing.  Central server controlling devices, distributed notes connected to hardware.  May be useful for coordinating groups of hardware devices for testing.
 * Licensing on libnvidia-container
   * See [this github issue](https://github.com/NVIDIA/libnvidia-container/issues/145)
