@@ -40,7 +40,7 @@ As an example, the following guide walks you through reconfiguring pin A9 from i
         > /tmp/new.cfg
     ```
     If it throws errors, it might be [related to this](https://forums.developer.nvidia.com/t/pinmux-dts2cfg-py-errors-with-default-pinmux/185782).
-1. Add a patch in `meta-viewpointsystem/recipes-bsp/tegra-binaries/` reflecting the pin settings in your `/tmp/new.cfg` created above.
+1. Add a patch in your distro layer reflecting the pin settings in your `/tmp/new.cfg` created above.
 
 
 ## Controlling/reading the pin state from userspace
