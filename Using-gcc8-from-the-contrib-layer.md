@@ -1,3 +1,11 @@
+**Update 16-Dec-2021:** The master branch has support for restricting the use of the
+older gcc toolchain *just* for CUDA compilations, and the meta-tegra main layer includes
+the recipes to support this. You no longer need to use an older toolchain for building
+everything, and the recipes for the older toolchains have been dropped from
+the contrib layer.  See [#867](https://github.com/OE4T/meta-tegra/pull/867) for more information.
+
+# For honister and earlier branches
+
 With the JetPack 4.4 Developer Preview release (L4T R32.4.2), NVIDIA updated CUDA support
 for the Jetson platforms to CUDA 10.2, which is compatible with GCC 8. On the `dunfell-l4t-r32.4.2`
 and `master` branches, the `contrib` layer in this repository has been updated to include recipes
