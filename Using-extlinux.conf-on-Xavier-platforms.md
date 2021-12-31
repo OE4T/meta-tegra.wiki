@@ -45,7 +45,7 @@ to the file.
 
 By default, the `cboot-extlinux` recipe installs the default kernel image and initrd
 (if configured to be separate from the kernel), but not the device tree, to align
-with the default stock L4T setup. Set `UBOOT_EXTLINUX_FDT = "/boot/${DTBFILE}" in
+with the default stock L4T setup. Set `UBOOT_EXTLINUX_FDT = "/boot/${DTBFILE}"` in
 either a bbappend or in your `local.conf` to include the device tree.
 
 # Incompatible with A/B redundancy
