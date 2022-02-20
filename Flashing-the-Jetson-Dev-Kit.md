@@ -74,6 +74,12 @@ With these settings in place, the resulting `tegraflash` package supports flashi
 the on-board eMMC, moving the kernel, device tree, and rootfs on the SDcard. Note that this is *only* supported
 for the Jetson AGX Xavier, and that SDcard booting *does not* support the bootloader redundancy features.
 
+With this configuration, there will be two scripts in the `tegraflash` package: `dosdcard.sh` for writing the
+SDcard, and `doflash.sh` for flashing the bootloader partitions to the eMMC.  Run the `dosdcard.sh` script to
+format and write the SDcard on your development host, insert the SDcard into the slot on the AGX Xavier dev kit,
+then use the `doflash.sh` to flash the bootloader partitions. (Unlike for Xavier NX devices, you *must* perform
+these steps separately.)
+
 ## Unpacking the tegraflash package
 
 To flash your Jetson, or create an SDcard image, create an empty directory and use the `tar` command to
