@@ -32,8 +32,11 @@ Tegra-specific patches are required.
 
 The `--use-egldevice` option gets added to the command line when starting Weston to activate this support.
 
+Note that support for the EGLStream backend was dropped in Weston 10 in favor of using GBM. We supply a backend for `libgbm` that uses
+NVIDIA's `libnvgbm.so` manage GBM objects, and we still patch Weston support the EGLStream protocol for Wayland clients.
+
 ## XWayland
-XWayland appears to work.  For OpenGL (libGLX) applications on XWayland, include `libgl-mesa` in the image.
+XWayland appears to work, but hardware-accelerated OpenGL (through the `libGLX_nvidia` provider) is _not_ available.
 
 ## Testing
 The following tests are performed:
@@ -41,3 +44,4 @@ The following tests are performed:
 2. Verify that weston starts at boot time.
 3. Verify that weston sample programs, such as `weston-simple-egl`, display appropriate output.
 4. Verify that the `nveglglessink` gstreamer plugin works with the `winsys=wayland` parameter by running a gstreamer pipeline to display an H.264 video. Note that the `DISPLAY` environment variable must not be set, per the NVIDIA documentation.
+5. Verify that the `l4t-graphics-demos` applications work.
