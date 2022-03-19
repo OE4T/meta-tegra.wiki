@@ -29,9 +29,9 @@ https://youtu.be/T0heKWFsNao
   * Tim will look into whether there’s already a community repo for RAUC.
   * Could move to meta-tegra-community if someone wants to take it on.
 * Secureboot plus LUKS encryption questions
-  * See related thread at https://forums.developer.nvidia.com/t/postmortem-jetson-xavier-agx-will-not-get-past-boot-rom-after-burning-pkc-sbk-kek256/208426
-  * Bricked a board, challenges on a devkit
-  * Have on Debian 11, so maybe the binaries are broken
+  * See related thread at https://forums.developer.nvidia.com/t/postmortem-jetson-xavier-agx-will-not-get-past-boot-rom-after-burning-pkc-sbk-kek256/208426 and scripts at https://github.com/moto-timo/secureboot-tegra
+  * Bricked a board, challenges working with an AGX Xavier devkit
+  * Originally used on Debian 11, so maybe the binaries are broken and only work on Ubuntu.
   * Created a 3K RSA key and not a 2K which may also be an issue
   * Brick the system because you write into spaces where there are items NVIDIA hasn’t disclosed or else the boot ROM doesn’t work.
   * Historically secureboot has been a problem.  Suggestion when starting with a new module and for handling discrepancies and release issues between modules: generate the fuse package with the keys but not with the product mode fuse burned.  If possible to flash and boot it with binaries which have been signed and encrypted, then boot up and look at fuse values published in sysfs.  Then from Linux set the production level fuse.  Matt hasn’t run into the problem described in the thread before, but also hasn’t tried AGX Xavier.
