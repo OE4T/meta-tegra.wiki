@@ -51,7 +51,7 @@ https://youtu.be/T0heKWFsNao
   * Ping Ilies about stuff he’s done with Clara AGX which use both onboard GPU plus discrete GPU.  Not x86 but some things he needs to do to build things for both discrete GPU and CUDA.
   * Don’t want to pull in anything not tegra applicable in meta-tegra, but should be able to reuse some of the stuff we’ve got and maybe some of the work from 2017.
 * Jetpack 5
-  * No notification of new early access drop (just the BSP).
+  * No notification of new early access drop (Only EA releses thus far have been related to the BSP).
 * Kirkstone
   * Upstream python has move to wheels, deprecated distutils, deprecated setup.py install.  Removed everything used in openembedded and yocto project.  PEP517 is something important to look at.  “The world is changing dramatically”
   * Override syntax changes
