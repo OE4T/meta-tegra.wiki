@@ -45,3 +45,24 @@ The following tests are performed:
 3. Verify that weston sample programs, such as `weston-simple-egl`, display appropriate output.
 4. Verify that the `nveglglessink` gstreamer plugin works with the `winsys=wayland` parameter by running a gstreamer pipeline to display an H.264 video. Note that the `DISPLAY` environment variable must not be set, per the NVIDIA documentation.
 5. Verify that the `l4t-graphics-demos` applications work.
+
+## Troubleshooting
+
+The following commands work on a Jetson TX2 and probably others:
+
+### Turn off HDMI:
+```
+echo -1 > /sys/kernel/debug/tegra_hdmi/hotplug
+echo 4 > /sys/class/graphics/fb0/blank
+```
+([Source](https://gist.github.com/tstellanova/818a0d4533406b519df4#turn-off-hdmi))
+
+### Turn on HDMI:
+```
+echo 1 > /sys/kernel/debug/tegra_hdmi/hotplug
+echo 0 > /sys/class/graphics/fb0/blank
+```
+([Source](https://gist.github.com/tstellanova/818a0d4533406b519df4#turn-on-hdmi))
+
+### Reading HDMI connection state:
+`/sys/devices/virtual/switch/hdmi/state` is `0` when disconnected and `1` when connected. ([Source](https://forums.developer.nvidia.com/t/tx2i-tegra-udrm-hdmi-connection-status/110612/2))
