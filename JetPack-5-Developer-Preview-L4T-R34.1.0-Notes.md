@@ -12,7 +12,7 @@ Currently only Jetson AGX Xavier and Xavier NX modules/development kits are supp
 * Recipe for UEFI bootloader.
 * Recipe for OPTEE secure OS.
 * Update recipes for building gstreamer plugins from source (currently masked)
-* Only X11 support has been tested.  Need testing/updates for Wayland/Weston support.
+* Container support has not been tested.
 * Mender integration needs to be reworked for UEFI.
 * Orin support.
 * Testing.
