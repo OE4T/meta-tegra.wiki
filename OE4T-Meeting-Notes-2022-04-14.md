@@ -13,8 +13,8 @@ https://youtu.be/TWQEC_LeeW8
   * Still need to get orin MACHINE definitions in place.
   * Have a sato image up and running, have a weston image up and running.
   * Have a dedicated slack channel at https://oe4t.slack.com/archives/C03AEG2PD7H/p1649521822950479
-  * Prebuilt gstreamer plugins are working with 1.2.0 gstreamer.  Can’t build from sources yet due to other new APIs which are binary only libraries, don’t ship headers for those.
-    * Haven’t tried nvcompositor yet.
+  * Prebuilt gstreamer plugins are working with 1.20 gstreamer.  Can’t build from sources yet due to other new APIs which are binary only libraries, don’t ship headers for those.
+    * Haven’t tried nvcompositor yet. (Update: looks like that plugin has been removed altogether.)
   * Bootloader change to switch to UEFI.
     * Have sources and a recipe for building.  Default to using prebuilt copy but can build from source if desired
   * Secure OS
@@ -26,7 +26,7 @@ https://youtu.be/TWQEC_LeeW8
   * Still support bootloader update package mechanism in jetpack 5.  Interactions of bootloader to kernel - will they stick to device tree, switch to ACPI, how to retain state (presumably UEFI boot variables).  Lots of questions around these which only NVIDIA will answer for us.  No secure boot support yet.  For xavier will need to maintain some compatibility.  Orin potentially will be very different.  Got rid of tegra DRM mechanism, new mechanism for Orin.  Not sure if this is more closely aligned with discrete GPU.  Look at L43 34.1.0 documentation regarding weston documentation, specifically call out different drivers for Xavier vs Orin.  Matt is looking at swupdate going forward, 
    * Are they going to release Xavier modules which won’t be usable with Jetpack 4.x and if so when?
    * Some discussion in NVIDIA meetings regarding a plan to continue to support on existing hardware with new releases of Jetpack 4.x.  Made a comment about being able to move to newer kernels on Jetpack 4.x releases.  Would be good to get more clarification on the plan for Jetpack 4.x releases going forward, including kernel upgrades.
-  * Matt will post something about missing library header files.
+  * Matt's dev forum post about missing library header files is [here](https://forums.developer.nvidia.com/t/jetpack-5-missing-headers-when-building-gstreamer-plugins-from-source/211371)
   * Haven’t looked at container support yet on Jetpack 5, needs to be on the todo list.
 * CI-Testing strategies
   * One person using https://robotframework.org/ - built on Python and easy to customize, works with buildbot
