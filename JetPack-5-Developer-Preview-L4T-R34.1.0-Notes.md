@@ -1,4 +1,4 @@
-Last update: 09 Apr 2022
+Last update: 18 Apr 2022
 
 The `wip-jetpack-5-dp` branch contains recipes for content from the JetPack 5.0 Developer Preview (L4T R34.1.0).
 
@@ -9,10 +9,9 @@ Currently only Jetson AGX Xavier and Xavier NX modules/development kits are supp
 
 # To-do list
 
-* Recipe for UEFI bootloader.
 * Recipe for OPTEE secure OS.
-* Update recipes for building gstreamer plugins from source (currently masked)
-* Container support has not been tested.
+* Support for NVIDIA's SEI metadata additions to the nvvideo4linux2 gstreamer plugin is built due to a [missing header file](https://forums.developer.nvidia.com/t/jetpack-5-missing-headers-when-building-gstreamer-plugins-from-source/211371).
+* Container support recipes have been updated, but support for the new limited-passthrough container mechanism still needs to be worked out.
 * Mender integration needs to be reworked for UEFI.
 * Orin support.
-* Testing.
+* Testing, testing, testing.
