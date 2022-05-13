@@ -14,4 +14,4 @@ Currently only Jetson AGX Xavier and Xavier NX modules/development kits are supp
 * Container support recipes have been updated, but support for the new limited-passthrough container mechanism still needs to be worked out.
 * Mender integration needs to be reworked for UEFI.
 * Orin support.
-* Testing, testing, testing.
+* Testing, testing, testing.  See [this sheet](https://docs.google.com/spreadsheets/d/1EWG5QZvtWdk74gz48D4xCbegK-bsqMFJ8XOsyGdUUeI/edit#gid=1112999973) and the "Jetpack 5.0-DP L4T R34.1.0" tab for test status.
