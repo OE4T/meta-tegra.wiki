@@ -1,11 +1,11 @@
 # Currently maintained branches #
 
-Last update: 20 Apr 2022
+Last update: 22 May 2022
 
 Branches are named for the OE-Core branch name each one tracks.
 
 Active branches:
-* **master** - never stable, [L4T R32.7.1/JetPack 4.6.1](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.1-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
+* **master** - never stable, [L4T R32.7.2/JetPack 4.6.2](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.2-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 * **kirkstone** - [L4T R32.7.1/JetPack 4.6.1](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.1-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 * **honister** - [L4T R32.6.1/JetPack 4.6](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.6.1-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 * **dunfell** - [L4T R32.7.1/JetPack 4.6.1](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.1-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
