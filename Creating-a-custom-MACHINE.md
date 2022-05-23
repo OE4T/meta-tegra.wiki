@@ -48,7 +48,7 @@ PREFERRED_PROVIDER_virtual/bootloader = "cboot-prebuilt"
 ```
 This would override the bootloader settings in the default `jetson-tx2` configuration to use cboot instead of U-Boot, but otherwise reuse all of the MACHINE-specific packages, files, and settings for the `jetson-tx2` MACHINE in `meta-tegra`.
 
-For Jetson Xavier NX based machine types - `jetson-xavier-nx-*`, the `conf/machine/custom-machine.conf` would look like this:
+For Jetson Xavier NX based machine types - `jetson-xavier-nx-devkit` and `jetson-xavier-nx-devkit-emmc`, the `conf/machine/custom-machine.conf` would look like this:
 ```
 require conf/machine/jetson-xavier-nx-devkit-emmc.conf
 MACHINEOVERRIDES = "cuda:tegra:tegra194:xavier-nx:jetson-xavier-nx-devkit-emmc:${MACHINE}"
