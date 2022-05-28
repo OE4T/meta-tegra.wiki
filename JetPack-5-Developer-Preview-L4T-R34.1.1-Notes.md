@@ -1,6 +1,6 @@
-Last update: 22 May 2022
+Last update: 28 May 2022
 
-The `wip-jetpack-5-dp` branch contains recipes for content from the JetPack 5.0 Developer Preview (L4T R34.1.0).
+The `wip-jetpack-5-dp` branch contains recipes for content from the JetPack 5.0.1 Developer Preview (L4T R34.1.1).
 
 **NOTE:** This is work in progress and not stable. Do **not** use for production.
 
