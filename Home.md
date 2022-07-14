@@ -1,5 +1,10 @@
 Welcome! Here you'll find some useful pages and notes on using the meta-tegra layer in your project. See the linked pages to have a look around!  You may want to start with [this page](https://github.com/madisongh/meta-tegra/wiki/Which-branch-should-I-use%3F) for information on which branches support which platforms and L4T releases.
 
-To join the OE4T slack channel, use [this link](https://join.slack.com/t/oe4t/shared_invite/zt-mjae65cg-xc7bDpmKpbeTMumekGIlvw).
+For real-time communication, the OE4T project uses https://gitter.im/OE4T/community
+ * See apps at https://gitter.im/apps
+ * Also available over IRC - see https://gitlab.com/gitterHQ/irc-bridge/-/wikis/Client-configuration for client configuration details
+ * See the channel at https://gitter.im/OE4T/jetpack-5-developer-preview dedicated to the Jetpack 5 developer preview.
+
+For historical archive of the OE4T slack channel, use [this link](https://join.slack.com/t/oe4t/shared_invite/zt-mjae65cg-xc7bDpmKpbeTMumekGIlvw) to access or join.  This discussion is now read only.
 
 See the thread at https://github.com/OE4T/meta-tegra/discussions/515 for monthly meeting schedules.
