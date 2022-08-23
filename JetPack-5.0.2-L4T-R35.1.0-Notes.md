@@ -28,6 +28,12 @@ The **only** Jetson modules supported in this release (and future releases) are:
 * Improved support for Wayland/Weston via the EGL-GBM backend interface.
 * Container support now defaults to a smaller set of libraries passed through from the host to the container.
 
+### Kernel changes
+Besides the upgrade to the Linux 5.10 LTS kernel as a base, the new default kernel configuration for Jetson devices
+builds far more features and drivers as modules, rather than building them into the kernel itself. If you have recipes
+that depend on specific kernel features/drivers, you may need to add `RRECOMMENDS` settings to ensure that the
+necessary modules get installed into your rootfs image.
+
 ## JetPack changes
 
 * CUDA updated to 11.4.
