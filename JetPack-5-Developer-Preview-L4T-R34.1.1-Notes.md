@@ -1,8 +1,9 @@
-Last update: 28 May 2022
+Last update: 23 Aug 2022
 
 The `wip-jetpack-5-dp` branch contains recipes for content from the JetPack 5.0.1 Developer Preview (L4T R34.1.1).
 
-**NOTE:** This is work in progress and not stable. Do **not** use for production.
+**NOTE:** With the GA release of JetPack 5.0.2, this is branch should no longer be used, and will be deleted.  Please use the
+`wip-jetpack-5-ga` branch for JetPack 5.0.2 testing.
 
 # Machines supported
 Jetson AGX Xavier and Xavier NX modules/development kits are supported. AGX Orin dev kit support is present, but check the NVIDIA documentation on restrictions and limitations (e.g., no secure boot support).
