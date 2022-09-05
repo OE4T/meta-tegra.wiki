@@ -1,12 +1,13 @@
-As of 23 Aug 2022, the `wip-jetpack-5-ga` branch is under active development for merging support for this version of JetPack/L4T into master. Please use the [jetpack-5-test](https://gitter.im/OE4T/jetpack-5-test) channel for discussions, and to help with validating the integration.
+As of 05 Sep 2022, the `master` branch supports Jetson Linux R35.1.0 and JetPack 5.0.2 GA. 
 
+Please note that the official name for the BSP from NVIDIA is **Jetson Linux**, instead of Linux for Tegra.  We'll continue to use "L4T" as an abbreviation.
 
 # Changes from L4T R32.7.2/JetPack 4.6.2
 
 This is a major update to L4T and JetPack which adds support for the Jetson AGX Orin modules and _removes_ support for **all other** Jetson modules except for the Jetson AGX Xavier and Jetson Xavier NX series.
 
 NVIDIA documentation:
-* [L4T R35.1.0 page](https://developer.nvidia.com/embedded/jetson-linux-r351)
+* [Jetson Linux R35.1.0 page](https://developer.nvidia.com/embedded/jetson-linux-r351)
 * [JetPack 5.0.2 page](https://developer.nvidia.com/embedded/jetpack-sdk-502)
 
 ## Machine changes
@@ -16,7 +17,11 @@ The **only** Jetson modules supported in this release (and future releases) are:
 * Jetson AGX Xavier series
 * Jetson Xavier NX series
 
+We also have a machine configuration for the Clara AGX development kit.
+
 ## BSP changes
+
+This is a **major** update to the BSP and is not compatible with the R32.x series of releases.
 
 * The `cboot` bootloader has been replaced by UEFI. You can use either NVIDIA's prebuilt copy, or build it from source.
 * The device tree plugin manager, which was a `cboot` feature, is no longer supported.  To dynamically modify the device tree (e.g., for camera configuration), you must configure a device tree overlay instead.
@@ -32,7 +37,8 @@ The **only** Jetson modules supported in this release (and future releases) are:
 Besides the upgrade to the Linux 5.10 LTS kernel as a base, the new default kernel configuration for Jetson devices
 builds far more features and drivers as modules, rather than building them into the kernel itself. If you have recipes
 that depend on specific kernel features/drivers, you may need to add `RRECOMMENDS` settings to ensure that the
-necessary modules get installed into your rootfs image.
+necessary modules get installed into your rootfs image.  The kernel configuration in the layer diverges slightly from the stock
+Jetson Linux configuration by building in a small number of drivers, rather than leaving them as modules.
 
 ## JetPack changes
 
@@ -43,3 +49,6 @@ necessary modules get installed into your rootfs image.
 ## DeepStream SDK
 
 As of this writing, an updated version of the DeepStream SDK that supports JetPack 5.0.2 has not yet been released.
+
+# Known Issues
+There are some known issues with the JetPack 5 integration.  See [this issues list](https://github.com/OE4T/meta-tegra/issues?q=is%3Aissue+is%3Aopen+milestone%3A%22JetPack+5%22) for the current status.  Any help with resolving these issues would be appreciated!
