@@ -52,3 +52,5 @@ As of this writing, an updated version of the DeepStream SDK that supports JetPa
 
 # Known Issues
 There are some known issues with the JetPack 5 integration.  See [this issues list](https://github.com/OE4T/meta-tegra/issues?q=is%3Aissue+is%3Aopen+milestone%3A%22JetPack+5%22) for the current status.  Any help with resolving these issues would be appreciated!
+
+In addition, while NVIDIA supplies sources for the OP-TEE trusted OS, recipes for building OP-TEE from source are not yet ready for merging.
