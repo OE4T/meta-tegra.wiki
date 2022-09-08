@@ -6,7 +6,6 @@ Note that this is a bit of a laundry list, may be too detailed, and may not cove
 
 There have been improvements in this area, with more consistency between releases recently.  Hopefully this will continue to improve.
 
-* Avoid situations where md5sum changes for packages without changing names, or removing/renaming packages and replacing with different names.  See the Jetpack 5.0.2 "release 1" release and https://github.com/OE4T/meta-tegra/commit/e6581f0bb14cb4943ac3d1150cc147c412dd3d79
 * Why separate L4T packages for t210 and t186/t194? This is an ongoing maintenance headache.  One package for all supported hardware would be helpful.
     * Discussed in [May 2021 meeting](https://github.com/OE4T/meta-tegra/wiki/OE4T-Meeting-Notes---2021-05-13).  This was a historical issue related to a different build setup for t210, won't be the case for future product. 
 * L4T releases supporting only a subset of available hardware.
