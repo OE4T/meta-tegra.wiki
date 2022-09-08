@@ -1,4 +1,4 @@
-As of 05 Sep 2022, the `master` branch supports Jetson Linux R35.1.0 and JetPack 5.0.2 GA. 
+As of 08 Sep 2022, the `master` branch supports Jetson Linux R35.1.0 and JetPack 5.0.2 (rev. 1). 
 
 Please note that the official name for the BSP from NVIDIA is **Jetson Linux**, instead of Linux for Tegra.  We'll continue to use "L4T" as an abbreviation.
 
@@ -48,7 +48,8 @@ Jetson Linux configuration by building in a small number of drivers, rather than
 
 ## DeepStream SDK
 
-As of this writing, an updated version of the DeepStream SDK that supports JetPack 5.0.2 has not yet been released.
+With JetPack 5.0.2 (rev. 1), the DeepStream SDK has been updated to version 6.1.1-1.  The recipes in `meta-tegra-community` have
+been updated accordingly for the SDK itself and the Python bindings.
 
 # Known Issues
 There are some known issues with the JetPack 5 integration.  See [this issues list](https://github.com/OE4T/meta-tegra/issues?q=is%3Aissue+is%3Aopen+milestone%3A%22JetPack+5%22) for the current status.  Any help with resolving these issues would be appreciated!
