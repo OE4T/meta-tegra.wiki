@@ -17,8 +17,7 @@ https://youtu.be/VIWKJ9FVjuU
     * Look at EFI variables, may be tracking successful boots in EFI variables and we may need to modify to use this.
 * Jetpack 5 Revision 1 just posted this morning with Deepstream 6.1.1
   * Deeptream 6.1.1 is building from recipes and tests with samples worked.
-  * Changed a bunch of BSP packages.  Some have new date and timestamps in version strings.  Also refreshed others that didn’t have new dates/timestamps but have new md5sums.
-    * Added to https://github.com/OE4T/meta-tegra/wiki/L4T-Integration-Issues
+  * Changed a bunch of BSP packages.  Some have new date and timestamps in version strings.  Thought there may have been others which didn’t have new dates/timestamps but have new md5sums. -Clarified after the meeting this wasn't actually an issue - see thread at https://gitter.im/OE4T/community?at=631a4a33999499629355efef
   * No update to "Jetson Linux" (formerly L4T).  Changes are probably only in multimedia API and gstreamer support for Deepstream support.
   * Release notes aren’t clear about differences between Rev 1 and prior version, believe it was probably all related to Deepstream 6 support.
 * OPTEE sample apps and Jetpack 5
