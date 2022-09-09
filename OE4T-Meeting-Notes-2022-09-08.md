@@ -24,7 +24,7 @@ https://youtu.be/VIWKJ9FVjuU
   * Some strange toolchain issue with OPTEE build from source.
     * Works with GCC9 or earlier, anything after version 9 fails, does not pass tests and causes system to hang.
     * Attempted to track down problems.  Did a test with OPTEE on QEMU64, that worked fine.  Likely some issue with NVIDIA sources.  Works with kernel 5.10 and 5.19 without NVIDIA sources.
-    * Sources are still outstanding as PR, plan to keep source OPTEE support out of the master branch until issues are resolved.
+    * Sources are still outstanding as PR, plan to keep source OPTEE support out of the master branch until issues are resolved.  See https://github.com/OE4T/meta-tegra/pull/1049
     * Preparing documentation to share with maintainers of OPTEE.
   * Potential issues with host contamination, Tim is not able to build.  Tim/Ilies to work to understand.
 * Tim upstreaming work for OPTEE/ELC
