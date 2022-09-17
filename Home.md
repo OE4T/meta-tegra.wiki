@@ -3,7 +3,6 @@ Welcome! Here you'll find some useful pages and notes on using the meta-tegra la
 For real-time communication, the OE4T project uses https://gitter.im/OE4T/community
  * See apps at https://gitter.im/apps
  * Also available over IRC - see https://gitlab.com/gitterHQ/irc-bridge/-/wikis/Client-configuration for client configuration details
- * See the channel at https://gitter.im/OE4T/jetpack-5-developer-preview dedicated to the Jetpack 5 developer preview.
 
 For historical archive of the OE4T slack channel, use [this link](https://join.slack.com/t/oe4t/shared_invite/zt-mjae65cg-xc7bDpmKpbeTMumekGIlvw) to access or join.  This discussion is now read only.
 
