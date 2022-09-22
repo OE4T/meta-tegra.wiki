@@ -24,6 +24,7 @@ We also have a machine configuration for the Clara AGX development kit.
 This is a **major** update to the BSP and is not compatible with the R32.x series of releases.
 
 * The `cboot` bootloader has been replaced by UEFI. You can use either NVIDIA's prebuilt copy, or build it from source.
+* Boot logos/splash screens are now built into the UEFI bootloader, rather than being separately loaded.  Recipes for custom boot logos have been removed from the layer.
 * The device tree plugin manager, which was a `cboot` feature, is no longer supported.  To dynamically modify the device tree (e.g., for camera configuration), you must configure a device tree overlay instead.
 * Bootloader updating and redundancy behaves differently than with earlier L4T releases.  See the L4T documentation for details.
 * The Linux kernel has been updated to 5.10.104.  The repository used in the layer for this new kernel is [here](https://github.com/OE4T/linux-tegra-5.10).
