@@ -1,4 +1,4 @@
-As of 08 Sep 2022, the `master` branch supports Jetson Linux R35.1.0 and JetPack 5.0.2 (rev. 1). 
+As of 18 Sep 2022, the `master` and `kirkstone` branches support Jetson Linux R35.1.0 and JetPack 5.0.2 (rev. 1). 
 
 Please note that the official name for the BSP from NVIDIA is **Jetson Linux**, instead of Linux for Tegra.  We'll continue to use "L4T" as an abbreviation.
 
