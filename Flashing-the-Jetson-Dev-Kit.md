@@ -131,7 +131,7 @@ Press *and hold* the center button, and press and release the reset button (on t
 
 #### Jetson Orin development kit
 
-Press *and hold* the center button. Then plug in the power supply.
+Press *and hold* the center button. Then plug in the power supply. Release the center button
 
 #### All Jetson Nano, Xavier NX development kits
 
