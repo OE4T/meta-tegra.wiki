@@ -129,6 +129,10 @@ to hold the REC button for 3-4 seconds, then release.
 Press *and hold* the center button, and press and release the reset button (on the right).
 [[images/AGX-Xavier-RecoveryMode-Button.jpg|alt=AGX Xavier buttons]]
 
+#### Jetson Orin development kit
+
+Press *and hold* the center button. Then plug in the power supply.
+
 #### All Jetson Nano, Xavier NX development kits
 
 Connect a jumper between the 3rd and 4th pins from the right hand side of "button header"
