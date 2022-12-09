@@ -32,15 +32,14 @@ Suspects it might not be useful in the Tegra space but probably worth some inves
   * If you already have an existing partition can use bmap to write just that one partition.
   * tegra-bootloader-update is one other option.
 * Mender
-  * Discussed strategy to use mender update modules and https://docs.mender.io/artifact-creation/create-a-custom-update-module and reflash
+  * Discussed strategy to use mender update modules and https://docs.mender.io/artifact-creation/create-a-custom-update-module and reflash via state scripts which leverage `nv_update_engine` for boot loader partition updates and some additional mechanism to stream rootfs content.
   * Mender is relying on the bootloader to know if the A/B update is successful.  Bootloader will be updated going from 4 to 5.  Now you need a custom update script.
   * Some platforms may need flash re-layed out, either spi flash or main storage.
-  * Treat the mender artifact as a way to deliver a recover image, then boot into recovery image.  Recovery image needs to be able to download the full system image which needs to be installed as a part of teh transitional update.  Would happen outside the mender context.  Recovery rootfs is only like 300MB
-  * Not aware of a direct path that involves two artifact downloads in mender today.  If we use the recovery partition approach the main problem is that we don’t have space to buffer the rootfs image.
+  * Treat the mender artifact as a way to deliver a recover image, then boot into recovery image.  Recovery image needs to be able to download the full system image which needs to be installed as a part of the transitional update.  Would happen outside the mender context.  Recovery rootfs is only around 300MB, meaning we'd need some other mechanism to deliver rootfs payload.  This would essentially be back to back mender deployments, one for a recovery image and one for the payload which the recovery image consumes and writes to the rootfs partition(s).
+  * Josef is not aware of a direct path that involves two artifact downloads in mender today.  If we use the recovery partition approach the main problem is that we don’t have space to buffer the rootfs image.
    * Schedule a mender deployment to deploy the recovery image. 
    * Client runs in recovery image.
    * Do a separate deploy to to then deploy the update from the recovery image.
-   * RAUC has streaming update support 
 * Jetpack 4.6.3
   *  Blocked on NVIDIA public access to downloads
   * Have a thread in NVIDIA dev forum asking for public access - see https://forums.developer.nvidia.com/t/jetpack-4-6-3-l4t-32-7-3-released/235950/3?u=madisox
