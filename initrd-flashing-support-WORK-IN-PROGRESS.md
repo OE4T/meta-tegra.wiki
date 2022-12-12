@@ -33,15 +33,13 @@ The script:
 1. Flashes the boot partitions (in the SPI flash) with the bootloaders.
 2. Uses the RCM boot feature to download a special [initrd and kernel](https://github.com/OE4T/meta-tegra/blob/wip-initrd-flashing/recipes-core/images/tegra-initrd-flash-initramfs.bb) that sets up the device as a USB mass storage gadget.
 3. Waits for the USB storage device to appear on the host, then uses the [make-sdcard](https://github.com/OE4T/meta-tegra/blob/wip-initrd-flashing/recipes-bsp/tegra-binaries/tegra-helper-scripts/make-sdcard.sh) script to format and write the partitions.
-
-Currently, the device does not automatically reboot after writing is complete.  You should disconnect the storage device from your host with the command `udisksctl power-off -b /dev/sdX` (where `X` is the appropriate letter for where the device was attached), then power cycle the device (or use `reboot -f` on the serial console).
+4. The `make-sdcard` script uses the `udisksctl power-off` command to disconnect the USB device after writing.  The initrd flashing script running on the device monitors the connection status, and when the host disconnects, it reboots automatically.
 
 Assuming the Jetson reboots successfully, you can verify that it used the external storage in a couple of ways:
 * From the UEFI bootloader, hit ESC to get to the menu, select 'Boot Manager' and check that the first item in the list is your external drive.
 * From Linux, use `df /` to see that the root filesystem was mounted from a partition on your external device.
 
 # Yet to do
-* Automate the reboot process post-flashing.  When the host disconnects, the device should be able to detect that the UDC has been suspended via sysfs and then reboot automatically.
 * Clean up the initrd scripts used for running the USB gadget, and maybe provide some easy customization hooks.
 * Test on other platforms, particularly Orin, and with USB storage.
 * Look into renaming/refactoring the host-side scripts (e.g., `make-sdcard.sh`), and possibly switching from dynamically generating the `doflash-initrd.sh` to something a bit more static.
