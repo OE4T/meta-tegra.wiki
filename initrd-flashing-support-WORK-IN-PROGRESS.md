@@ -2,14 +2,21 @@ Notes on extending support for flashing Jetson devices that boot from external s
 
 Branch with work in progress is at [wip-initrd-flashing](https://github.com/OE4T/meta-tegra/tree/wip-initrd-flashing). This is based off the master branch and JetPack 5.
 
-Last update: 14 Dec 2022
+Last update: 16 Dec 2022
 
-* The branch currently supports t194 (Xavier) and t234 (Orin).  Tested with Xavier NX (eMMC) with NVMe, and AGX Orin dev kit with NVMe.
+* The branch currently supports t194 (Xavier) and t234 (Orin).
 * For building, the `libusbgx` recipe must be available (from the meta-oe layer).
 * You should disable auto-mounting of filesystems on USB mass-storage devices on your host. On Ubuntu 22.04, you can do this in Settings, under "Removable Media", checking the "Never prompt or start programs on media insertion" box.
-* Having the `bmap-tools` package installed on your host speeds up writing the partitions.
+* Having the `bmap-tools` package installed on your host speeds up writing the partitions (but requires `sudo`).
 * Having a serial console connection to your Jetson is strongly recommended.
 * For t234 flashing, you must have the `abootimg` command available (install the `abootimg` package on Ubuntu 22.04).
+
+Tested so far:
+* jetson-xavier-nx-devkit-emmc with NVMe
+* jetson-agx-orin-devkit with NVMe
+* jetson-agx-orin-devkit with USB stick
+* jetson-agx-xavier-devkit with USB stick
+* Some of the above, flashing to the internal eMMC using the initrd-based flasher
 
 For updates/discussion/comments, please use [this room in the OE4T Gitter](https://gitter.im/OE4T/initrd-flashing).
 
@@ -31,25 +38,27 @@ TEGRA_BOOTORDER_OVERLAY:jetson-xavier-nx-devkit-emmc = "BootOrderNvme.dtbo"
 3. `cd` to that directory and run `./doflash-initrd` (using `sudo` if necessary) to start the flashing process.
 
 The script:
-1. Flashes the boot partitions (in the SPI flash) with the bootloaders.
-2. Uses the RCM boot feature to download a special [initrd and kernel](https://github.com/OE4T/meta-tegra/blob/wip-initrd-flashing/recipes-core/images/tegra-initrd-flash-initramfs.bb) that sets up the device as a USB mass storage gadget.
-3. Waits for the USB storage device to appear on the host, then uses the [make-sdcard](https://github.com/OE4T/meta-tegra/blob/wip-initrd-flashing/recipes-bsp/tegra-binaries/tegra-helper-scripts/make-sdcard.sh) script to format and write the partitions.
-4. The `make-sdcard` script uses the `udisksctl power-off` command to disconnect the USB device after writing.  The initrd flashing script running on the device monitors the connection status, and when the host disconnects, it reboots automatically.
+1. Uses the RCM boot feature to download a special [initrd and kernel](https://github.com/OE4T/meta-tegra/blob/wip-initrd-flashing/recipes-core/images/tegra-initrd-flash-initramfs.bb) that sets up the device as a USB mass storage gadget.
+2. Waits for the USB storage device to appear on the host, then uses the [make-sdcard](https://github.com/OE4T/meta-tegra/blob/wip-initrd-flashing/recipes-bsp/tegra-binaries/tegra-helper-scripts/make-sdcard.sh) script to format and write the partitions.
+3. The `make-sdcard` script uses the `udisksctl power-off` command to disconnect the USB device after writing.  The initrd flashing script running on the device monitors the connection status, and when the host disconnects, it reboots automatically.
+4. Waits for the Jetson to reappear on the USB bus, then flashes the boot partitions (in the SPI flash, or the eMMC for AGX Xavier) with the bootloaders.
 
-Note that on t234/Orin platforms, Steps 2-4 are performed first, then step 1.  The SPI flash programming applet doesn't appear to support rebooting back into recovery mode.
+If you set `SKIP_BL_FLASH=1` (environment variable) when invoking the `doflash-initrd.sh` script, step 4 is skipped and the reboot at the end of step 3 is a normal reboot into the OS.  You can use this to flash just a new rootfs/kernel if nothing in the boot chain has changed.
+
+The order of the steps list above was chosen because on t234/Orin platforms, the SPI flash programming applet doesn't appear to support rebooting back into recovery mode.
 
 Assuming the Jetson reboots successfully, you can verify that it used the external storage in a couple of ways:
 * From the UEFI bootloader, hit ESC to get to the menu, select 'Boot Manager' and check that the first item in the list is your external drive.
 * From Linux, use `df /` to see that the root filesystem was mounted from a partition on your external device.
 
 # Yet to do
-* Clean up the initrd scripts used for running the USB gadget, and maybe provide some easy customization hooks.
-* Test on other platform variants, and with USB storage.
+* More cleanup of the initrd scripts used for running the USB gadget, and maybe provide some easy customization hooks.
 * Look into renaming/refactoring the host-side scripts (e.g., `make-sdcard.sh`), and possibly switching from dynamically generating the `doflash-initrd.sh` to something a bit more static.
 * Verify the process works with a secured device, even with pre-signed binaries.
 * Come up with a better way to exclude the boot order DTB overlay when RCM-booting (on t234) than the current hack in the helper script.
 * Revisit the use of normal USB flashing for programming the bootloaders.
-* Try to use the same sequence on t194 and t234.
+* Eliminate the layer dependency on meta-oe, either by pulling a copy of the `libusbgx` recipe into the layer, or using a script to manipulate the gadget configuration.
+* Eliminate the dependency on having `abootimg` installed to manipulate the initrd image, or at least make it optional... We could build in the necessary kernel command line arguments for initial flashing by default, perhaps.
 * Look at back-porting to the R32.7 branches
 
 # Possible future enhancements
@@ -59,6 +68,7 @@ Assuming the Jetson reboots successfully, you can verify that it used the extern
 # How it works
 
 * The helper scripts now support an `--external-device` option that passes appropriate options to `tegraflash.py` (needed since one of the BCTs appears to include information the external storage device for the boot chain to work), and an `--rcm-boot` option to allow direct download/execution of a kernel+initrd image.
-* The SDcard-related support in the `nvflashxmlparse` and `make-sdcard` scripts was generalized to just distinguish between the 'boot' device and the 'rootfs' device.  The `make-sdcard` script also gets a new `--serial-number` option for locating the device to write to by the serial number attribute advertised by the USB gadget.
+* The SDcard-related support in the `nvflashxmlparse` and `make-sdcard` scripts was generalized to distinguish between the 'boot' device and any 'rootfs' device.  The `make-sdcard` script also gets a new `--serial-number` option for locating the device to write to by the serial number attribute advertised by the USB gadget.
 * The [tegra-flash-init](https://github.com/OE4T/meta-tegra/blob/wip-initrd-flashing/recipes-core/initrdscripts/tegra-flash-init_1.0.bb) recipe was added to install a minimal init script for the flashing kernel, which sets up a USB mass storage gadget for the device to be flashed (passed to it via the kernel command line).  The serial number advertised by the gadget is the one populated in the device tree by the bootloaders (and matches the one in the CVM EEPROM).
 * The `doflash-initrd.sh` script and the flashing kernel/initrd are added to the tegraflash package.  The script calls on the flash-helper script three times (boot flashing, RCM booting, then partition writing on t194; RCM, partition writing, then boot flashing on t234).  The serial number (from the Jetson's CVM EEPROM) is extracted during RCM booting and used to locate the correct `/dev/sdX` device for the partition writing.
+* A `find-jetson-usb` script has been added to wait for the appearance of the Jetson (in recovery mode) on the host USB bus.
