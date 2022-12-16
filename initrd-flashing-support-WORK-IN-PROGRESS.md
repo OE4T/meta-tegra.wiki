@@ -53,6 +53,7 @@ Assuming the Jetson reboots successfully, you can verify that it used the extern
 
 # Yet to do
 * More cleanup of the initrd scripts used for running the USB gadget, and maybe provide some easy customization hooks.
+* Allow for a separate flash layout for the external device, rather than just splitting the default layout, to make it easier to switch back and forth for development purposes.
 * Look into renaming/refactoring the host-side scripts (e.g., `make-sdcard.sh`), and possibly switching from dynamically generating the `doflash-initrd.sh` to something a bit more static.
 * Verify the process works with a secured device, even with pre-signed binaries.
 * Come up with a better way to exclude the boot order DTB overlay when RCM-booting (on t234) than the current hack in the helper script.
