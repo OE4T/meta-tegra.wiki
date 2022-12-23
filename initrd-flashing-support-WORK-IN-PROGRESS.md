@@ -64,14 +64,14 @@ The script:
 
 # Possible future enhancements
 * Develop the kernel/initrd used here into a more general "recovery" image, and/or applied for cross-version OTA updates, although the specific use cases will probably require something a bit different and need more customization.
-* See if something could be done to automate setup when using LUKS encryption.  Direct formatting and partition writing from the host isn't really an option there.  A hybrid approach (formatting and cryptsetup done on the device, then exporting the encrypted partitions via USB) might be workable, assuming the partition count stays small and we can enhance the USB gadget setup to make it easier to identify which partition is which.
+* See if something could be done to automate setup when using LUKS encryption.  Direct formatting and partition writing from the host isn't really an option there.  A hybrid approach (formatting and cryptsetup done on the device, then exporting the encrypted partitions via USB) should be workable.
 
 # How it works
 
 * The helper scripts now support an `--external-device` option that passes appropriate options to `tegraflash.py` (needed since one of the BCTs appears to include information the external storage device for the boot chain to work), and an `--rcm-boot` option to allow direct download/execution of a kernel+initrd image.
 * The SDcard-related support in the `nvflashxmlparse` and `make-sdcard` scripts was generalized to distinguish between the 'boot' device and any 'rootfs' device.  The `make-sdcard` script also gets a new `--serial-number` option for locating the device to write to by the serial number attribute advertised by the USB gadget.
 * The [tegra-flash-init](https://github.com/OE4T/meta-tegra/blob/wip-initrd-flashing/recipes-core/initrdscripts/tegra-flash-init_1.0.bb) recipe was added to install a minimal init script for the flashing kernel, which sets up a USB mass storage gadget for the device to be flashed (passed to it via the kernel command line).  The serial number advertised by the gadget is the one populated in the device tree by the bootloaders (and matches the one in the CVM EEPROM).
-* The `initrd-flash` script and the flashing kernel/initrd are added to the tegraflash package to drive the process.  The ECID (unique ID) of the SoC is extracted during initial RCM contact and used to locate the correct `/dev/sdX` device for the partition writing.
+* The [initrd-flash](https://github.com/OE4T/meta-tegra/blob/wip-initrd-flashing/recipes-bsp/tegra-binaries/tegra-helper-scripts/initrd-flash.sh) script and the flashing kernel/initrd are added to the tegraflash package to drive the process.  The ECID (unique ID) of the SoC is extracted during initial RCM contact and used to locate the correct `/dev/sdX` device for the partition writing.
 * A `find-jetson-usb` script has been added to wait for the appearance of the Jetson (in recovery mode) on the host USB bus.
 
 # Notes
@@ -81,3 +81,4 @@ The script:
 * OE builds are per-machine, so much of the additional scripting to handle different targets during the flashing process can be omitted.
 * Stock L4T provides its initrd in prebuilt form, which requires disassembling and reassembling the initrd in the flashing scripts.  With OE, we can build the flashing initrd directly.
 * Stock L4T requires customizing the external drive's flash layout to specify the exact size of the storage device, in sectors.  That's not required with the approach used here.
+* Stock L4T inserts udev rules on the host during flashing and does some network setup to talk to the device.  This process does not use any networking and does not require any udev rules changes during the flashing process.  You also don't have to be root to execute this process, if you have followed the instructions [here](https://github.com/OE4T/meta-tegra/wiki/Flashing-the-Jetson-Dev-Kit#avoiding-sudo), although `bmaptool copy` does need root access for its setup, and the script will run it under `sudo` for you.
