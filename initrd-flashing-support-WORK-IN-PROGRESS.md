@@ -7,6 +7,7 @@ Last update: 23 Dec 2022
 * The branch currently supports t194 (Xavier) and t234 (Orin).
 * For building, the `libusbgx` recipe must be available (from the meta-oe layer).
 * You should disable auto-mounting of filesystems on USB mass-storage devices on your host. On Ubuntu 22.04, you can do this in Settings, under "Removable Media", checking the "Never prompt or start programs on media insertion" box.
+  * The command line option `gsettings set org.gnome.desktop.media-handling automount-open false` may also be used to disable this.
 * Having the `bmap-tools` package installed on your host speeds up writing the partitions (but requires `sudo`).
 * Having a serial console connection to your Jetson is strongly recommended.
 
