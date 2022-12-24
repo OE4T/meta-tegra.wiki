@@ -25,7 +25,7 @@ Tested so far:
 * jetson-agx-orin-devkit with NVMe
 * jetson-agx-orin-devkit with USB stick
 * jetson-agx-xavier-devkit with USB stick
-* jetson-xavier-nx-devkit boot to sdcard.
+* jetson-xavier-nx-devkit boot to NVMe.
 * Some of the above, flashing to the internal eMMC using the initrd-based flasher
 
 For updates/discussion/comments, please use [this room in the OE4T Gitter](https://gitter.im/OE4T/initrd-flashing).
