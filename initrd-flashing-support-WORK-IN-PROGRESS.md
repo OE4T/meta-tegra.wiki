@@ -39,7 +39,6 @@ TNSPEC_BOOTDEV:jetson-xavier-nx-devkit-emmc = "nvme0n1p1"
 
 * If trying this out with a different Jetson device, use the MACHINE name for the override in the above.
 * If trying USB storage instead of NVMe, use `sda1` as the boot device, instead of `nvme0n1p1`.
-* If using the `jetson-xavier-nx-devkit` (non-emmc version) specify `TNSPEC_BOOTDEV:jetson-xavier-nx-devkit = "mmcblk1"`.
 
 # Flashing after build
 
