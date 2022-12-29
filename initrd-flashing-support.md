@@ -1,6 +1,6 @@
 Notes on extending support for flashing Jetson devices that boot from external storage media (NVMe, USB).
 
-Last update: 27 Dec 2022
+Last update: 28 Dec 2022
 
 # Prerequisites
 
