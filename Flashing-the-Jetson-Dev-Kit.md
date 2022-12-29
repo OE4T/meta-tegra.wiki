@@ -6,8 +6,7 @@ earlier revision of the page.)
 
 Before you get started, you'll need the following:
 
-* A suitable USB cable. For most Jetsons, this is a type A to micro-B cable, but for the AGX Xavier dev kit, you'll need a USB-C cable.
-As NVIDIA mentions in their documentation, it's important to use a good-quality cable for successful flashing.
+* A suitable USB cable. For most Jetsons, this is a type A to micro-B cable, but for the AGX Xavier and AGX Orin dev kits, you'll need a USB-C cable (or a USB-C to type A cable, if your development host does not have USB-C ports). As NVIDIA mentions in their documentation, it's important to use a good-quality cable for successful flashing.
 
 * A free USB port on your development machine. The flashing tools work best if you can connect directly to a port on your system,
 rather than using a USB hub.
@@ -39,7 +38,7 @@ by adding yourself to suitable groups and installing a `udev` rules file to give
 USB. The following instructions are for Ubuntu; other distros may have other groups or require additional setup.
 
 * For SDcard writing, add yourself to group `disk`.
-* For USB flashing, add yourself to group `plugdev`.
+* For USB flashing, add yourself to group `plugdev`,
 
 You can use [this script](https://github.com/OE4T/tegra-demo-distro/blob/master/layers/meta-tegrademo/scripts/setup-udev-rules) to
 install the `udev` rules that grant the `plugdev` group write access to the Jetson devices when they are connected
@@ -65,8 +64,8 @@ By default, the `tegraflash` package for the AGX Xavier is set up for flashing t
 boot your Xavier off an SDcard instead, you should add the following to your build configuration (e.g., in
 `$BUILDDIR/conf/local.conf`):
 
-    TEGRA_ROOTFS_AND_KERNEL_ON_SDCARD = "1"
-	ROOTFSPART_SIZE = "15032385536"
+      TEGRA_ROOTFS_AND_KERNEL_ON_SDCARD = "1"
+      ROOTFSPART_SIZE = "15032385536"
 
 The `ROOTFSPART_SIZE` setting is for a 16GB SDcard; adjust the size as needed for a larger or smaller card.
 
@@ -85,9 +84,9 @@ these steps separately.)
 To flash your Jetson, or create an SDcard image, create an empty directory and use the `tar` command to
 unpack the `tegraflash` package into it:
 
-    $ mkdir ~/tegraflash
-	$ cd ~/tegraflash
-	$ tar -x -f $BUILDDIR/tmp/deploy/images/${MACHINE}/<image-type>-${MACHINE}.tegraflash.tar.gz
+      $ mkdir ~/tegraflash
+      $ cd ~/tegraflash
+      $ tar -x -f $BUILDDIR/tmp/deploy/images/${MACHINE}/<image-type>-${MACHINE}.tegraflash.tar.gz
 
 Be sure to use the `tar` command from a terminal window. Some users have reported issues with incorrect
 results when extracting files using GUI-based tools.
@@ -108,8 +107,8 @@ pre-program the SDcard first.)
 To verify that the device is in recovery mode and that the USB cable is connected properly, use the
 following command:
 
-    $ lsusb -d 0955:
-	Bus 001 Device 006: ID 0955:7c18 NVIDIA Corp. T186 [TX2 Tegra Parker] recovery mode
+      $ lsusb -d 0955:
+      Bus 001 Device 006: ID 0955:7c18 NVIDIA Corp. T186 [TX2 Tegra Parker] recovery mode
 
 If you don't see your Jetson listed, double-check the cable and try the recovery mode sequence
 again.
@@ -131,7 +130,7 @@ Press *and hold* the center button, and press and release the reset button (on t
 
 #### Jetson Orin development kit
 
-Press *and hold* the center button. Then plug in the power supply. Release the center button
+Press *and hold* the center button. Then plug in the power supply. Release the center button.  Note that it can take 10-15 seconds for the device to fully enter recovery mode and export its serial console after power up.
 
 #### All Jetson Nano, Xavier NX development kits
 
