@@ -34,6 +34,9 @@ The script:
 3. The script then calls on `make-sdcard` to write to storage device(s).  This happens in parallel with the target programming the boot device.
 4. The script then waits for the target to export another storage device to report its final status and the logs generated on the target. The script copies the device logs into a subdirectory.  When finished, it releases the storage device, and the target reboots automatically.
 
+# Re-flashing just the rootfs storage device
+The `initrd-flash` script has a `--skip-bootloader` option for skipping the programming of the boot partitions, so you can re-flash just rootfs storage device.  You should only use this option if you have already programmed the boot partitions once with the versions you're using for your current build.
+
 # Yet to do
 * Look at back-porting to the R32.7 branches
 
