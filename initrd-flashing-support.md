@@ -1,6 +1,10 @@
 Notes on extending support for flashing Jetson devices that boot from external storage media (NVMe, USB).
 
-Last update: 28 Dec 2022
+Last update: 01 Jan 2023
+
+This is currently supported on the JetPack 5.0/L4T R35.1.0-based branches.
+
+There is a work-in-progress branch for back-porting this support to L4T R32.7.2 at https://github.com/OE4T/meta-tegra/tree/wip-initrd-flashing-32.7.x
 
 # Prerequisites
 
@@ -36,9 +40,6 @@ The script:
 
 # Re-flashing just the rootfs storage device
 The `initrd-flash` script has a `--skip-bootloader` option for skipping the programming of the boot partitions, so you can re-flash just rootfs storage device.  You should only use this option if you have already programmed the boot partitions once with the versions you're using for your current build.
-
-# Yet to do
-* Look at back-porting to the R32.7 branches
 
 # Possible future enhancements
 * Develop the kernel/initrd used here into a more general "recovery" image, and/or applied for cross-version OTA updates, although the specific use cases will probably require something a bit different and need more customization.
