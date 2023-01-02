@@ -2,7 +2,7 @@
 
 Add the `cboot-extlinux` package to your image to enable booting your Xavier device
 with the kernel loaded from `/boot` in the rootfs instead from from a separate partition.
-This is only available in the master branch, and is only supported on Xavier (t194)
+This is only available in kirkstone and later branches, and is only supported on Xavier (t194)
 devices.
 
 Use with caution.  Not recommended for production use.
@@ -15,13 +15,12 @@ supported this from several releases, installing the kernel image and initrd int
 a `/boot/extlinux/extlinux.conf` file that cboot uses to locate the files. This can simplify kernel
 development by eliminating the need to reflash the device to boot with updated kernels.
 
-To implement this in meta-tegra, the [cboot-extlinux](https://github.com/OE4T/meta-tegra/blob/master/recipes-bsp/cboot/cboot-extlinux.bb)
-recipe has been added (only the master branch, as of this writing).  Adding `cboot-extlinux` to your
+To implement this in meta-tegra, the `cboot-extlinux` recipe has been added.  Adding `cboot-extlinux` to your
 image will include the necessary files -- kernel, initrd (if not bundled), and optionally the
 device tree, along with the `extlinux.conf` file and signatures for the files that are expected to
 be signed -- in your rootfs.
 
-When extlinux support is enabled (which it is by default), cboot will first try to mount the rootfs to locate
+When extlinux support in cboot is enabled (which it is by default), cboot will first try to mount the rootfs to locate
 the `extlinux.conf` file.  The rootfs is either marked as such with a partition GUID (see below) or is assumed
 to be the first partition on the boot medium (SDcard, eMMC, or external device). cboot then tries to open
 `/boot/extlinux/extlinux.conf` on that filesystem. If successful, it parses the configuration, then attempts
@@ -33,8 +32,7 @@ from partitions on the device (`kernel` for the kernel+initrd, `kernel-dtb` for 
 
 The format of the configuration file is a subset of the format used in the
 [distro boot](https://source.denx.de/u-boot/u-boot/-/blob/master/doc/README.distro)
-feature of U-Boot.  The (cboot-extlinux-config)[https://github.com/OE4T/meta-tegra/blob/master/classes/cboot-extlinux-config.bbclass)
-bbclass implements the cboot-specific configuration subset; see the comments in that
+feature of U-Boot.  The `cboot-extlinux-config.bbclass` file implements the cboot-specific configuration subset; see the comments in that
 file for more information.
 
 **WARNING** Modifying the `extlinux.conf` file incorrectly will often result in
