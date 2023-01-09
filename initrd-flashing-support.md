@@ -1,6 +1,6 @@
 Notes on extending support for flashing Jetson devices that boot from external storage media (NVMe, USB).
 
-Last update: 01 Jan 2023
+Last update: 09 Jan 2023
 
 This is currently supported on the JetPack 5.0/L4T R35.1.0-based branches.
 
