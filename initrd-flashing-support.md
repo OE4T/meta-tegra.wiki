@@ -5,6 +5,9 @@ Last update: 01 Jan 2023
 This is currently supported on the JetPack 5.0/L4T R35.1.0-based branches.
 
 There is a work-in-progress branch for back-porting this support to L4T R32.7.2 at https://github.com/OE4T/meta-tegra/tree/wip-initrd-flashing-32.7.x
+* For R32.7.x, there is support for T210 (TX1/Nano) as well as T186 (TX2) and T194 (Xavier) targets.
+* TX2 platforms don't have USB or NVMe support in the bootloader, so the kernel/initrd must reside on the eMMC. This is automatically handled in the build and flashing sequence.  AGX Xavier targets include some boot partitions on the eMMC, but the kernel can reside on an external device.
+* The prerequisites, configuration, and flashing sequence are the same as what's documented below.
 
 # Prerequisites
 
