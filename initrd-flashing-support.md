@@ -8,6 +8,7 @@ There is a work-in-progress branch for back-porting this support to L4T R32.7.2 
 * For R32.7.x, there is support for T210 (TX1/Nano) as well as T186 (TX2) and T194 (Xavier) targets.
 * TX2 platforms don't have USB or NVMe support in the bootloader, so the kernel/initrd must reside on the eMMC. This is automatically handled in the build and flashing sequence.  AGX Xavier targets include some boot partitions on the eMMC, but the kernel can reside on an external device.
 * The prerequisites, configuration, and flashing sequence are the same as what's documented below.
+* On T210 platforms, if you use the normal `doflash.sh` script, boot binaries will get overwritten (due to the way the NVIDIA flashing tools work), and that will cause an "FDT_ERR_BADMAGIC" error if you later try to run `initrd-flash`.  The error is minor, and probably won't cause any real issues with the flashing/booting process.  To be safe, though, you should not mix normal and initrd-based flashing in the same tegraflash directory.
 
 # Prerequisites
 
