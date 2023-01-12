@@ -33,11 +33,11 @@ TNSPEC_BOOTDEV:jetson-xavier-nx-devkit-emmc = "nvme0n1p1"
 The script:
 1. Uses the RCM boot feature to download a special [initrd and kernel](https://github.com/OE4T/meta-tegra/blob/master/recipes-core/images/tegra-initrd-flash-initramfs.bb) that sets up the device as a USB mass storage gadget.
 2. Waits for the USB storage device to appear on the host, then copies in the bootloader files and a command sequence for the target that instructs it to start the boot device update, and tells it which storage device(s) should be exported to the host for writing.
-3. The script then calls on `make-sdcard` to write to storage device(s).  This happens in parallel with the target programming the boot device.
-4. The script then waits for the target to export another storage device to report its final status and the logs generated on the target. The script copies the device logs into a subdirectory.  When finished, it releases the storage device, and the target reboots automatically.
+3. Uses the `make-sdcard` script to write to storage device(s).  This happens in parallel with the target's programming of the boot device.
+4. Waits for the target to export another storage device to report its final status and the logs generated on the target. The script copies the device logs into a subdirectory.  When finished, it releases the storage device, and the target reboots automatically.
 
 # Re-flashing just the rootfs storage device
-The `initrd-flash` script has a `--skip-bootloader` option for skipping the programming of the boot partitions, so you can re-flash just rootfs storage device.  You should only use this option if you have already programmed the boot partitions once with the versions you're using for your current build.
+The `initrd-flash` script has a `--skip-bootloader` option for skipping the programming of the boot partitions, so you can re-flash just the rootfs storage device.  You should only use this option if you have already programmed the boot partitions once with the versions you're using for your current build.
 
 # Possible future enhancements
 * Develop the kernel/initrd used here into a more general "recovery" image, and/or applied for cross-version OTA updates, although the specific use cases will probably require something a bit different and need more customization.
@@ -46,10 +46,13 @@ The `initrd-flash` script has a `--skip-bootloader` option for skipping the prog
 # How it works
 
 * The helper scripts now support an `--external-device` option that passes appropriate options to `tegraflash.py` (needed since one of the BCTs appears to include information the external storage device for the boot chain to work), and an `--rcm-boot` option to allow direct download/execution of a kernel+initrd image.
-* The SDcard-related support in the `nvflashxmlparse` and `make-sdcard` scripts was generalized to distinguish between the 'boot' device and any 'rootfs' device.  The `make-sdcard` script also gets a new `--serial-number` option for locating the device to write to by the serial number attribute advertised by the USB gadget.
-* The `tegra-flash-init` recipe was added to install a minimal init script for the flashing kernel, which sets up a USB mass storage gadget for the device to be flashed (passed to it via the kernel command line).  The serial number advertised by the gadget is the unique chip id (ECID) of the Tegra SoC.
+* The SDcard-related support in the `nvflashxmlparse` and `make-sdcard` scripts was generalized to distinguish between the 'boot' device and any 'rootfs' device.
+* The `tegra-flash-init` recipe was added to install a minimal init script for the flashing kernel, which sets up a USB mass storage gadget for the device to be flashed.  The serial number advertised by the gadget is the unique chip id (ECID) of the Tegra SoC.
 * The `initrd-flash` script and the flashing kernel/initrd are added to the tegraflash package to drive the process.  The ECID (unique ID) of the SoC is extracted during initial RCM contact and used to locate the correct `/dev/sdX` device for the partition writing.
 * A `find-jetson-usb` script has been added to wait for the appearance of the Jetson (in recovery mode) on the host USB bus.
+* The tegraflash package generator in `image_types_tegra.bbclass` exports additional settings (e.g., the `TNSPEC_BOOTDEV` setting) in the file `.env.initrd-flash` for use by the `initrd-flash` script.
+* The `tegra-bootfiles` recipe populates an external flash layout (XML) file in addition to the main (internal storage) flash layout file. The default layout from the L4T kit are modified, if required, to ensure that the boot and kernel partitions are present in the correct layout (with no duplicates) when `TNSPEC_BOOTDEV` set for using external storage.
+
 
 # Notes
 * RCM booting on T194 platforms bypasses the UEFI bootloader, directly loading the kernel from nvtboot.  This means that the kernel/initrd does not have access to any EFI variables.  UEFI *is* used in the RCM boot chain on T234 platforms.
@@ -60,9 +63,10 @@ The `initrd-flash` script has a `--skip-bootloader` option for skipping the prog
 
 # Comparison with stock L4T initrd flashing
 * OE builds are per-machine, so much of the additional scripting to handle different targets during the flashing process can be omitted.
+* With OE builds, TNSPEC_BOOTDEV selection is performed at build time. Switching back and forth between external rootfs and internal storage should be done with different builds.
 * Stock L4T provides its initrd in prebuilt form, which requires disassembling and reassembling the initrd in the flashing scripts.  With OE, we can build the flashing initrd directly.
-* Stock L4T requires customizing the external drive's flash layout to specify the exact size of the storage device, in sectors.  That's not required with the approach used here.
-* Stock L4T inserts udev rules on the host during flashing and does some network setup to talk to the device.  This process does not use any networking and does not require any udev rules changes during the flashing process.  You also don't have to be root to execute this process, if you have followed the instructions [here](https://github.com/OE4T/meta-tegra/wiki/Flashing-the-Jetson-Dev-Kit#avoiding-sudo), although `bmaptool copy` does need root access for its setup, and the script will run it under `sudo` for you.
+* Stock L4T requires customizing the external drive's flash layout to specify the exact size of the storage device, in sectors.  That's not required with OE builds, which do not use NVIDIA's flashing tools to partition the external drive.
+* Stock L4T inserts udev rules on the host during flashing and does some network setup to talk to the device.  The process implemented for OE builds does not use any networking and does not require any udev rules changes during the flashing process.  You also don't have to be root to perform initrd-based flashing for OE builds, if you have followed the instructions [here](https://github.com/OE4T/meta-tegra/wiki/Flashing-the-Jetson-Dev-Kit#avoiding-sudo). (However, the `bmaptool copy` command used in the `make-sdcard` script does need root access for its setup, and the script will run it under `sudo` for you).
 
 # Limitations on using an external drive for the rootfs
 * On Jetson TX2 devices, the bootloaders do not have support for loading the kernel from an external drive.  The kernel, initrd, and device tree must reside on the eMMC (along with some of the boot partitions).
