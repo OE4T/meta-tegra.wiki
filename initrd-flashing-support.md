@@ -2,13 +2,7 @@ Notes on extending support for flashing Jetson devices that boot from external s
 
 Last update: 12 Jan 2023
 
-This is currently supported on the JetPack 5.0/L4T R35.1.0-based branches.
-
-There is a work-in-progress branch for back-porting this support to L4T R32.7.2 at https://github.com/OE4T/meta-tegra/tree/wip-initrd-flashing-32.7.x
-* For R32.7.x, there is support for T210 (TX1/Nano) as well as T186 (TX2) and T194 (Xavier) targets.
-* TX2 platforms don't have USB or NVMe support in the bootloader, so the kernel/initrd must reside on the eMMC. This is automatically handled in the build and flashing sequence.  AGX Xavier targets include some boot partitions on the eMMC, but the kernel can reside on an external device.
-* The prerequisites, configuration, and flashing sequence are the same as what's documented below.
-* On T210 platforms, if you use the normal `doflash.sh` script, boot binaries will get overwritten (due to the way the NVIDIA flashing tools work), and that will cause an "FDT_ERR_BADMAGIC" error if you later try to run `initrd-flash`.  The error is minor, and probably won't cause any real issues with the flashing/booting process.  To be safe, though, you should not mix normal and initrd-based flashing in the same tegraflash directory.
+This is currently supported on the JetPack 5.0/L4T R35.1.0-based branches and `kirkstone-l4t-r32.7.x`.  For R32.7.x, there is support for T210 (TX1/Nano) as well as T186 (TX2) and T194 (Xavier) targets.
 
 # Prerequisites
 
@@ -77,3 +71,4 @@ The `initrd-flash` script has a `--skip-bootloader` option for skipping the prog
 
 # Known issues
 * On an AGX Orin configured to use an external drive for the rootfs (NVMe), once it has been flashed using `initrd-flash`, the RCM boot of the `initrd-flash` kernel stops working; the NVMe-resident OS is booted instead.  This happens with the stock L4T initrd flashing tools also. To work around the problem, clear the partition table on the NVMe drive (e.g., using `sgdisk /dev/nvme0n1 --clear`) before resetting the Orin into recovery mode to start the re-flashing process.
+* On T210 platforms (TX1/Nano), if you use the normal `doflash.sh` script, boot binaries will get overwritten (due to the way the NVIDIA flashing tools work), and that will cause an "FDT_ERR_BADMAGIC" error if you later try to run `initrd-flash`.  The error is minor, and probably won't cause any real issues with the flashing/booting process.  To be safe, though, you should not mix normal and initrd-based flashing in the same tegraflash directory.
