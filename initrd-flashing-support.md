@@ -1,6 +1,6 @@
 Notes on extending support for flashing Jetson devices that boot from external storage media (NVMe, USB).
 
-Last update: 09 Jan 2023
+Last update: 12 Jan 2023
 
 This is currently supported on the JetPack 5.0/L4T R35.1.0-based branches.
 
@@ -69,3 +69,11 @@ The `initrd-flash` script has a `--skip-bootloader` option for skipping the prog
 * Stock L4T provides its initrd in prebuilt form, which requires disassembling and reassembling the initrd in the flashing scripts.  With OE, we can build the flashing initrd directly.
 * Stock L4T requires customizing the external drive's flash layout to specify the exact size of the storage device, in sectors.  That's not required with the approach used here.
 * Stock L4T inserts udev rules on the host during flashing and does some network setup to talk to the device.  This process does not use any networking and does not require any udev rules changes during the flashing process.  You also don't have to be root to execute this process, if you have followed the instructions [here](https://github.com/OE4T/meta-tegra/wiki/Flashing-the-Jetson-Dev-Kit#avoiding-sudo), although `bmaptool copy` does need root access for its setup, and the script will run it under `sudo` for you.
+
+# Limitations on using an external drive for the rootfs
+* On Jetson TX2 devices, the bootloaders do not have support for loading the kernel from an external drive.  The kernel, initrd, and device tree must reside on the eMMC (along with some of the boot partitions).
+* Other Jetsons that boot directly from the eMMC (TX1, Nano-eMMC, Xavier NX-eMMC, AGX Xavier) also need to have some of the boot partitions in the main part of the eMMC.
+* With Jetsons running JetPack 5/L4T R35.1.0, you may need to manually interrupt the UEFI bootloader to adjust the boot order to favor the external drive.  Even then, UEFI may attempt a PXE (network) boot first.
+
+# Known issues
+* On an AGX Orin configured to use an external drive for the rootfs (NVMe), once it has been flashed using `initrd-flash`, the RCM boot of the `initrd-flash` kernel stops working; the NVMe-resident OS is booted instead.  This happens with the stock L4T initrd flashing tools also. To work around the problem, clear the partition table on the NVMe drive (e.g., using `sgdisk /dev/nvme0n1 --clear`) before resetting the Orin into recovery mode to start the re-flashing process.
