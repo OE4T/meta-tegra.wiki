@@ -1,0 +1,80 @@
+Jetson secure boot support in L4T R35.2.1 implements a different chain of trust from what was present in the [L4T R32](https://github.com/OE4T/meta-tegra/wiki/Secure-Boot-Support) releases:
+
+* The Trusty secure OS has been replaced by OP-TEE, which allows for dynamic loading of trusted applications (TAs) from the non-secure world. TAs must be signed, and the public key used for checking the signature is compiled into the OP-TEE OS.
+* The cboot bootloader has been replaced by UEFI, which uses its own set of keys for validating signatures on binaries that it loads (Linux kernel, EFI applications, and EFI capsules).
+
+# Getting started
+Start by reading the [Secure Boot](https://docs.nvidia.com/jetson/archives/r35.2.1/DeveloperGuide/text/SD/Security/SecureBoot.html) section of the Jetson Linux Developer's Guide.
+
+The sections below cover specifics of how secure boot and signing are implemented for OE/Yocto builds with meta-tegra.
+
+# Bootloader signing
+
+## Setting fuses for secure boot ##
+Follow the instructions in the NVIDIA documentation for generating keys and burning secure boot fuses for your Jetson device. Be warned that burning the fuses is a **one-time** operation, so be extremely careful. You could render your Jetson **permanently unbootable** if something goes wrong during the fuse burning process.
+
+
+## Build-time bootloader signing
+If you have the bootloader signing and encryption key files available, you can add the following setting to your `local.conf` to create signed boot images and BUP packages:
+```
+TEGRA_SIGNING_ARGS = "-u /path/to/pkc-signing-key.pem -v /path/to/sbk.key --user_key /path/to/user.key"
+```
+These arguments parallel the ones used with the L4T `flash.sh` script for signing:
+* The `-u` option takes the path name of the RSA private key for PKC signing.
+* The `-v` option takes the path name of the SBK key used for encrypting the binaries loaded at boot time.
+* The `--user_key` option takes the path name of the encryption key you create for use with the [NVIDIA sample OP-TEE TAs](https://docs.nvidia.com/jetson/archives/r35.2.1/DeveloperGuide/text/SD/Security/OpTee.html#secure-samples).
+
+Note that with R35.2.1, the `--user_key` encryption key is used only for the XUSB firmware.
+
+Build-time bootloader signing will be performed on the boot-related files in the `tegraflash` package for flashing, as well as the entries in any bootloader update payloads (BUPs).
+
+## Post-build signing
+You can elect to perform bootloader signing outside of the build process by adding the `-u`, `-v`, and `--user_key` options when running the `doflash.sh` or `initrd-flash` script during flashing of your `tegraflash` package.  For BUP generation, add those options when running the `generate_bup_payload.sh` script to have the bootloader components signed.  You will also 
+
+# UEFI Secure Boot
+
+To enable UEFI secure boot support, start by generating the PK, KEK, and DB keys and related configuration files, as described in the [UEFI Secure Boot](https://docs.nvidia.com/jetson/archives/r35.2.1/DeveloperGuide/text/SD/Security/SecureBoot.html#uefi-secureboot) section of the Jetson Linux documentation.
+
+## Build-time UEFI signing
+
+During the build, signing of the EFI launcher app, the kernel, and device tree files is performed automatically when the following settings are present in your build configuration:
+```
+TEGRA_UEFI_DB_KEY = "/path/to/db.key"
+TEGRA_UEFI_DB_CERT = "/path/to/db.crt"
+```
+
+Both settings must be present, and must point to one of the DB keys you generated (you do not need the PK or KEK keys).
+
+## Post-build UEFI signing
+
+Post-build UEFI signing is not currently supported.
+
+## Enrolling UEFI keys at build time
+To enable UEFI secure boot, the PK, KEK, and DB keys you generated must be "enrolled" at boot time. On Jetson platforms, this done by adding the needed key enrollment variable settings to the bootloader's device tree via the `UefiDefaultSecurityKeys.dts` file you generated when creating the keys and configuration files. For meta-tegra builds, you can supply this file by adding a bbappend for the `tegra-uefi-keys-dtb.bb` recipe in one of your own metadata layers:
+```
+$ mkdir -p meta-my-layer/recipes-bsp/uefi
+$ cat > meta-my-layer/recipes-bsp/uefi/tegra-uefi-keys-dtb.bbappend <<EOF
+FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
+EOF
+$ mkdir meta-my-layer/recipes-bsp/uefi/files
+$ cp /path/to/generated/UefiDefaultSecurityKeys.dts meta-my-layer/recipes-bsp/uefi/files/
+```
+
+## Enrolling UEFI keys at runtime
+The Jetson Linux documentation describes the process for enrolling UEFI keys and enabling UEFI secure boot at runtime. You will need to add some pacakges to your image build to make the necessary commands available.  As of this writing, runtime enrollment has not been tested.
+
+# OP-TEE Trusted Application signing
+OP-TEE provides a mechanism for loading TAs from the "Rich Execution Environment" (REE, another term for the normal, non-secure OS), which must be signed with a key that is known the OP-TEE OS.  Read the [OP-TEE documentation on TAs](https://optee.readthedocs.io/en/latest/building/trusted_applications.html#) for more infomation.
+
+By default, a development/test key from the upstream OP-TEE source is compiled in; this configuration should **not** be used in any production device, since the key is publicly available.  You should generate a suitable RSA keypair as described in the OP-TEE documentation.  For build-time signing, add a bbappend for the `optee-os` recipe in one of your layers.  For build-time signing, your bbappend should resemble the following:
+```
+FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
+SRC_URI += "file://optee-signing-key.pem"
+EXTRA_OEMAKE += "TA_SIGN_KEY=${WORKDIR}/optee-signing-key.pem"
+```
+Post-build signing of TAs is more difficult, since external TAs are generally packaged and installed into the root filesystem as part of the build. For that approach, though, you would include the public key file in the `optee-os` bbappend, and set `TA_PUBLIC_KEY` instead of `TA_SIGN_KEY`.  The OP-TEE makefiles will sign TAs with the a dummy private key, but the public key you specify will be compiled into the secure OS.  You will have to figure out how to re-sign the TAs with your actual private key before they get used.
+
+# Using the NVIDIA built-in sample TAs
+To make use of the encryption/decryption functions NVIDIA provides by default with their OP-TEE implementation, you will need to supply an "Encrypted Keyblob" (EKB) that corresponds to the KEK/K2 fuses you have burned on your Jetson device.  Instructions for generating an EKB are in [this section](https://docs.nvidia.com/jetson/archives/r35.2.1/DeveloperGuide/text/SD/Security/OpTee.html#tool-for-ekb-generation) of the Jetson Linux documentation.
+
+The `tegra-bootfiles` recipe installs the default EKB from the L4T kit.  Add a bbappend for that recipe to replace the default with the custom EKB for your device.
