@@ -29,7 +29,7 @@ Note that with R35.2.1, the `--user_key` encryption key is used only for the XUS
 Build-time bootloader signing will be performed on the boot-related files in the `tegraflash` package for flashing, as well as the entries in any bootloader update payloads (BUPs).
 
 ## Post-build signing
-You can elect to perform bootloader signing outside of the build process by adding the `-u`, `-v`, and `--user_key` options when running the `doflash.sh` or `initrd-flash` script during flashing of your `tegraflash` package.  For BUP generation, add those options when running the `generate_bup_payload.sh` script to have the bootloader components signed.  You will also 
+You can elect to perform bootloader signing outside of the build process by adding the `-u`, `-v`, and `--user_key` options when running the `doflash.sh` or `initrd-flash` script during flashing of your `tegraflash` package.  For BUP generation, add those options when running the `generate_bup_payload.sh` script to have the bootloader components signed. 
 
 # UEFI Secure Boot
 
