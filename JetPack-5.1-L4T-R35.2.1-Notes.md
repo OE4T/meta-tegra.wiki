@@ -6,7 +6,7 @@ As of XX XXX 2023, the `master` supports Jetson Linux R35.2.1 and JetPack 5.1.
 
 See the release notes in the NVIDIA documentation for this release for information on new and updated features:
 * [Jetson Linux R35.2.1 page](https://developer.nvidia.com/embedded/jetson-linux-r3521)
-* [JetPack 5.1 page](https://developer.nvidia.com/embedded/jetpack-sdk-1)
+* [JetPack 5.1 page](https://developer.nvidia.com/embedded/jetpack-sdk-51)
 
 ## Machine changes
 
