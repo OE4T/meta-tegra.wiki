@@ -1,6 +1,4 @@
-Pending: https://github.com/OE4T/meta-tegra/pull/1164
-
-As of XX XXX 2023, the `master` supports Jetson Linux R35.2.1 and JetPack 5.1.
+As of 08 Feb 2023, the `master` branch supports Jetson Linux R35.2.1 and JetPack 5.1.
 
 # Changes from L4T R35.1.0/JetPack 5.0.2
 
