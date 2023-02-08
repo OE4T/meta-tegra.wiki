@@ -8,7 +8,7 @@ See the release notes in the NVIDIA documentation for this release for informati
 
 ## Machine changes
 
-L4T R35.2.1 adds support for Jetson Orin NX 16GB production modules. A machine configuration for this module mounted on a Xavier NX development kit carrier board is available in the layer (`p3509-a02-p3767-0000.conf`).
+L4T R35.2.1 adds support for Jetson Orin NX 16GB production modules. A machine configuration for this module mounted on a Xavier NX development kit carrier board is available in the layer: [p3509-a02-p3767-0000.conf](https://github.com/OE4T/meta-tegra/blob/master/conf/machine/p3509-a02-p3767-0000.conf).
 
 
 ## BSP changes
