@@ -1,4 +1,4 @@
-As of 08 Feb 2023, the `master` branch supports Jetson Linux R35.2.1 and JetPack 5.1.
+As of 08 Feb 2023, the `master`, `langdale`, and `kirkstone` branches support Jetson Linux R35.2.1 and JetPack 5.1.
 
 # Changes from L4T R35.1.0/JetPack 5.0.2
 
