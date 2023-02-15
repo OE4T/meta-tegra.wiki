@@ -19,7 +19,7 @@ UEFI and OP-TEE are now built from source by default, rather than using the pre-
 
 ### Kernel changes
 
-No major updates to the kernel, which is still based on 5.1.104.
+No major updates to the kernel, which is still based on 5.10.104.
 
 ## JetPack changes
 
