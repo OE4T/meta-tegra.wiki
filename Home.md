@@ -7,3 +7,5 @@ For real-time communication, the OE4T project uses https://gitter.im/OE4T/commun
 For historical archive of the OE4T slack channel, use [this link](https://join.slack.com/t/oe4t/shared_invite/zt-mjae65cg-xc7bDpmKpbeTMumekGIlvw) to access or join.  This discussion is now read only.
 
 See the thread at https://github.com/OE4T/meta-tegra/discussions/515 for monthly meeting schedules.
+
+Finally, see [this page](https://github.com/OE4T/meta-tegra/wiki/OE4T-Contributor-Guide) for information about contributing to the project as well as information about testing and test coverage.  This project is built and supported by volunteers and we greatly appreciate your participation.
