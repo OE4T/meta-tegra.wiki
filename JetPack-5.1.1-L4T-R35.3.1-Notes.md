@@ -32,4 +32,6 @@ DeepStream SDK updates usually lag new JetPack releases.  Will update if/when a 
 
 # Known Issues
 * The `nvpmodel` may fail with an error on the first boot after flashing an Orin device.  You can clear this problem by using the `nvpmodel` command to select a power model configuration, then rebooting (changing the power model may prompt you to reboot immediately).
+* Soft reboots on the Orin Nano devkit may fail during OP-TEE startup with a `Heap free list corrupted !!!` error.  Powering off the device for 10 seconds, then powering it back on, clears the problem.
+* The `nvfancontrol` daemon on the Orin Nano devkit may raise the fan to the highest speed and log warnings about `Failed to open empty file! (Bad address)`.
 * There are still some known issues outstanding with the JetPack 5 integration.  See [this issues list](https://github.com/OE4T/meta-tegra/issues?q=is%3Aissue+is%3Aopen+milestone%3A%22JetPack+5%22) for the current status.  Any help with resolving these issues would be appreciated!
