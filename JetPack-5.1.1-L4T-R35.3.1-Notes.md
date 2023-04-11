@@ -16,7 +16,9 @@ Other than the new hardware support, no major changes to the layer for the BSP u
 
 ### Kernel changes
 
-No major updates to the kernel, which is still based on 5.10.104.
+There are no major updates to the kernel, which is still based on 5.10.104.
+
+**NOTE,** however, that if you have a custom machine configuration based on one of the Xavier modules (tegra194), you should update your `KERNEL_ARGS` setting to add `video=efifb:off` as a kernel parameter to avoid system crashes at boot time.
 
 ## JetPack changes
 
