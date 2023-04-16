@@ -1,4 +1,4 @@
-As of 09 Apr 2023, the master branch supports JetPack 5.1.1/L4T R35.3.1.
+As of 16 Apr 2023, the master, mickledore, and kirkstone branches support JetPack 5.1.1/L4T R35.3.1.
 
 # Changes from L4T R35.2.1/JetPack 5.1.0
 
@@ -12,7 +12,7 @@ L4T R35.3.1 adds support for the Jetson Orin Nano developer kit. Machine configu
 
 ## BSP changes
 
-Other than the new hardware support, no major changes to the layer for the BSP update.
+Other than the new hardware support, no major changes to the layer for the BSP update.  The secureboot overlay that NVIDIA issued to fix problems with Orin secure boot support (specifically, using SBKPKC signing + encryption) for R35.2.1 is also applied here.
 
 ### Kernel changes
 
