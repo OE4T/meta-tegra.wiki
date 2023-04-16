@@ -1,4 +1,4 @@
-As of 16 Apr 2023, the master, mickledore, and kirkstone branches support JetPack 5.1.1/L4T R35.3.1.
+As of 16 Apr 2023, the `master`, `mickledore`, and `kirkstone` branches support JetPack 5.1.1/L4T R35.3.1.
 
 # Changes from L4T R35.2.1/JetPack 5.1.0
 
