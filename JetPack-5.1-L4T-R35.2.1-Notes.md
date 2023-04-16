@@ -1,5 +1,5 @@
 As of 08 Feb 2023, the `master`, `langdale`, and `kirkstone` branches support Jetson Linux R35.2.1 and JetPack 5.1.
-As of 16 Apr 2023, `master` and `kirkstone` have been updated to JetPack 5.1.1/L4T R35.3.1.
+As of 16 Apr 2023, `master` and `kirkstone` have been updated to [JetPack 5.1.1/L4T R35.3.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.1-L4T-R35.3.1-Notes)
 
 # Changes from L4T R35.1.0/JetPack 5.0.2
 
