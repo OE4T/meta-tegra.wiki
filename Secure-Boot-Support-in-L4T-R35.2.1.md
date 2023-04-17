@@ -21,7 +21,7 @@ TEGRA_SIGNING_ARGS = "-u /path/to/pkc-signing-key.pem -v /path/to/sbk.key --user
 ```
 These arguments parallel the ones used with the L4T `flash.sh` script for signing:
 * The `-u` option takes the path name of the RSA private key for PKC signing.
-* The `-v` option takes the path name of the SBK key used for encrypting the binaries loaded at boot time (only supported on T194 platforms in R35.2.1).
+* The `-v` option takes the path name of the SBK key used for encrypting the binaries loaded at boot time.
 * The `--user_key` option takes the path name of the encryption key you create for use with the [NVIDIA sample OP-TEE TAs](https://docs.nvidia.com/jetson/archives/r35.2.1/DeveloperGuide/text/SD/Security/OpTee.html#secure-samples).
 
 Note that with R35.2.1, the `--user_key` encryption key is used only for the XUSB firmware.
