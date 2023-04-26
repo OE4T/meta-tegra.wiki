@@ -24,7 +24,7 @@ These arguments parallel the ones used with the L4T `flash.sh` script for signin
 * The `-v` option takes the path name of the SBK key used for encrypting the binaries loaded at boot time.
 * The `--user_key` option takes the path name of the encryption key you create for use with the [NVIDIA sample OP-TEE TAs](https://docs.nvidia.com/jetson/archives/r35.2.1/DeveloperGuide/text/SD/Security/OpTee.html#secure-samples).
 
-Note that with R35.2.1, the `--user_key` encryption key is used only for the XUSB firmware.
+Note that with R35.2.1, the `--user_key` encryption key is used only for the XUSB firmware.  Starting with R35.3.1, the user encryption key is not used for *any* of the boot firmware.
 
 Build-time bootloader signing will be performed on the boot-related files in the `tegraflash` package for flashing, as well as the entries in any bootloader update payloads (BUPs).
 
