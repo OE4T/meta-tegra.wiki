@@ -1,17 +1,36 @@
-# TL;DR
+While not enabled by default (except on the Jetsons that use the U-Boot bootloader), you can use the
+L4T `extlinux.conf` support in your builds.
 
+# For L4T R35.x
+
+In the `kirkstone` and later branches based on the L4T R35.x series of releases, set `UBOOT_EXTLINUX = "1"` to configure the build to use an `extlinux.conf` file.  See the comments in [l4t-extlinux-config.bbclass](https://github.com/OE4T/meta-tegra/blob/master/classes/l4t-extlinux-config.bbclass) for additional configuration settings you can use.
+
+## Caveats
+
+* The upstream UEFI bootloader does not implement this; it was tacked on by NVIDIA in their `L4TLauncher` EFI application.
+* The ext4 filesystem implementation that NVIDIA provides has some bugs/limitations, and does not support all the features of that filesystem.
+* The `extlinux.conf` syntax supported in `L4TLauncher` is not the same as U-Boot's, and the parsing code isn't the most robust/forgiving, so be careful about any modifications you may want to make, to avoid boot failures.
+
+# For L4T R32.x
+
+In L4T R32.x:
+
+* The TX1/Nano platforms use U-Boot by default, so no changes are required to use `extlinux.conf` files. 
+* The TX2 platform defaults to using U-Boot which supports `extlinux.conf`.  TX2 builds can be configured to use `cboot` without U-Boot, and the TX2 `cboot` implementation does not support `extlinux.conf`.
+* The Xavier platforms have a different `cboot` code base which (unlike the TX2 implementation) *does* have some support for `extlinux.conf` files.  The rest of this page covers the Xavier implementation.
+
+## Configuring Xavier extlinux.conf support
 Add the `cboot-extlinux` package to your image to enable booting your Xavier device
 with the kernel loaded from `/boot` in the rootfs instead from from a separate partition.
-This is only available in kirkstone and later branches, and is only supported on Xavier (t194)
-devices.
+This is only available in the `kirkstone-l4t-r32.7.x` branch (as of this writing).
 
-Use with caution.  Not recommended for production use.
+**Use with caution.**  Not recommended for production use.
 
-# Notes
+### Notes
 
 The cboot bootloader on the Xavier (t194) platforms has support for loading the kernel, initial ramdisk,
 and device tree from files in the rootfs, rather than the `kernel` partition. The stock L4T BSP has
-supported this from several releases, installing the kernel image and initrd into `/boot` and
+supported this for several releases, installing the kernel image and initrd into `/boot` and
 a `/boot/extlinux/extlinux.conf` file that cboot uses to locate the files. This can simplify kernel
 development by eliminating the need to reflash the device to boot with updated kernels.
 
@@ -28,7 +47,7 @@ to load the kernel, initrd, and/or device tree based on the path names in the fi
 not configured in that file (or all of them, if the file does not exist), cboot falls back to loading them
 from partitions on the device (`kernel` for the kernel+initrd, `kernel-dtb` for the device tree).
 
-# extlinux.conf file format
+### extlinux.conf file format
 
 The format of the configuration file is a subset of the format used in the
 [distro boot](https://source.denx.de/u-boot/u-boot/-/blob/master/doc/README.distro)
@@ -39,14 +58,14 @@ file for more information.
 cboot crashes, making your device unbootable. Use caution when making any changes
 to the file.
 
-# Adding the device tree
+### Adding the device tree
 
 By default, the `cboot-extlinux` recipe installs the default kernel image and initrd
 (if configured to be separate from the kernel), but not the device tree, to align
 with the default stock L4T setup. Set `UBOOT_EXTLINUX_FDT = "/boot/${DTBFILE}"` in
 either a bbappend or in your `local.conf` to include the device tree.
 
-# Incompatible with A/B redundancy
+### Incompatible with A/B redundancy
 
 Using `cboot-extlinux` for loading the kernel is not compatible with the A/B
 redundancy mechanism - the kernel will always be loaded from the A rootfs partition.
@@ -59,7 +78,7 @@ update mechanism, since BUP payloads don't distinguish between the A and B slot 
 content. Some extra mechanism would be needed to keep the two CPUBL-CFG partitions
 synchronized with the corresponding rootfs partition GUIDs.
 
-# Filesystem restrictions
+### Filesystem restrictions
 
 This has only been tested with ext4-formatted root filesystems, and bugs found in
 cboot's ext4 implementation have been patched to make this work. Other filesystem types
