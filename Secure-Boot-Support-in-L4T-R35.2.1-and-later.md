@@ -63,10 +63,10 @@ $ cp /path/to/generated/UefiDefaultSecurityKeys.dts meta-my-layer/recipes-bsp/ue
 ```
 
 ## Enrolling UEFI keys at runtime
-The Jetson Linux documentation describes the process for enrolling UEFI keys and enabling UEFI secure boot at runtime. You will need to add some pacakges to your image build to make the necessary commands available.  As of this writing, runtime enrollment has not been tested.
+The Jetson Linux documentation describes the process for enrolling UEFI keys and enabling UEFI secure boot at runtime. You will need to add some packages to your image build to make the necessary commands available.  As of this writing, runtime enrollment has not been tested.
 
 # OP-TEE Trusted Application signing
-OP-TEE provides a mechanism for loading TAs from the "Rich Execution Environment" (REE, another term for the normal, non-secure OS), which must be signed with a key that is known the OP-TEE OS.  Read the [OP-TEE documentation on TAs](https://optee.readthedocs.io/en/latest/building/trusted_applications.html#) for more infomation.
+OP-TEE provides a mechanism for loading TAs from the "Rich Execution Environment" (REE, another term for the normal, non-secure OS), which must be signed with a key that is known the OP-TEE OS.  Read the [OP-TEE documentation on TAs](https://optee.readthedocs.io/en/latest/building/trusted_applications.html#) for more information.
 
 By default, a development/test key from the upstream OP-TEE source is compiled in; this configuration should **not** be used in any production device, since the key is publicly available.  You should generate a suitable RSA keypair as described in the OP-TEE documentation.  For build-time signing, add a bbappend for the `optee-os` recipe in one of your layers.  For build-time signing, your bbappend should resemble the following:
 ```
