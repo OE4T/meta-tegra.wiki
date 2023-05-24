@@ -35,6 +35,8 @@ You can elect to perform bootloader signing outside of the build process by addi
 
 To enable UEFI secure boot support, start by generating the PK, KEK, and DB keys and related configuration files, as described in the [UEFI Secure Boot](https://docs.nvidia.com/jetson/archives/r35.2.1/DeveloperGuide/text/SD/Security/SecureBoot.html#uefi-secureboot) section of the Jetson Linux documentation.
 
+It should be noted that UEFI boot is not compatible with the legacy secure boot supported on Tegra devices.
+
 ## Build-time UEFI signing
 
 During the build, signing of the EFI launcher app, the kernel, and device tree files is performed automatically when the following settings are present in your build configuration:
