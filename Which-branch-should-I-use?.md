@@ -1,6 +1,6 @@
 # Currently maintained branches #
 
-Last update: 16 Apr 2023
+Last update: 03 Jul 2023
 
 Branches are named for the OE-Core branch name each one tracks.
 
@@ -8,8 +8,8 @@ Active branches:
 * **master** - never stable, [L4T R35.3.1/JetPack 5.1.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.1-L4T-R35.3.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
 * **mickeldore** - [L4T R35.3.1/JetPack 5.1.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.1-L4T-R35.3.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
 * **kirkstone** - [L4T R35.3.1/JetPack 5.1.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.1-L4T-R35.3.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
-* **kirkstone-l4t-r32.7.x** - [L4T R32.7.3/JetPack 4.6.3](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.3-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
-* **dunfell** - [L4T R32.7.3/JetPack 4.6.3](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.3-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
+* **kirkstone-l4t-r32.7.x** - [L4T R32.7.4/JetPack 4.6.4](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.4-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
+* **dunfell** - [L4T R32.7.3/JetPack 4.6.4](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.4-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 
 Deprecated branches that receive less attention:
 * **langdale** - [L4T R35.2.1/JetPack 5.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1-L4T-R35.2.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX
