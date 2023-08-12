@@ -85,3 +85,11 @@ The `initrd-flash` script has a `--skip-bootloader` option for skipping the prog
 # Known issues
 * On an AGX Orin configured to use an external drive for the rootfs (NVMe), once it has been flashed using `initrd-flash`, the RCM boot of the `initrd-flash` kernel stops working; the NVMe-resident OS is booted instead.  This happens with the stock L4T initrd flashing tools also. To work around the problem, clear the partition table on the NVMe drive (e.g., using `sgdisk /dev/nvme0n1 --clear`) before resetting the Orin into recovery mode to start the re-flashing process.
 * On T210 platforms (TX1/Nano), if you use the normal `doflash.sh` script, boot binaries will get overwritten (due to the way the NVIDIA flashing tools work), and that will cause an "FDT_ERR_BADMAGIC" error if you later try to run `initrd-flash`.  The error is minor, and probably won't cause any real issues with the flashing/booting process.  To be safe, though, you should not mix normal and initrd-based flashing in the same tegraflash directory.
+
+# Customizing External Storage Size
+
+Beginning with Jetpack 5.1.2 (r35.4.1) (and https://github.com/OE4T/meta-tegra/commit/43e1bf6fb07650db1df1af575aa54cc0038481f2), the `TEGRA_EXTERNAL_DEVICE_SECTORS` variable is used to customize the total size of device containing the root filesystem (as well as all other partitions in `PARTITION_LAYOUT_EXTERNAL`).  The default size of this variable assumes a device which is at least 64GB in size.
+
+You may increase your root filesystem size to a value of around 60GB, leaving space for additional partitions by defining `ROOTFSPART_SIZE` to a 4K aligned value in bytes of ~60 GB using a setting like `ROOTFSPART_SIZE = "60064768000"` in your local.conf.
+
+If you have an external device larger than 64GB and would like to use this for a larger root filesystem, in addition to modifying `ROOTFSPART_SIZE` you will also need to adjust the `TEGRA_EXTERNAL_DEVICE_SECTORS` to specify a larger size in sectors.
