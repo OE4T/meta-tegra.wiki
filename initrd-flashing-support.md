@@ -37,13 +37,16 @@ TNSPEC_BOOTDEV:jetson-xavier-nx-devkit-emmc = "nvme0n1p1"
 
 1. Put the Jetson device into recovery mode and connect it to your host via the USB OTG port.
 2. Unpack the `tegraflash` tarball into an empty directory.
-3. `cd` to that directory and run `./initrd-flash` (using `sudo` if necessary) to start the flashing process.
+3. `cd` to that directory and run `./initrd-flash` to start the flashing process.
 
 The script:
 1. Uses the RCM boot feature to download a special [initrd and kernel](https://github.com/OE4T/meta-tegra/blob/master/recipes-core/images/tegra-initrd-flash-initramfs.bb) that sets up the device as a USB mass storage gadget.
 2. Waits for the USB storage device to appear on the host, then copies in the bootloader files and a command sequence for the target that instructs it to start the boot device update, and tells it which storage device(s) should be exported to the host for writing.
 3. Uses the `make-sdcard` script to write to storage device(s).  This happens in parallel with the target's programming of the boot device.
 4. Waits for the target to export another storage device to report its final status and the logs generated on the target. The script copies the device logs into a subdirectory.  When finished, it releases the storage device, and the target reboots automatically.
+
+**Note:** add the current Linux user to the `disk` group to avoid the usage of `sudo` to run `initrd-flash` script.
+
 
 # Re-flashing just the rootfs storage device
 The `initrd-flash` script has a `--skip-bootloader` option for skipping the programming of the boot partitions, so you can re-flash just the rootfs storage device.  You should only use this option if you have already programmed the boot partitions once with the versions you're using for your current build.
