@@ -1,4 +1,4 @@
-As of 02 Sep 2023, the `master` branch supports JetPack 5.1.2/L4T R35.4.1.
+As of 02 Sep 2023, the `master` and `mickledore` branches support JetPack 5.1.2/L4T R35.4.1.
 
 # Changes from L4T R35.3.1/JetPack 5.1.1
 
