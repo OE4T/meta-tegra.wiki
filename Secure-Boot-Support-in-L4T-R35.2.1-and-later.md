@@ -60,6 +60,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 EOF
 $ mkdir meta-my-layer/recipes-bsp/uefi/files
 $ cp /path/to/generated/UefiDefaultSecurityKeys.dts meta-my-layer/recipes-bsp/uefi/files/
+$ cp /path/to/generated/UefiUpdateSecurityKeys.dts meta-my-layer/recipes-bsp/uefi/files/
 ```
 
 ## Enrolling UEFI keys at runtime
