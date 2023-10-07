@@ -23,6 +23,8 @@ If the `bmaptool` command is available, it will be used for writing to the stora
 
 No additional host changes should be required. For running the `initrd-flash` script without `sudo`, the host changes mentioned in the "Avoiding sudo" section on the [Flashing the Jetson Dev Kit](https://github.com/OE4T/meta-tegra/wiki/Flashing-the-Jetson-Dev-Kit) wiki page still apply.
 
+Device-tree with `usb2-0` in `otg` mode - as [here](https://github.com/OE4T/linux-tegra-4.9/blob/oe4t-patches-l4t-r32.7.4/nvidia/platform/t19x/jakku/kernel-dts/common/tegra194-p3668-common.dtsi#L127).
+
 # Build configuration
 
 No configuration is required if you just want to use initrd flashing and still keep your rootfs on the Jetson's internal storage device. You only need to add a configuration setting if you want to configure your system to have its rootfs (`APP` partition) on an external storage device.  To do that, add a line to your `local.conf` such as:
