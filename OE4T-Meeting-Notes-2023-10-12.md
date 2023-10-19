@@ -2,7 +2,7 @@
 https://youtu.be/eB3BOiAdy8E
 
 # Attendees:
-
+8
 
 # Topics
 
