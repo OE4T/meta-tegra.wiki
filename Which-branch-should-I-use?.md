@@ -1,24 +1,25 @@
 # Currently maintained branches #
 
-Last update: 02 Sep 2023
+Last update: 01 Nov 2023
 
 Branches are named for the OE-Core branch name each one tracks.
 
 Active branches:
 * **master** - never stable, [L4T R35.4.1/JetPack 5.1.2](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.2-L4T-R35.4.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
-* **mickledore** - [L4T R35.4.1/JetPack 5.1.2](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.2-L4T-R35.4.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
+* **nanbield** - [L4T R35.4.1/JetPack 5.1.2](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.2-L4T-R35.4.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
 * **kirkstone** - [L4T R35.4.1/JetPack 5.1.2](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.2-L4T-R35.4.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
 * **kirkstone-l4t-r32.7.x** - [L4T R32.7.4/JetPack 4.6.4](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.4-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
-* **dunfell** - [L4T R32.7.4/JetPack 4.6.4](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.4-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 
 Deprecated branches that receive less attention:
-* **langdale** - [L4T R35.2.1/JetPack 5.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1-L4T-R35.2.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX
-* **dunfell-l4t-r32.6.1** - [L4T R32.6.1/JetPack 4.6](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.6.1-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
+* **mickledore** - [L4T R35.4.1/JetPack 5.1.2](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.2-L4T-R35.4.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
+* **dunfell** - [L4T R32.7.4/JetPack 4.6.4](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.4-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 
 Older branches, no longer actively maintained:
+* **langdale** - [L4T R35.2.1/JetPack 5.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1-L4T-R35.2.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX
 * **honister** - [L4T R32.6.1/JetPack 4.6](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.6.1-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 * **hardknott** - [L4T R32.5.2/JetPack 4.5.1](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.5.2-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 * **gatesgarth** - [L4T R32.4.4/JetPack 4.4.1](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.4.4-Notes) for TX1/TX2/Xavier/Xavier-NX/Nano/Nano-2GB
+* **dunfell-l4t-r32.6.1** - [L4T R32.6.1/JetPack 4.6](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.6.1-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 * **dunfell-l4t-r32.5.0** - [L4T R32.5.2/JetPack 4.5.1](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.5.2-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 * **dunfell-l4t-r32.4.3** - [L4T R32.4.3/JetPack 4.4](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.4.3-Notes) for TX1/TX2/Xavier/Xavier-NX/Nano
 * **dunfell-l4t-r32.4.2** - L4T R32.4.2/JetPack 4.4DP for TX1/TX2/Xavier/Xavier-NX/Nano
