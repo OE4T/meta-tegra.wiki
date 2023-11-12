@@ -1,10 +1,10 @@
 # Video
 https://youtu.be/3bR2fuZ9sK8
 
-# Attendees:
+# Attendees
 9
 
-#Topics
+# Topics
 * Shared captured learning on UEFI capsule signing
   * Driving a capsule update signed with own keys failed initially
   * NVIDIA’s documentation describes how to sign, but this presumes you are using the default key
