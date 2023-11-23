@@ -23,7 +23,7 @@ No major updates.  The upstream base was updated to 5.10.120.
 ## JetPack changes
 
 * VPI updated to version 2.3.9
-* Nsight updated to 2022.5
+* Nsight updated to 2023.2
 
 ## DeepStream SDK
 
