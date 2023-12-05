@@ -6,7 +6,7 @@ When paired with the UEFI [capsule update](https://github.com/OE4T/meta-tegra/pu
 
 By default, both the stock NVIDIA provided Jetpack image as well as OE4T images use the non redundant partition layouts.
 
-To use NVIDIA provided redundant partition layouts and automatically apply the necessary [dtb changes performed by NVIDIA's flash.sh script](todo), on branches which include https://github.com/OE4T/meta-tegra/pull/1428, you simply need to set `USE_REDUNDANT_FLASH_LAYOUT = "1"` in your distro configuration, custom MACHINE configuration, (or local.conf).  This is currently supported for all configurations other than Orin Nano/NX targets with the exception of `jetson-orin-nano-devkit-nvme`.  See the Troubleshooting notes below.
+To use NVIDIA provided redundant partition layouts and automatically apply the necessary [dtb changes performed by NVIDIA's flash.sh script](todo), on branches which include https://github.com/OE4T/meta-tegra/pull/1428, you simply need to set `USE_REDUNDANT_FLASH_LAYOUT_DEFAULT = "1"` in your distro configuration, custom MACHINE configuration, (or local.conf).  This is currently supported for most targets.  See the notes below for limitations.
 
 This configuration is set as the default for all supported targets when building with [tegra-demo-distro](https://github.com/OE4T/tegra-demo-distro).
 
@@ -16,7 +16,7 @@ See the sequence in https://github.com/OE4T/meta-tegra/pull/1428 to validate roo
 
 # Setting Up a Custom MACHINE
 
-Use these variables to setup a custom/new MACHINE with support for redundant flash layouts:
+Use these variables to setup a MACHINE or distro with support for redundant flash layouts:
 * `USE_REDUNDANT_FLASH_LAYOUT_DEFAULT` - Set to `"1"` in your distro layer to use redundant flash layouts for any supported MACHINEs
 * `ROOTFSPART_SIZE_DEFAULT` - Set with the size of the root filesystem partition when using the default (non-redundant) flash layout.  This size will be automatically divided by 2 when `USE_REDUNDANT_FLASH_LAYOUT` is selected.
 * `PARTITION_LAYOUT_TEMPLATE_DEFAULT` - set with the partition layout to use with the default (non, external, non redundant) flash layout, for instance `custom_layout.xml`.   Either provide a `custom_external_layout_rootfs_ab.xml` file or define `PARTITION_LAYOUT_TEMPLATE_REDUNDANT` with your redundant file.
@@ -28,7 +28,7 @@ Use these variables to setup a custom/new MACHINE with support for redundant fla
 
 Use `ROOTFSPART_SIZE`, `PARTITION_LAYOUT_EXTERNAL` and `PARTITION_LAYOUT_TEMPLATE` as done before changes in https://github.com/OE4T/meta-tegra/pull/1428, to provide your own implementation outside the BSP layer and ignore the setting of `USE_REDUNDANT_FLASH_LAYOUT`.
 
-# Orin Nano/NX Notes
+# Limitations
 
 NVIDIA does not provide a redundant flash layout for `flash_l4t_external.xml`.  Any targets which use `flash_l4t_external.xml`, which as of   https://github.com/OE4T/meta-tegra/pull/1295 include Orin NX 16 GB in P3509 carrier, Orin NX 16 GB in P3768 carrier, or Orin Nano 4GB in p3768 carrier use `HAS_REDUNDANT_PARTITION_LAYOUT_EXTERNAL ?= "0"` and therefore don't support the `USE_REDUNDANT_FLASH_LAYOUT` feature described here.  Alternatively, override `USE_REDUNDANT_FLASH_LAYOUT = "1"` and set `PARTITION_LAYOUT_EXTERNAL_DEFAULT ?= "flash_l4t_nvme.xml"` or your custom external layout, but be aware of issue https://github.com/OE4T/meta-tegra/discussions/1286.
 `
