@@ -63,3 +63,7 @@ In many cases it is desirable to avoid forking or patching the kernel sources. T
 PREFERRED_PROVIDER_virtual/dtb = "my-custom-devicetree"
 DTBFILE:jetson-machine-name = "devicetree-filename.dtb"
 ```
+
+# Custom Partitioning #
+
+See https://github.com/OE4T/meta-tegra/wiki/Rendundant-Rootfs-A-B-Partition-Support for suggestions regarding defining partition layout files for your MACHINE.
