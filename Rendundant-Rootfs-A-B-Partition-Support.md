@@ -22,7 +22,7 @@ Use these variables to setup a MACHINE or distro with support for redundant flas
 * `PARTITION_LAYOUT_TEMPLATE_DEFAULT` - set with the partition layout to use with the default (non, external, non redundant) flash layout, for instance `custom_layout.xml`.   Either provide a `custom_external_layout_rootfs_ab.xml` file or define `PARTITION_LAYOUT_TEMPLATE_REDUNDANT` with your redundant file.
 * `PARTITION_LAYOUT_TEMPLATE_DEFAULT_SUPPORTS_REDUNDANT` - Set to `"1"` if no `PARTITION_LAYOUT_TEMPLATE_REDUNDANT` is required for this MACHINE (and the same template is used for redundant or non redundant builds).
 * `PARTITION_LAYOUT_EXTERNAL_DEFAULT` - Set with the default partition layout when using an external device (sdcard or NVMe) for rootfs partition storage, for instance `custom_external_layout.xml`. Either provide a `custom_external_layout_rootfs_ab.xml` file or define `PARTITION_LAYOUT_EXTERNAL_REDUNDANT` with your redundant file.
-* `HAS_REDUNDANT_FLASH_LAYOUT_EXTERNAL` - Set to `"0"` if your MACHINE does not support a `PARTITION_LAYOUT_EXTERNAL_REDUNDANT` and therefore does not support `USE_REDUNDANT_FLASH_LAYOUT_DEFAULT` 
+* `HAS_REDUNDANT_PARTITION_LAYOUT_EXTERNAL` - Set to `"0"` if your MACHINE does not support a `PARTITION_LAYOUT_EXTERNAL_REDUNDANT` and therefore does not support `USE_REDUNDANT_FLASH_LAYOUT_DEFAULT` 
 
 ## Overriding BSP Layer Changes
 
