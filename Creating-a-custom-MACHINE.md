@@ -57,7 +57,7 @@ PACKAGE_EXTRA_ARCHS_append = " jetson-xavier-nx-devkit-emmc"
 
 # Custom Device Tree #
 
-In many cases it is desirable to avoid forking or patching the kernel sources. The devicetree bbclass can be used to create a custom dtb. An example [can found in the tegra demo distro](https://github.com/OE4T/tegra-demo-distro/commit/2215ed0c77139595d22c504df1e8ddb01c4b2b1d). To integrate a devicetree built in this manner, the following settings can be made in the machine definitiion or local.conf:
+In many cases it is desirable to avoid forking or patching the kernel sources. The devicetree bbclass can be used to create a custom dtb. An example [can found in the tegra demo distro](https://github.com/OE4T/tegra-demo-distro/commit/2215ed0c77139595d22c504df1e8ddb01c4b2b1d). To integrate a devicetree built in this manner, the following settings can be made in the machine definition or local.conf:
 
 ```
 PREFERRED_PROVIDER_virtual/dtb = "my-custom-devicetree"
