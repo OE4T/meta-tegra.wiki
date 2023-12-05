@@ -19,7 +19,7 @@ See the sequence in https://github.com/OE4T/meta-tegra/pull/1428 to validate roo
 # Setting Up a Custom MACHINE
 
 Use these variables to setup a MACHINE or distro with support for redundant flash layouts:
-* `USE_REDUNDANT_FLASH_LAYOUT_DEFAULT` - Set to `"1"` in your distro layer to use redundant flash layouts for any supported MACHINEs
+* `USE_REDUNDANT_FLASH_LAYOUT_DEFAULT` - Set to `"1"` in your distro layer to use redundant flash layouts for any supported MACHINEs.  Set to `"0"` to use default layouts from NVIDIA when using tegra-demo-distro (this is the default for the standalone BSP layer).
 * `ROOTFSPART_SIZE_DEFAULT` - Set with the size of the root filesystem partition when using the default (non-redundant) flash layout.  This size will be automatically divided by 2 when `USE_REDUNDANT_FLASH_LAYOUT` is selected.
 * `PARTITION_LAYOUT_TEMPLATE_DEFAULT` - set with the partition layout to use with the default (non, external, non redundant) flash layout, for instance `custom_layout.xml`.   Either provide a `custom_external_layout_rootfs_ab.xml` file or define `PARTITION_LAYOUT_TEMPLATE_REDUNDANT` with your redundant file.
 * `PARTITION_LAYOUT_TEMPLATE_DEFAULT_SUPPORTS_REDUNDANT` - Set to `"1"` if no `PARTITION_LAYOUT_TEMPLATE_REDUNDANT` is required for this MACHINE (and the same template is used for redundant or non redundant builds).
