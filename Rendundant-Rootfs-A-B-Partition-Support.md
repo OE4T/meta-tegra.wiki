@@ -2,6 +2,8 @@ As of the latest Jetpack 5 r35.x releases, NVIDIA provides partition layouts whi
 
 When paired with the UEFI [capsule update](https://github.com/OE4T/meta-tegra/pull/1285) feature, a redundant root filesystem supports switching the root filesystem, kernel, and kernel dtb to match the updated bootloader slot.  When paired with an update tool which can update kernel, dtb and rootfs partitions (swupdate, rauc, mender, or others) the process of performing capsule update can also switch to an updated rootfs through the redundant rootfs feature.
 
+If you have the available root filesystem space to support redundant rootfs, using a redundant partition layout at the outset of your project might give you the option to support updates later without a repartition (or tegraflash) of the device.
+
 # Selecting Redundant Root Filesystem Partition Layout
 
 By default, both the stock NVIDIA provided Jetpack image as well as OE4T images use the non redundant partition layouts.
