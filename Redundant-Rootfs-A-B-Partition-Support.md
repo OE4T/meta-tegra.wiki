@@ -1,3 +1,5 @@
+As of 08 Dec 2023, this feature is supported in the kirkstone, mickledore, nanbield, and master branches.
+
 As of the latest Jetpack 5 r35.x releases, NVIDIA provides partition layouts which support [Root File System Redundancy](https://docs.nvidia.com/jetson/archives/r35.4.1/DeveloperGuide/text/SD/RootFileSystem.html#root-file-system-redundancy), whereby bootloader slots and rootfs slots are paired together to support automatically selecting the associated root filesystem partition at boot to match the selected bootloader slot.  The selected bootloader slot, a or b, will select the corresponding rootfs slot a or b.
 
 When paired with the UEFI [capsule update](https://github.com/OE4T/meta-tegra/pull/1285) feature, a redundant root filesystem supports switching the root filesystem, kernel, and kernel dtb to match the updated bootloader slot.  When paired with an update tool which can update kernel, dtb and rootfs partitions (swupdate, rauc, mender, or others) the process of performing capsule update can also switch to an updated rootfs through the redundant rootfs feature.
