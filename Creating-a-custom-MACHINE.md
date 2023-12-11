@@ -66,4 +66,4 @@ DTBFILE:jetson-machine-name = "devicetree-filename.dtb"
 
 # Custom Partitioning #
 
-See https://github.com/OE4T/meta-tegra/wiki/Rendundant-Rootfs-A-B-Partition-Support for suggestions regarding defining partition layout files for your MACHINE.
+See https://github.com/OE4T/meta-tegra/wiki/Redundant-Rootfs-A-B-Partition-Support for suggestions regarding defining partition layout files for your MACHINE.
