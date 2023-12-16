@@ -10,6 +10,9 @@ Active branches:
 * **kirkstone** - [L4T R35.4.1/JetPack 5.1.2](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.2-L4T-R35.4.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
 * **kirkstone-l4t-r32.7.x** - [L4T R32.7.4/JetPack 4.6.4](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.4-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 
+Work in progress:
+* **wip-l4t-r36.2.0-dp** - [L4T R36.2/JetPack 6 Developer Preview](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.0-Developer-Preview-L4T-36.2-Notes) - for Jetson Orin platforms only
+
 Deprecated branches that receive less attention:
 * **mickledore** - [L4T R35.4.1/JetPack 5.1.2](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.2-L4T-R35.4.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
 * **dunfell** - [L4T R32.7.4/JetPack 4.6.4](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.4-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
