@@ -28,7 +28,7 @@ Many of the JetPack packages have been updated, including CUDA (to 12.2).  See t
 
 ## DeepStream SDK
 
-The DeepStream SDK has been updated to version 6.4. As of 16 Dec 2024, the recipe in the [meta-tegra-community](https://github.com/OE4T/meta-tegra-community) repo has _not yet_ been updated.
+The DeepStream SDK has been updated to version 6.4. As of 16 Dec 2023, the recipe in the [meta-tegra-community](https://github.com/OE4T/meta-tegra-community) repo has _not yet_ been updated.
 
 # Other Notes
 
