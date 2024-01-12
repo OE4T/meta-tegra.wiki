@@ -9,8 +9,8 @@ https://youtu.be/MH4c6qB7UO0
   * Recent change in master and nanbield for oldest kernel
   * Bumped up to 5.15 in nanbield.
   * Led to glibc trying to use syscalls we don’t have.
-  * Changed packager to be distro specific.
-  * If you have a custom distro and other aarch64 targets you’ll notice glibc gets built specifically for tegras.  Won’t get any benefit of package changes between aarch64 changes.
+  * Changed TUNE_PKGARCH to be tegra-specific.
+  * If you have a custom distro and other aarch64 targets you’ll notice glibc gets built specifically for tegras.  Won’t get any benefit of package sharing between tegra and the other aarch64 targets.
   * 5.15 syscall changes in kernel made it easier to implement 64 bit timestamps consistently, handles year 2038 problem.
   * Will remove this once moving to Rel36.
 * NVIDIA container support - upgraded to correspond to version in L4T in r35.
