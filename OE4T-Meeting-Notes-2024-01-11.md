@@ -44,6 +44,7 @@ https://youtu.be/MH4c6qB7UO0
   * Can then load software with development key signed user images.
   * On Ubuntu 22.04 with newer SSL.  Keys were in a format it didn’t expect.  Last forum response said the developer guide is still based off Ubuntu 20.04.
   * `generate_fskp_blob()` in `odmfuse.func` is used to program FSKP keys.
+  * See follow up in element [here](https://matrix.to/#/!qJMWWUfzttaurEBEqL:gitter.im/$9T_ZjO3fq_E_-AsMSSX537o9dvFNnWL_vVyxAC1xkwA?via=gitter.im&via=matrix.org) - this was a result of missing absolute path to `odmfuse_pkc.xml` and old copy from previous run with development build.
 * CFP for EOSS/ELC in April 2024 (Seattle) ends January 14
   * Should we talk about Jetpack 6 changes given GA may have occurred before?
   * Have been burned by writing CFP before things are done.
