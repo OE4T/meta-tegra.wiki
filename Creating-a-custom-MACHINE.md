@@ -28,6 +28,54 @@ Jetson Xavier NX systems are similar to Jetson AGX Xavier, but (as of this writi
 boot-time files.  Consult the NVIDIA documentation for customization steps, and see the Jetson-TX2 section above
 for information on how to integrate your customized files into the build.
 
+# Jetson Orin
+This guide is based on Jetson Linux R35.4.1 so change bbappend names accordingly if you use a different release. Occurences of `${machine}` should be replaced by your machine name.
+
+## Create a new machine config
+Create a new Machine configuration at `conf/machine/${machine}.conf` in your layer.
+For guidance on what it should contain look at any of the machine configurations in `meta-tegra`.
+
+## Create a new flash config
+Create a new flash configuration `recipes-bsp/tegra-binaries/tegra-flashvars/${machine}/flashvars`. You can start by copying one of the `flashvars` files in `meta-tegra`.
+To use the newly created `flashvars` file create the following `recipes-bsp/tegra-binaries/tegra-flashvars_35.4.1.bbappend`:
+```
+FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
+```
+
+## Add pinmux dtsi files
+Generate the pinmux dtsi files with the [Nvidia pinmux Excel sheet](https://developer.nvidia.com/downloads/jetson-orin-nx-and-orin-nano-series-pinmux-config-template) (or [this one for Orin AGX](https://developer.nvidia.com/embedded/secure/jetson/agx_orin/jetson_agx_orin_pinmux_config_template.xlsm)).
+Rename the resulting files to start with `tegra234-` (Otherwise `meta-tegra` has issues handling them.) and convert line endings to Unix using `dos2unix`. Copy the files to `recipes-bsp/tegra-binaries`.
+Install the files with following `tegra_bootfiles_35.4.1.bbappend`:
+```
+# Hack: The fetch task is disabled on this recipe, so the following is just for the task signature.
+FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
+SRC_URI:append:${machine} = "\
+    file://tegra234-${machine}-gpio-default.dtsi \
+    file://tegra234-${machine}-padvoltage-default.dtsi \
+    file://tegra234-${machine}-pinmux.dtsi \
+"
+
+# Hack: As the fetch task is disabled for this recipe, we have to directly access the files."
+CUSTOM_DTSI_DIR := "${THISDIR}/${BPN}"
+do_install:append:${machine}() {
+    install -m 0644 ${CUSTOM_DTSI_DIR}/tegra234-${machine}-gpio-default.dtsi ${D}${datadir}/tegraflash/
+    install -m 0644 ${CUSTOM_DTSI_DIR}/tegra234-${machine}-padvoltage-default.dtsi ${D}${datadir}/tegraflash/
+    install -m 0644 ${CUSTOM_DTSI_DIR}/tegra234-${machine}-pinmux.dtsi ${D}${datadir}/tegraflash/
+```
+(Don't forget to replace `${machine}` with your machine name.)
+
+Then modify `flashvars` to use the files:
+- `PINMUX_CONFIG` should be set to your `tegra234-${machine}-pinmux.dtsi`
+- `PMC_CONFIG` should be set to your `tegra234-${machine}-padvoltage-default.dtsi`
+
+## (Optionally) disable board EEPROM usage
+As explained in the _Platform Adaptation and Bring-Up Guide_ by Nvidia, you might want to disable the usage of the board EEPROM.
+For that create a copy of the file used in `flashvars` for `MB2BCT_CFG` and modify it according to the Nvidia guide.
+Include this new file in Yocto the same way as explained in [Add pinmux dtsi files](#add-pinmux-dtsi-files) and update `MB2BCT_CFG` in `flashvars` with the new file name.
+
+## Use a custom device tree
+See [Custom Device Tree](#custom-device-tree) and apply the described changes to your `${machine}.conf`.
+
 # Customizing the kernel
 For custom hardware, you'll probably need to modify the kernel in at least one of the following ways:
 * Custom kernel configuration
