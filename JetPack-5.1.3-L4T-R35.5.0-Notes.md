@@ -14,6 +14,8 @@ No new machines in this release.
 
 Updates in this release, as they apply to OE/Yocto builds, are mainly fixes and improvements to the existing boot firmware and low-level libraries.
 
+Storage layouts (the `flash_*.xml` files) have been updated slightly over R35.4.1. If you have a custom storage layout you have derived from an earlier version of L4T, you should review the differences for any adjustments you may need to make.
+
 ### Kernel changes
 
 The upstream base was updated to 5.10.192.
