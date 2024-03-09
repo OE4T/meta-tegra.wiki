@@ -95,6 +95,6 @@ The `initrd-flash` script has a `--skip-bootloader` option for skipping the prog
 
 Beginning with Jetpack 5.1.2 (r35.4.1) (and [this commit](https://github.com/OE4T/meta-tegra/commit/43e1bf6fb07650db1df1af575aa54cc0038481f2)), the `TEGRA_EXTERNAL_DEVICE_SECTORS` variable is used to customize the total size of device containing the root filesystem (as well as all other partitions in `PARTITION_LAYOUT_EXTERNAL`).  The default size of this variable assumes a device which is at least 64GB in size.
 
-You may increase your root filesystem size to a value of around 60GB, leaving space for additional partitions by defining `ROOTFSPART_SIZE` to a 4K aligned value in bytes of ~60 GB using a setting like `ROOTFSPART_SIZE = "60064768000"` in your local.conf.
+You may increase your root filesystem size to a value of around 30GB, leaving space for two root filesystem partitions (to support A/B redundancy) and additional partitions by defining `ROOTFSPART_SIZE` to a 4K aligned value in bytes of ~30 GB using a setting like `ROOTFSPART_SIZE = "30032384000"` in your local.conf.
 
-If you have an external device larger than 64GB and would like to use this for a larger root filesystem, in addition to modifying `ROOTFSPART_SIZE` you will also need to adjust the `TEGRA_EXTERNAL_DEVICE_SECTORS` to specify a larger size in sectors.
+If you have an external device larger than 64GB and would like to use this for a larger root filesystem, in addition to modifying `ROOTFSPART_SIZE` you will also need to adjust the `TEGRA_EXTERNAL_DEVICE_SECTORS` to specify a larger size in sectors.  For instance, to specify a ~60 GB rootfs on a 128 GB flash drive use `ROOTFSPART_SIZE = "60064768000"`and `TEGRA_EXTERNAL_DEVICE_SECTORS = "250000000"`
