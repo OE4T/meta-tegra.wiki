@@ -11,7 +11,7 @@ Set the `KERNEL_DEVICETREE_APPLY_OVERLAYS` variable to a blank-separate list of 
 ## Example
 For example, to configure a Jetson Xavier NX development kit for IMX477 and IMX219 cameras, you would add the following line to your `$BUILDDIR/conf/local.conf` file:
 
-        KERNEL_DEVICE_TREE_APPLY_OVERLAYS:jetson-xavier-nx-devkit = "tegra194-p3668-all-p3509-0000-camera-imx477-imx219.dtbo"
+        KERNEL_DEVICETREE_APPLY_OVERLAYS:jetson-xavier-nx-devkit = "tegra194-p3668-all-p3509-0000-camera-imx477-imx219.dtbo"
 
 # Other possible use cases
 For U-Boot-based Jetsons, the `.dtbo` files will get populated into the `/boot` directory in the rootfs, and you could modify the `/boot/extlinux/extlinux.conf` file to add an `FDTOVERLAY` line to have one or more overlays applied at boot time. Unfortunately, OE-Core's support for generating `extlinux.conf` content does not include support for `FDTOVERLAY` lines, so to make such a change you would have to work out a way to rewrite that file in a bbappend.
