@@ -20,6 +20,12 @@ Storage layouts (the `flash_*.xml` files) have been updated slightly over R35.4.
 
 The upstream base was updated to 5.10.192.
 
+### UEFI changes
+
+For secured devices, UEFI now authenticates its variables.  **This requires the addition of an authentication key to the EKB,** without which your secured device will not boot.  This also means that an OTA update from an earlier R35.x release will require that your OTA package also update the EKB, so be warned.
+
+For more information , see [this thread on the developer forum](https://forums.developer.nvidia.com/t/jetpack-5-1-3-boot-error-with-all-security-enabled/284400).
+
 ## JetPack changes
 
 * VPI updated to version 2.4.8
