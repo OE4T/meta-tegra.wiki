@@ -1,4 +1,4 @@
-As of 18 Mar 2024, the `master` branch supports JetPack 5.1.3/L4T R35.5.0.
+As of 23 Mar 2024, the `master` branch supports JetPack 5.1.3/L4T R35.5.0, and the `wip-l4t-r35.5.0` branch has been rebased onto `kirkstone` for back-porting the R35.5.0 update to that LTS branch.
 
 # Changes from L4T R35.4.1/JetPack 5.1.2
 
