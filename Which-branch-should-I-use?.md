@@ -1,6 +1,6 @@
 # Currently maintained branches #
 
-Last update: 18 Dec 2024
+Last update: 18 Mar 2024
 
 Branches are named for the OE-Core branch name each one tracks.
 
