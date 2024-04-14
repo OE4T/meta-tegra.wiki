@@ -5,10 +5,12 @@ L4T `extlinux.conf` support in your builds.
 
 In the `kirkstone` and later branches based on the L4T R35.x series of releases, set `UBOOT_EXTLINUX = "1"` to configure the build to use an `extlinux.conf` file.  See the comments in [l4t-extlinux-config.bbclass](https://github.com/OE4T/meta-tegra/blob/master/classes/l4t-extlinux-config.bbclass) for additional configuration settings you can use.
 
+The stock Jetson Linux that NVIDIA provides uses L4TLauncher and `extlinux.conf` by default.  
+
 ## Caveats
 
 * The upstream UEFI bootloader does not implement this; it was tacked on by NVIDIA in their `L4TLauncher` EFI application.
-* The ext4 filesystem implementation that NVIDIA provides has some bugs/limitations, and does not support all the features of that filesystem.
+* The ext4 filesystem implementation that NVIDIA provides in their bootloader may have some bugs/limitations that could prevent it from reading the `extlinux.conf` or other files in your root filesystem.  Using newer ext4 features, or non-ext4 filesystems for your root filesystem, could lead to boot failures.
 * The `extlinux.conf` syntax supported in `L4TLauncher` is not the same as U-Boot's, and the parsing code isn't the most robust/forgiving, so be careful about any modifications you may want to make, to avoid boot failures.
 
 # For L4T R32.x
