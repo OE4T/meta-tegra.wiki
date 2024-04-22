@@ -5,7 +5,7 @@ L4T `extlinux.conf` support in your builds.
 
 In the `kirkstone` and later branches based on the L4T R35.x series of releases, set `UBOOT_EXTLINUX = "1"` to configure the build to use an `extlinux.conf` file.  (As of 14 Apr 2024, `"1"` is now the default setting in the `master` branch.)
 
-See the comments in [l4t-extlinux-config.bbclass](https://github.com/OE4T/meta-tegra/blob/master/classes/l4t-extlinux-config.bbclass) for additional configuration settings you can use.
+See the comments in [l4t-extlinux-config.bbclass](https://github.com/OE4T/meta-tegra/blob/master/classes-recipe/l4t-extlinux-config.bbclass) for additional configuration settings you can use.
 
 
 
