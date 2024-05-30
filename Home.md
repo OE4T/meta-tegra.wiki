@@ -6,7 +6,7 @@ For real-time communication, the OE4T project uses https://gitter.im/OE4T/commun
  * See apps at https://gitter.im/apps
  * Also available over IRC - see https://gitlab.com/gitterHQ/irc-bridge/-/wikis/Client-configuration for client configuration details
 
-For historical archive of the OE4T slack channel, use [this link](https://join.slack.com/t/oe4t/shared_invite/zt-mjae65cg-xc7bDpmKpbeTMumekGIlvw) to access or join.  This discussion is now read only.
+Ignore any historical references to slack as this repository is no longer available.
 
 See the thread at https://github.com/OE4T/meta-tegra/discussions/515 for monthly meeting schedules.
 
