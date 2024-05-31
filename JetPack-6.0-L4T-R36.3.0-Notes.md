@@ -12,9 +12,7 @@ L4T R36.x supports **only** Jetson Orin modules and development kits.  Support f
 
 ## BSP changes
 
-Updates in this release, as they apply to OE/Yocto builds, are mainly fixes and improvements to the existing boot firmware and low-level libraries.
-
-For multimedia support, the deprecated `nvbuf_utils` library was removed in this release.
+Updates in this release, as they apply to OE/Yocto builds, are mainly fixes and "improvements" to the existing boot firmware and low-level libraries.  This includes new versions of the secure OS (TF-A and OP-TEE) and the UEFI bootloader.
 
 ### Kernel changes
 
