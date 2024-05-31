@@ -31,3 +31,6 @@ The DeepStream SDK has been updated to version 7.0.
 # Other Notes
 
 * There are several known issues documented in the release notes, which are worth reviewing. In particular, USB connectivity during flashing can sometimes be a problem. Workarounds mentioned in the release notes include swapping cables and/or USB ports on your host PC, and rebooting your host PC if you encounter flashing failures.
+* The NVIDIA-specific userland DRM library (`libdrm-nvdc`) has been removed in this release.
+* Vulkan support is present, but you must manually include the `tegra-libraries-vulkan` package in your image to install the necessary configuration file for the Vulkan dispatcher. While NVIDIA now also supports VulkanSC in Jetson Linux, recipes to install those libraries are not yet available.
+* Jetson-specific patches for wayland and weston are no longer needed.
