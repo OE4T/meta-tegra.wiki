@@ -1,12 +1,10 @@
-As of 16 Dec 2023, the `wip-l4t-r36.2.0-dp` branch supports JetPack 6.0 DP/L4T R36.2.0.  This is a **Developer Preview** release of
-JetPack and Jetson Linux, and is not suitable for production use.  The branch is considered work in progress, and is subject to major
-changes, rebasing, and eventual deletion from the repository (expected after the GA release of JetPack 6.0).
+As of 31 May 2024, the `master` branch supports JetPack 6.0/L4T R36.3.0.
 
 # Changes from L4T R35.3.1/JetPack 5.1.1
 
 See the release notes in the NVIDIA documentation for this release for information on new and updated features:
-* [Jetson Linux R36.2 page](https://developer.nvidia.com/embedded/jetson-linux-r362)
-* [JetPack 6.0 DP page](https://developer.nvidia.com/embedded/jetpack-sdk-60dp)
+* [Jetson Linux R36.3.0 page](https://developer.nvidia.com/embedded/jetson-linux-r363)
+* [JetPack 6.0 page](https://developer.nvidia.com/embedded/jetpack-sdk-60)
 
 ## Machine changes
 
@@ -28,10 +26,8 @@ Many of the JetPack packages have been updated, including CUDA (to 12.2).  See t
 
 ## DeepStream SDK
 
-The DeepStream SDK has been updated to version 6.4. As of 16 Dec 2023, the recipe in the [meta-tegra-community](https://github.com/OE4T/meta-tegra-community) repo has _not yet_ been updated.
+The DeepStream SDK has been updated to version 7.0.
 
 # Other Notes
 
-* There are several known issues documented in the release notes, which are worth reviewing.
-* NVIDIA states that security features (secure boot, etc.) are **not** supported in the Developer Preview.
-* The NVIDIA Developer Forum already has several threads about other issues.
+* There are several known issues documented in the release notes, which are worth reviewing. In particular, USB connectivity during flashing can sometimes be a problem. Workarounds mentioned in the release notes include swapping cables and/or USB ports on your host PC, and rebooting your host PC if you encounter flashing failures.
