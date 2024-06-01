@@ -1,4 +1,4 @@
-As of 31 Mar 2024, the `master` and `kirkstone` branches support JetPack 5.1.3/L4T R35.5.0.
+As of 01 June 2024, the `scarthgap-l4t-r35.x` and `kirkstone` branches support JetPack 5.1.3/L4T R35.5.0.
 
 # Changes from L4T R35.4.1/JetPack 5.1.2
 
