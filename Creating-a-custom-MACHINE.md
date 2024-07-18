@@ -66,6 +66,9 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
 ## Add pinmux dtsi files
 Generate the pinmux dtsi files with the [Nvidia pinmux Excel sheet](https://developer.nvidia.com/downloads/jetson-orin-nx-and-orin-nano-series-pinmux-config-template) (or [this one for Orin AGX](https://developer.nvidia.com/embedded/secure/jetson/agx_orin/jetson_agx_orin_pinmux_config_template.xlsm)).
 Rename the resulting files to start with `tegra234-` (Otherwise `meta-tegra` has issues handling them.) and convert line endings to Unix using `dos2unix`. Copy the files to `recipes-bsp/tegra-binaries/tegra-flashvars`.
+
+**NOTE:** If you manually rename your generated DTSI files, you may need to modify the `#include` statement on line 35 of your `-pinmux.dtsi` file, as it has the original filename for the `-gpio-default.dtsi` file hardcoded.
+
 Install the files with following `tegra_bootfiles_35.4.1.bbappend`:
 ```
 # Hack: The fetch task is disabled on this recipe, so the following is just for the task signature.
