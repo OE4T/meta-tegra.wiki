@@ -23,6 +23,8 @@ If the `bmaptool` command is available, it will be used for writing to the stora
 
 No additional host changes should be required
 
+Your image needs to include a device-tree with `usb2-0` in `otg` mode - as [here](https://github.com/OE4T/linux-tegra-4.9/blob/oe4t-patches-l4t-r32.7.4/nvidia/platform/t19x/jakku/kernel-dts/common/tegra194-p3668-common.dtsi#L127).
+
 ## Avoiding Sudo
 
 For running the `initrd-flash` script without `sudo`, the host changes mentioned in the "Avoiding sudo" section on the [Flashing the Jetson Dev Kit](https://github.com/OE4T/meta-tegra/wiki/Flashing-the-Jetson-Dev-Kit) wiki page still apply.
@@ -43,8 +45,6 @@ EOF
 chmod 644 /var/lib/polkit-1/localauthority/50-local.d/com.github.oe4t.pkla
 systemctl restart polkit
 ```
-
-Device-tree with `usb2-0` in `otg` mode - as [here](https://github.com/OE4T/linux-tegra-4.9/blob/oe4t-patches-l4t-r32.7.4/nvidia/platform/t19x/jakku/kernel-dts/common/tegra194-p3668-common.dtsi#L127).
 
 # Build configuration
 
