@@ -69,7 +69,7 @@ Rename the resulting files to start with `tegra234-` (Otherwise `meta-tegra` has
 
 **NOTE:** If you manually rename your generated DTSI files, you may need to modify the `#include` statement on line 35 of your `-pinmux.dtsi` file, as it has the original filename for the `-gpio-default.dtsi` file hardcoded.
 
-Install the files with following `tegra_bootfiles_35.4.1.bbappend`:
+Install the files with following `tegra-bootfiles_35.4.1.bbappend`:
 ```
 # Hack: The fetch task is disabled on this recipe, so the following is just for the task signature.
 FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
