@@ -1,4 +1,16 @@
-# Controlling the pin states on the Jetson TX2 SoM
+# Instructions for r35
+
+See https://github.com/OE4T/tegra-demo-distro/discussions/310#discussioncomment-10534547
+
+1. Grab the pinmux spreadsheet and configure the pins the way you need then generate the new files https://developer.nvidia.com/downloads/jetson-orin-nx-and-orin-nano-series-pinmux-config-template. 
+2. This will give you three new dtsi files. You need to match up what these are with your machine and meld them to get the changes you need from the machine. The relevant recipe is `tegra-bootfiles`
+3. Build in these recipes `libgpiod libgpiod-tools libgpiod-dev`
+4. Back at the command line run `gpioinfo` and grep on your gpio you want. For my case I wanted `GGPIO3_PCC.00`
+5. Take the controller name (0 or 1 for me) and the line and you should now be able to `gpioset -c 1 12=1` to set. where the c is the controller number and 12 is the line number.
+
+Good reference https://docs.nvidia.com/jetson/archives/r35.3.1/DeveloperGuide/text/HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html#generating-the-pinmux-dtsi-files
+
+# Jetpack 4 instructions for Controlling the pin states on the Jetson TX2 SoM
 
 There's two ways:
 * Through bootloader configuration.
