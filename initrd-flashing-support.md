@@ -1,6 +1,6 @@
 Notes on extending support for flashing Jetson devices that boot from external storage media (NVMe, USB).
 
-Last update: 25 Feb 2023
+Last update: 14 Sep 2024
 
 This is currently supported on the JetPack 5.0/L4T R35.1.0-based branches and `kirkstone-l4t-r32.7.x`.  For R32.7.x, there is support for T210 (TX1/Nano) as well as T186 (TX2) and T194 (Xavier) targets.
 
@@ -17,6 +17,12 @@ $ dconf read /org/gnome/desktop/media-handling/automount
 If it reports `true`, set it with:
 ```
 $ dconf write /org/gnome/desktop/media-handling/automount false
+```
+
+For Ubuntu 24.04, use `gsettings`, and also disable `automount-open`:
+```
+$ gsettings set org.gnome.desktop.media-handling automount false
+$ gsettings set org.gnome.desktop.media-handling automount-open false
 ```
 
 If the `bmaptool` command is available, it will be used for writing to the storage device, which speeds up writes but (currently) requires root privileges (the scripts will automatically use `sudo` to invoke it when needed).
