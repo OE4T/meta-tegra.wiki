@@ -33,6 +33,8 @@ Your image needs to include a device-tree with `usb2-0` in `otg` mode - as [here
 
 ## Avoiding Sudo
 
+Note: `sudo` access will be needed when writing the disks using `bmap-tools`. This method below will avoid sudo while mounting/unmounting the flaskpkg and related block devices.
+
 For running the `initrd-flash` script without `sudo`, the host changes mentioned in the "Avoiding sudo" section on the [Flashing the Jetson Dev Kit](https://github.com/OE4T/meta-tegra/wiki/Flashing-the-Jetson-Dev-Kit) wiki page still apply.
 
 In addition, to avoid prompts for authentication at several points in the process you need to configure polkit appropriately.  On Ubuntu 22.04 this can be accomplished with the following script snippet run as sudo root:
