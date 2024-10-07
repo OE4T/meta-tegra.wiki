@@ -1,6 +1,6 @@
-**NOTE** Work in progress, see PR [#1696](https://github.com/OE4T/meta-tegra/pull/1696)
+As of 07 Oct 2024, the `scarthgap-l4t-r35.x` branch supports JetPack 5.1.4/L4T R35.6.0.
 
-As of XX XXX 2024, the `scarthgap-l4t-r35.x` branch supports JetPack 5.1.4/L4T R35.6.0.
+For the work-in-progress `kirkstone` update, see [#1718](https://github.com/OE4T/meta-tegra/pull/1718).
 
 # Changes from L4T R35.5.0/JetPack 5.1.3
 
