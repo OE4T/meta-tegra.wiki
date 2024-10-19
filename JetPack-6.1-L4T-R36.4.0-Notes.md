@@ -23,7 +23,7 @@ Some of the JetPack packages have been updated, including CUDA (to 12.6).  See t
 
 ## DeepStream SDK
 
-An updated DeepStream SDK that supports this version of JetPack has not yet been released.
+DeepStream SDK 7.1 is compatible with JetPack 6.1. See the [meta-tegra-community work-in-progress branch](https://github.com/OE4T/meta-tegra-community/tree/wip-l4t-r36.4.0) for the updated recipes.
 
 # Other Notes
 
