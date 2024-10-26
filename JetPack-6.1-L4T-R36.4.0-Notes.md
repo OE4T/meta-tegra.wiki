@@ -9,17 +9,19 @@ See the release notes in the NVIDIA documentation for this release for informati
 
 ## BSP changes
 
-NVIDIA has added an implementation of Firmware Trusted Platform Module (fTPM) as an OP-TEE TA. A recipe for building this has not yet been added to the layer.
+* NVIDIA has added an implementation of Firmware Trusted Platform Module (fTPM) as an OP-TEE TA. A recipe for building this has not yet been added to the layer.
+* The default kernel arguments no longer set `net.ifnames=0`, so network interfaces will use the newer kernel naming convention.
+* Source code is now provided for the `nvipcpipeline` and `nvunixfd` gstreamer plugins. Recipes have been added for these plugins, and they have been removed from the `gstreamer1.0-plugins-tegra-binaryonly` package.
 
 See NVIDIA release notes for information on other changes/improvements.
 
 ### Kernel changes
 
-The Linux kernel has been update to 5.15.146.
+The Linux kernel has been updated to 5.15.146.
 
 ## JetPack changes
 
-Some of the JetPack packages have been updated, including CUDA (to 12.6).  See the JetPack release notes for more information.
+Several of the JetPack packages have been updated, including CUDA (to 12.6).  See the JetPack release notes for more information.
 
 ## DeepStream SDK
 
