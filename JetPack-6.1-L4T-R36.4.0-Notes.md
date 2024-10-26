@@ -1,4 +1,4 @@
-As of 14 Oct 2024, there is a pending [draft PR](https://github.com/OE4T/meta-tegra/pull/1721) for upgrading to JetPack 6.1/L4T R36.4.0.
+As of 26 Oct 2024, the `master` branch supports JetPack 6.1/L4T R36.4.0.
 
 # Changes from L4T R36.3.0/JetPack 6.0
 
