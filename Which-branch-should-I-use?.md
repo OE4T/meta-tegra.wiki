@@ -14,7 +14,7 @@ For Jetson Linux (L4T) releases:
 Active branches:
 * **master** - never stable, [L4T R36.4.0/JetPack 6.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.1-L4T-R36.4.0-Notes) for AGX Orin/Orin NX/Orin Nano
 * **styhead** - [L4T R36.4.0/JetPack 6.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.1-L4T-R36.4.0-Notes) for AGX Orin/Orin NX/Orin Nano
-* **scarthgap** - [L4T R36.3.0/JetPack 6.0](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.0-L4T-R36.3.0-Notes) for AGX Orin/Orin NX/Orin Nano
+* **scarthgap** - [L4T R36.4.0/JetPack 6.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.1-L4T-R36.4.0-Notes) for AGX Orin/Orin NX/Orin Nano
 * **scarthgap-l4t-r35.x** - [L4T R35.6.0/JetPack 5.1.4](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.4-L4T-R35.6.0-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
 * **kirkstone** - [L4T R35.6.0/JetPack 5.1.4](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.4-L4T-R35.6.0-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
 * **kirkstone-l4t-r32.7.x** - [L4T R32.7.5/JetPack 4.6.5](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.5-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
