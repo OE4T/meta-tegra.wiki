@@ -1,4 +1,4 @@
-As of 26 Oct 2024, the `master` branch supports JetPack 6.1/L4T R36.4.0.
+As of 27 Oct 2024, the `master` and `styhead` branches support JetPack 6.1/L4T R36.4.0.
 
 # Changes from L4T R36.3.0/JetPack 6.0
 
