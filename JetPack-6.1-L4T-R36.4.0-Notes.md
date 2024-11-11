@@ -12,6 +12,7 @@ See the release notes in the NVIDIA documentation for this release for informati
 * NVIDIA has added an implementation of Firmware Trusted Platform Module (fTPM) as an OP-TEE TA. A recipe for building this has not yet been added to the layer.
 * The default kernel arguments no longer set `net.ifnames=0`, so network interfaces will use the newer kernel naming convention.
 * Source code is now provided for the `nvipcpipeline` and `nvunixfd` gstreamer plugins. Recipes have been added for these plugins, and they have been removed from the `gstreamer1.0-plugins-tegra-binaryonly` package.
+* A minimal UEFI configuration is now supported on AGX Orin series modules. See [this section](https://docs.nvidia.com/jetson/archives/r36.4/DeveloperGuide/SD/Bootloader/UEFI.html#miniuefi-support) in the Jetson Linux Developer Guide for more information. The variable `TEGRA_UEFI_MINIMAL` can be set to `"1"` in your build configuration to use this configuration instead of the default.
 
 See NVIDIA release notes for information on other changes/improvements.
 
