@@ -127,3 +127,7 @@ Beginning with Jetpack 5.1.2 (r35.4.1) (and [this commit](https://github.com/OE4
 You may increase your root filesystem size to a value of around 30GB, leaving space for two root filesystem partitions (to support A/B redundancy) and additional partitions by defining `ROOTFSPART_SIZE` to a 4K aligned value in bytes of ~30 GB using a setting like `ROOTFSPART_SIZE = "30032384000"` in your local.conf.
 
 If you have an external device larger than 64GB and would like to use this for a larger root filesystem, in addition to modifying `ROOTFSPART_SIZE` you will also need to adjust the `TEGRA_EXTERNAL_DEVICE_SECTORS` to specify a larger size in sectors.  For instance, to specify a ~60 GB rootfs on a 128 GB flash drive use `ROOTFSPART_SIZE = "60064768000"`and `TEGRA_EXTERNAL_DEVICE_SECTORS = "250000000"`
+
+# General Tegraflash Troubleshooting
+
+See https://github.com/OE4T/meta-tegra/wiki/Tegraflash-Troubleshooting
