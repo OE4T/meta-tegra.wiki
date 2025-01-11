@@ -274,3 +274,6 @@ Things to try:
 * verify USB cable quality (try to use another one)
 * power off/on device and try flashing again
 
+# General Tegraflash Troubleshooting
+
+See https://github.com/OE4T/meta-tegra/wiki/Tegraflash-Troubleshooting
