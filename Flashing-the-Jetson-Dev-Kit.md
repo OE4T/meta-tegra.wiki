@@ -29,6 +29,8 @@ the boot files for some of the Jetsons. On Ubuntu systems, that command is provi
 While not required, a serial console connection is very useful, particularly with troubleshooting flashing problems, since
 the bootloaders only write messages to the serial console.
 
+Please note, also, that flashing typically does **not** work from a virtual machine. You should be running the flashing tools directly on a Linux host.
+
 ### For SDcard-based development kits
 
 If you have a Jetson Nano or Jetson Xavier NX development kit, you'll need a good-quality MicroSDHC/SDXC card, preferably
