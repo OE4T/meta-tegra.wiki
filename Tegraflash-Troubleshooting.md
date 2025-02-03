@@ -19,3 +19,5 @@ This page includes some guidance about how to resolve or work around issues with
 9. Use hardware recovery mode entry rather than reboot force-recovery
     * See instructions at https://github.com/OE4T/meta-tegra/wiki/Flashing-the-Jetson-Dev-Kit#setting-up-for-flashing for putting the device in recovery mode.
     * Although it's possible to use `reboot force-recovery`, note the issues [here](https://forums.developer.nvidia.com/t/mb1-bl-crash-when-rebooting-to-rcm-from-b-slot/309503/13) which can occur in some scenarios.  Using hardware recovery is typically a safer option if you are experiencing issues with tegraflash.
+10. Check, if the power-saving TLP Package is installed and running (preferably installed on notebooks/laptops to save battery power). This package disturbs the flashing process. Use `sudo apt remove tlp` and reboot your host computer to remove it before flashing.
+11. Use command line to extract tegraflash.tar.gz image file. When extracting by using a GUI app, esp.img file become corrupted. To use  command-line like `tar -xf your-image.tegraflash.tar.gz` and follow normal flashing procedure with doflash.sh script.
