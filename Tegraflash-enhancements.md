@@ -1,6 +1,14 @@
+# Update: 10 Feb 2025
+
+In the `master` branch:
+* The image type for tegraflash packages has been changed to `tegraflash.tar`.
+* The `zip` format for tegraflash packages has been removed. Zip packages do not work well with Linux sparse files, which are used for the EXT4 filesystem images we include in the package.
+* The default for `IMAGE_FSTYPES` is now set to `tegraflash.tar.zst`, using zstd compression on the package, which provides good compression with much faster compression and decompression times than gzip. You can override this in your build configuration, if needed.
+
+# Update: 27 May 2020
 As of 27 May 2020, the `image_types_tegraflash.bbclass` and the helper scripts have
 been enhanced in the branches that support L4T R32.3.1 and later (zeus-l4t-r32.3.1, dunfell,
-dunfell-l4t-r32.4.2, and master). This page describes the new features.
+dunfell-l4t-r32.4.2, and master). The sections below describe these updates.
 
 # Compressed-tar instead of zip for packaging
 The venerable zip archive format has worked well enough over the years,
