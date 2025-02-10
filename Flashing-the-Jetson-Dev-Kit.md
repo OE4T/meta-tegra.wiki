@@ -70,7 +70,7 @@ successfully run a bitbake build of an image, you should see a file called
 
     <image-type>-${MACHINE}.tegraflash.tar.gz
 
-in the directory `$BUILDDIR/tmp/deploy/images/${MACHINE}`.
+in the directory `$BUILDDIR/tmp/deploy/images/${MACHINE}`. Note that as of 10 Feb 2025, the `master` branch changed the default compression method to be `zstd`, so the file may end with `.tar.zst` instead of `.tar.gz`.
 
 ### Using an SDcard with the Jetson AGX Xavier
 
