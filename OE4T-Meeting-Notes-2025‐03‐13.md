@@ -10,6 +10,9 @@ https://youtu.be/dFJgFucy23g
 * r36.4.3 PR status at https://github.com/OE4T/meta-tegra/pull/1837
   * See test sheet.
   * Some issues noted with cuda on orin-nano-nvme, could use help with this if anyone is available to help.
+* mender dunfell TX2 PR
+  * See https://github.com/mendersoftware/meta-mender-community/pull/438 - not sure if it will be ultimately merged.
+  * Important for anyone on mender + u-boot and dunfell/kirkstone branches.
 * swupdate install-if-different feature at https://github.com/OE4T/tegra-demo-distro/pull/320 
   * Concern that some of the devicetree may get bundled in with mb2 or with UEFI.
   * Likely are situations where it won’t be safe to rely on L4T Version to skip capsule updates, especially if devicetree changes.
