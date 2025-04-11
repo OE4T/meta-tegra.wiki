@@ -36,6 +36,7 @@ https://youtu.be/8UelsoxoBUU
   * Might make sense to use 36.4.4 branch for 36.4.3
 ## Walnascar Branch for new Yocto Release
  * Wait for 36.4.3 or do now and rebase.
+ * Will try to merge 36.4.3 first, depending on status of 36.4.4 and upstream 6.12 kernel changes merge.
 ## GCC 15 support
  * Change the C dialect to be c23.  Lots of fallout.
  * Will have in the next release of yocto.
