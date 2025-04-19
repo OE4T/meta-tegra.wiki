@@ -1,4 +1,4 @@
-As of 19 Apr 2025, the `master` branch supports JetPack 6.2/L4T R36.4.3.
+As of 19 Apr 2025, the `master` and `walnascar` branches support JetPack 6.2/L4T R36.4.3.
 
 # Changes from L4T R36.4.0/JetPack 6.1
 
