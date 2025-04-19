@@ -13,6 +13,7 @@ For Jetson Linux (L4T) releases:
 
 Active branches:
 * **master** - never stable, [L4T R36.4.3/JetPack 6.2](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.2-L4T-R36.4.3-Notes) for AGX Orin/Orin NX/Orin Nano
+* **walnascar** - [L4T R36.4.3/JetPack 6.2](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.2-L4T-R36.4.3-Notes) for AGX Orin/Orin NX/Orin Nano
 * **styhead** - [L4T R36.4.0/JetPack 6.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.1-L4T-R36.4.0-Notes) for AGX Orin/Orin NX/Orin Nano
 * **scarthgap** - [L4T R36.4.0/JetPack 6.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.1-L4T-R36.4.0-Notes) for AGX Orin/Orin NX/Orin Nano
 * **scarthgap-l4t-r35.x** - [L4T R35.6.0/JetPack 5.1.4](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.4-L4T-R35.6.0-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
