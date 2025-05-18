@@ -1,4 +1,4 @@
-As of 17 May 2025, the `kirkstone` branch supports JetPack 5.1.5/L4T R35.6.1.
+As of 18 May 2025, the `kirkstone` and `scarthgap-l4t-r35.x` branches support JetPack 5.1.5/L4T R35.6.1.
 
 # Changes from L4T R35.6.0/JetPack 5.1.4
 
