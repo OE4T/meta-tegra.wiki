@@ -22,6 +22,29 @@ For U-Boot-based Jetsons (only supported on a subset of Jetson modules with L4T 
 
 For L4T R36.x, the `nvidia-kernel-oot` recipe is the default device tree provider for the Jetson platforms. You can also set the `PREFERRED_PROVIDER_virtual/dtb` variable to point to a recipe for providing your own customized device tree. To apply overlays to these device trees, add `fdtoverlay` invocations to the compilation step via a `bbappend` (for `nvidia-kernel-oot`) or in your custom recipe.
 
+### Example out-of-tree devicetree in tegra-demo-distro
+
+See the tegra-demo-distro example at [meta-tegrademo/recipes-bsp/tegrademo-devicetree](https://github.com/OE4T/tegra-demo-distro/tree/master/layers/meta-tegrademo/recipes-bsp/tegrademo-devicetree) which shows how to modify a base devicetree from `nvidia-kernel-oot` to one specific to your hardware platform. This simple example just adds a single "compatible" line to your base devicetree.  To use this example:
+
+1. Determine which devicetree is currently in use.  One way to do this is with `bitbake -e <your image>` and look at the value of `KERNEL_DEVICETREE`.
+2. Determine whether there's an existing devicetree in the [meta-tegrademo/recipes-bsp/tegrademo-devicetree](https://github.com/OE4T/tegra-demo-distro/tree/master/layers/meta-tegrademo/recipes-bsp/tegrademo-devicetree) which uses your existing devictree as a base.  Current examples are:
+  * `tegra234-p3768-0000+p3767-0005-oe4t.dts`: `jetson-orin-nano-devkit` or `jetson-orin-nano-devkit-nvme` builds on a p3768 (Orin Nano Devboard) carrier
+  * `tegra234-p3768-0000+p3767-0000-oe4t.dts`: Nvidia Jetson Orin NX 16GB in a p3768 (Orin Nano Devboard) carrier
+  * `tegra234-p3737-0000+p3701-0000-oe4t.dts`: `jetson-agx-orin-devkit`
+3. If there's not an existing devicetree built from your base `KERNEL_DEVICETREE`, follow the examples to add one to SRC_URI and to the repo.
+4. Modify your MACHINE conf or local conf to specify your dtb provider and `KERNEL_DEVICETREE` using something like this:
+```
+PREFERRED_PROVIDER_virtual/dtb = "tegrademo-devicetree"
+KERNEL_DEVICETREE:jetson-orin-nano-devkit-nvme = "tegra234-p3768-0000+p3767-0005-oe4t.dtb"
+KERNEL_DEVICETREE:jetson-orin-nano-devkit = "tegra234-p3768-0000+p3767-0005-oe4t.dtb"
+```
+Where `KERNEL_DEVICETREE` overrides the setting for your MACHINE, referencing the devicetree filename with `*.dtb` in the place of `*.dts`.
+5. Build, flash, and boot the board, and `cat /sys/firmware/devicetree/base/compatible` to see the compatible string printed as configured in the devicetree. You should see a string which starts with "oe4t", as shown here for the orin nano
+```
+root@jetson-orin-nano-devkit-nvme:~# cat /sys/firmware/devicetree/base/compatible
+oe4t,p3768-0000+p3767-0005+tegrademonvidia,p3768-0000+p3767-0005-supernvidia,p3767-0005nvidia,tegra234
+```
+
 # Runtime application of overlays
 
 This mechanism is supported in branches based on L4T R35.x and later. Overlays are appended to the kernel DTB by the NVIDIA flashing/signing tools, and are applied by the UEFI bootloader at runtime.
