@@ -17,6 +17,8 @@ to add a devicetree entry in the extlinux.conf file.  For easy testing of device
 
 Ensure `efivar -p --name 781e084c-a330-417c-b678-38e696380cb9-L4TDefaultBootMode` shows a value of `1` when using this feature.
 
+For additional context see [this thread](https://matrix.to/#/!YBfWVpJwNVtkmqVCPS:gitter.im/$x-m4h9rIYnwtMOaYtEkHg0a5HFzM4-mcpjoALOGkP4Y?via=gitter.im&via=matrix.org&via=3dvisionlabs.com) in element.
+
 ## Caveats
 
 * The upstream UEFI bootloader does not implement this; it was tacked on by NVIDIA in their `L4TLauncher` EFI application.
