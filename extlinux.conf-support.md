@@ -1,13 +1,21 @@
 While not enabled by default (except on the Jetsons that use the U-Boot bootloader), you can use the
 L4T `extlinux.conf` support in your builds.
 
-# For L4T R35.x
+# For L4T R35.x and later
 
-In the `kirkstone` and later branches based on the L4T R35.x series of releases, set `UBOOT_EXTLINUX = "1"` to configure the build to use an `extlinux.conf` file.  (As of 14 Apr 2024, `"1"` is now the default setting in the `master` branch.)
+In the `kirkstone` and later branches based on the L4T R35.x and later series of releases, set `UBOOT_EXTLINUX = "1"` to configure the build to use an `extlinux.conf` file.  (As of 14 Apr 2024, `"1"` is now the default setting in the `master` branch.)
 
 See the comments in [l4t-extlinux-config.bbclass](https://github.com/OE4T/meta-tegra/blob/master/classes-recipe/l4t-extlinux-config.bbclass) for additional configuration settings you can use.
 
+## UBOOT_EXTLINUX_FDT
 
+The `UBOOT_EXTLINUX_FDT` setting can be set to something like 
+```
+UBOOT_EXTLINUX_FDT = "/boot/${DTBFILE}"
+```
+to add a devicetree entry in the extlinux.conf file.  For easy testing of devicetree changes in the kernel and to support devicetree transitions on slot switch, this setting is recommended.  Note that when `UBOOT_EXTLINUX` or `UBOOT_EXTLINUX_FDT` is not set, the `kernel-dtb` partitions defined in the root filesystem are ignored and the devicetree for the kernel is taken from the devicetree which is appended to the uefi image, therfore only updated when the uefi image is changed via tegraflash or capsule update.
+
+Ensure `efivar -p --name 781e084c-a330-417c-b678-38e696380cb9-L4TDefaultBootMode` shows a value of `1` when using this feature.
 
 ## Caveats
 
