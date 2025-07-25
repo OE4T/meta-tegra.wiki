@@ -1,8 +1,8 @@
 Notes on extending support for flashing Jetson devices that boot from external storage media (NVMe, USB).
 
-Last update: 14 Sep 2024
+Last update: 25 Jul 2025
 
-This is currently supported on the JetPack 5.0/L4T R35.1.0-based branches and `kirkstone-l4t-r32.7.x`.  For R32.7.x, there is support for T210 (TX1/Nano) as well as T186 (TX2) and T194 (Xavier) targets.
+This is currently supported on branches based off JetPack 5/L4T R35 or later, and `kirkstone-l4t-r32.7.x`.  For R32.7.x, there is support for T210 (TX1/Nano) as well as T186 (TX2) and T194 (Xavier) targets.
 
 # Prerequisites
 
