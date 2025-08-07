@@ -6,7 +6,7 @@ Jetson secure boot support in L4T R35.2.1 implements a different chain of trust 
 **NOTE** NVIDIA made some changes to the UEFI bootloader in L4T R35.5.0 that require that an "authentication key" be programmed into the Encrypted Key Block on secured devices. If you are updating your secured device from an earlier R35.x release to R35.5.0, you *must* update the EKB on the device with the added key.  See [this developer forum thread](https://forums.developer.nvidia.com/t/284400/8) for more information.
 
 # Getting started
-Start by reading the [Secure Boot](https://docs.nvidia.com/jetson/archives/r35.2.1/DeveloperGuide/text/SD/Security/SecureBoot.html) section of the Jetson Linux Developer's Guide.
+Start by reading the [Secure Boot](https://docs.nvidia.com/jetson/archives/r36.4.3/DeveloperGuide/SD/Security/SecureBoot.html) section of the Jetson Linux Developer's Guide.
 
 The sections below cover specifics of how secure boot and signing are implemented for OE/Yocto builds with meta-tegra.
 
@@ -24,7 +24,7 @@ TEGRA_SIGNING_ARGS = "-u /path/to/pkc-signing-key.pem -v /path/to/sbk.key --user
 These arguments parallel the ones used with the L4T `flash.sh` script for signing:
 * The `-u` option takes the path name of the RSA private key for PKC signing.
 * The `-v` option takes the path name of the SBK key used for encrypting the binaries loaded at boot time.
-* The `--user_key` option takes the path name of the encryption key you create for use with the [NVIDIA sample OP-TEE TAs](https://docs.nvidia.com/jetson/archives/r35.2.1/DeveloperGuide/text/SD/Security/OpTee.html#secure-samples).
+* The `--user_key` option takes the path name of the encryption key you create for use with the [NVIDIA sample OP-TEE TAs](https://docs.nvidia.com/jetson/archives/r36.4.3/DeveloperGuide/SD/Security/OpTee.html#sample-applications).
 
 Note that with R35.2.1, the `--user_key` encryption key is used only for the XUSB firmware.  Starting with R35.3.1, the user encryption key is not used for *any* of the boot firmware.
 
@@ -35,7 +35,7 @@ You can elect to perform bootloader signing outside of the build process by addi
 
 # UEFI Secure Boot
 
-To enable UEFI secure boot support, start by generating the PK, KEK, and DB keys and related configuration files, as described in the [UEFI Secure Boot](https://docs.nvidia.com/jetson/archives/r35.2.1/DeveloperGuide/text/SD/Security/SecureBoot.html#uefi-secureboot) section of the Jetson Linux documentation.
+To enable UEFI secure boot support, start by generating the PK, KEK, and DB keys and related configuration files, as described in the [UEFI Secure Boot](https://docs.nvidia.com/jetson/archives/r36.4.3/DeveloperGuide/SD/Security/SecureBoot.html#uefi-secure-boot) section of the Jetson Linux documentation.
 
 It should be noted that UEFI boot is not compatible with the legacy secure boot supported on Tegra devices.
 
@@ -80,6 +80,6 @@ EXTRA_OEMAKE += "TA_SIGN_KEY=${WORKDIR}/optee-signing-key.pem"
 Post-build signing of TAs is more difficult, since external TAs are generally packaged and installed into the root filesystem as part of the build. For that approach, though, you would include the public key file in the `optee-os` bbappend, and set `TA_PUBLIC_KEY` instead of `TA_SIGN_KEY`.  The OP-TEE makefiles will sign TAs with the a dummy private key, but the public key you specify will be compiled into the secure OS.  You will have to figure out how to re-sign the TAs with your actual private key before they get used.
 
 # Using the NVIDIA built-in sample TAs
-To make use of the encryption/decryption functions NVIDIA provides by default with their OP-TEE implementation, you will need to supply an "Encrypted Keyblob" (EKB) that corresponds to the KEK/K2 fuses you have burned on your Jetson device.  Instructions for generating an EKB are in [this section](https://docs.nvidia.com/jetson/archives/r35.2.1/DeveloperGuide/text/SD/Security/OpTee.html#tool-for-ekb-generation) of the Jetson Linux documentation.  See the note at the top of this page for information about changes in L4T R35.5.0 that require the re-generation of the EKB.
+To make use of the encryption/decryption functions NVIDIA provides by default with their OP-TEE implementation, you will need to supply an "Encrypted Keyblob" (EKB) that corresponds to the KEK/K2 fuses you have burned on your Jetson device.  Instructions for generating an EKB are in [this section](https://docs.nvidia.com/jetson/archives/r36.4.3/DeveloperGuide/SD/Security/OpTee.html#tool-for-ekb-generation) of the Jetson Linux documentation.  See the note at the top of this page for information about changes in L4T R35.5.0 that require the re-generation of the EKB.
 
 The `tegra-bootfiles` recipe installs the default EKB from the L4T kit.  Add a bbappend for that recipe to replace the default with the custom EKB for your device.
