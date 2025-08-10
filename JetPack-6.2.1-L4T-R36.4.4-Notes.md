@@ -1,4 +1,4 @@
-As of 09 Aug 2025, the `master` branch supports JetPack 6.2.1/L4T R36.4.4.
+As of 10 Aug 2025, the `master` and `scarthgap` branches support JetPack 6.2.1/L4T R36.4.4.
 
 # Changes from L4T R36.4.3/JetPack 6.2
 
