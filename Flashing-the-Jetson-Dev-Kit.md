@@ -26,6 +26,8 @@ rather than using a USB hub.
 * For L4T R32.5.0 and later, you must have the `dtc` command in your PATH, since the NVIDIA tools use that command when preparing
 the boot files for some of the Jetsons. On Ubuntu systems, that command is provided by the `device-tree-compiler` package.
 
+* For L4T R35 and later, you must have the GNU `cpp` command in your PATH (and **not** the LLVM/Clang `cpp`, see #1959).
+
 While not required, a serial console connection is very useful, particularly with troubleshooting flashing problems, since
 the bootloaders only write messages to the serial console.
 
