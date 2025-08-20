@@ -54,15 +54,18 @@ Both settings must be present, and must point to one of the DB keys you generate
 Post-build UEFI signing is not currently supported.
 
 ## Enrolling UEFI keys at build time
-To enable UEFI secure boot, the PK, KEK, and DB keys you generated must be "enrolled" at boot time. On Jetson platforms, this done by adding the needed key enrollment variable settings to the bootloader's device tree via the `UefiDefaultSecurityKeys.dts` file you generated when creating the keys and configuration files. For meta-tegra builds, you can supply this file by adding a bbappend for the `tegra-uefi-keys-dtb.bb` recipe in one of your own metadata layers:
+To enable UEFI secure boot, the PK, KEK, and DB keys you generated must be "enrolled" at boot time. On Jetson platforms, this done by adding the needed key enrollment variable settings to the bootloader's device tree via the `UefiDefaultSecurityKeys.dts` file you generated when creating the keys and configuration files. For meta-tegra builds, you can supply this file by adding a bbappend for the `tegra-uefi-keys-dtb.bb` recipe in one of your own metadata layers, substituting variables MY_LAYER with the path to your layer and MY_UEFI_KEYS_DIR with the path to your uefi_keys directory setup after following instructions linked above
 ```
-$ mkdir -p meta-my-layer/recipes-bsp/uefi
-$ cat > meta-my-layer/recipes-bsp/uefi/tegra-uefi-keys-dtb.bbappend <<EOF
+export MY_LAYER=tegra-demo-distro/layers/meta-tegrademo
+export MY_UEFI_KEYS_DIR=~/uefi_keys/
+mkdir -p ${MY_LAYER}/recipes-bsp/uefi
+cat > ${MY_LAYER}/recipes-bsp/uefi/tegra-uefi-keys-dtb.bbappend <<'EOF'
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 EOF
-$ mkdir meta-my-layer/recipes-bsp/uefi/files
-$ cp /path/to/generated/UefiDefaultSecurityKeys.dts meta-my-layer/recipes-bsp/uefi/files/
-$ cp /path/to/generated/UefiUpdateSecurityKeys.dts meta-my-layer/recipes-bsp/uefi/files/
+mkdir -p ${MY_LAYER}/recipes-bsp/uefi/files
+cp ${MY_UEFI_KEYS_DIR}/UefiDefaultSecurityKeys.dts ${MY_LAYER}/recipes-bsp/uefi/files/
+echo "Copy below is optional, only needed if you plan to update your keys with a capsule update"
+cp ${MY_UEFI_KEYS_DIR}/UefiUpdateSecurityKeys.dts ${MY_LAYER}/recipes-bsp/uefi/files/
 ```
 
 ## Enrolling UEFI keys at runtime
