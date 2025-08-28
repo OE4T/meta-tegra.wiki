@@ -45,9 +45,9 @@ root@jetson-orin-nano-devkit-nvme:~# cat /sys/firmware/devicetree/base/compatibl
 oe4t,p3768-0000+p3767-0005+tegrademonvidia,p3768-0000+p3767-0005-supernvidia,p3767-0005nvidia,tegra234
 ```
 
-# Runtime application of overlays
+# Runtime application of overlays in SPI Flash
 
-This mechanism is supported in branches based on L4T R35.x and later. Overlays are appended to the kernel DTB by the NVIDIA flashing/signing tools, and are applied by the UEFI bootloader at runtime.
+This mechanism is supported in branches based on L4T R35.x and later. Overlays are appended to the kernel DTB by the NVIDIA flashing/signing tools, and are applied by the UEFI bootloader at runtime.  Overlays are stored in SPI flash and are only updated on capsule update or tegraflash.
 
 ## Locating overlays
 The exact list of overlays supplied by NVIDIA varies by target platform. You can find them on R35.x-based branches by building the kernel recipe (`virtual/kernel` or `linux-tegra`) and examining its output under `${BUILDDIR}/work/tmp/${MACHINE}/linux-tegra`.  For R36.x-based branches, device trees are built as part of the `nvidia-kernel-oot` recipe.
@@ -59,3 +59,12 @@ Append your additional overlays to the `TEGRA_PLUGIN_MANAGER_OVERLAYS` variable,
 For example, to configure the pins on the 40-pin expansion header of the Jetson Orin Nano development kit, you would add the following line to your `$BUILDDIR/conf/local.conf` file:
 
         TEGRA_PLUGIN_MANAGER_OVERLAYS:append:jetson-orin-nano-devkit = " tegra234-p3767-0000+p3509-a02-hdr40.dtbo"
+
+
+# Runtime application of overlays in the rootfs partition
+
+With https://github.com/OE4T/meta-tegra/pull/1968 support is available to apply overlays in the rootfs partition using the `OVERLAYS` extlinux.conf option.  This means you are able to link overlays to a rootfs slot and store/update there instead of in the SPI flash.
+
+Only overlays which modify the kernel DTB are supported, since the overlay application happens late in the boot sequence.
+
+See [this section](https://github.com/OE4T/meta-tegra/wiki/extlinux.conf-support#uboot_extlinux_fdtoverlays) of the extlinux.conf wiki page for details about configuring `OVERLAYS` in extlinux.conf.
