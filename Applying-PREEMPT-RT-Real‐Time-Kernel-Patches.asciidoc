@@ -1,3 +1,40 @@
+Dynamically apply the RT patches to Kirkstone
+
+1. Append the recipe to run an additional step prior to running the do_patch stage
+
+.recipes-kernel/linux/linux-tegra_4.9.bbappend
+[source,bitbake]
+----
+do_patch:prepend() {
+    oldwd=$PWD
+    cd ${S}/scripts
+    ./rt-patch.sh apply-patches
+    cd ${S}
+    git add . && git commit -m 'Apply PREEMPT_RT patches'
+    cd $oldwd
+}
+----
+
+Dynamically apply the RT patches to Dunfell
+
+1. Append the recipe to run an additional step prior to running the do_patch stage
+
+.recipes-kernel/linux/linux-tegra_4.9.bbappend
+[source,bitbake]
+----
+do_patch_prepend() {
+    oldwd=$PWD
+    cd ${S}/scripts
+    ./rt-patch.sh apply-patches
+    cd ${S}
+    git add . && git commit -m 'Apply PREEMPT_RT patches'
+    cd $oldwd
+}
+----
+
+
+How to use the Real-Time Kernel by switching to a patched branch 
+
 1. Find which git has your meta-tegra is currently using
 ```
 user@pc:~/meta-tegra$ cat recipes-kernel/linux/linux-tegra_4.9.bb | grep -n SRCREV -A5 -B5
