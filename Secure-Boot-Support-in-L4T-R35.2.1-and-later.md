@@ -91,7 +91,8 @@ The `tegra-bootfiles` recipe installs the default EKB from the L4T kit.  Add a b
 Before replacing the default EKB in your Yocto build, you must generate a custom one that matches OemK1 fuse burned on your Jetson device. To do this, you need the `gen_ekb.py` script from the NVIDIA OP-TEE samples code base (for the `hwkey-agent` sample). You can find that script either in the L4T public sources tarball, or on [NVIDIA's git server](https://nv-tegra.nvidia.com/r/plugins/gitiles/tegra/optee-src/nv-optee) (making sure you choose the branch for the L4T version you are targeting).
 
 Example:
-```python3 gen_ekb.py -chip t234 \
+```
+python3 gen_ekb.py -chip t234 \
     -oem_k1_key oem_k1.key \
     -in_sym_key2 sym2_t234.key \
     -in_auth_key auth_t234.key \
