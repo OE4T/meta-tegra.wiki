@@ -1,0 +1,30 @@
+As of 28 Sep 2025, **no** branches support JetPack 7.0/L4T R38.2.x.
+
+# Changes from L4T R36.4.4/JetPack 6.2.1
+
+This release introduces support for the Jetson AGX Thor development kit, and supports **only** AGX Thor targets. Machine configurations
+for the Orin family remain in the tree, but are **not usable and not supported**.
+
+See the release notes in the NVIDIA documentation for this release for information on new and updated features:
+* [Jetson Linux R38.2 release notes](https://docs.nvidia.com/jetson/archives/r38.2/ReleaseNotes/Jetson_Linux_Release_Notes_r38.2.pdf)
+* [JetPack 7.0 download page](https://developer.nvidia.com/embedded/jetpack/downloads) (note that this link is not version-tagged)
+
+
+## BSP changes
+
+* Many changes are present to support Thor hardware.
+* Flashing is now through a "unified" flashing process. Artifacts signed in a `tegraflash` package are converted and staged for flashing using this new process.
+
+See NVIDIA release notes and documentation for more information.
+
+### Kernel changes
+
+The Linux kernel is now taken from the Ubuntu "Noble" release, and is based on Linux 6.8.12.
+
+## JetPack changes
+
+JetPack 7.0 upgrades most of the JetPack content. See the NVIDIA documentation for more information.
+
+## DeepStream SDK
+
+DeepStream 8.0 is available, but recipes for this are still TBD.
