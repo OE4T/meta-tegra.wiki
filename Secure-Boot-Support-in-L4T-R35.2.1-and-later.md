@@ -86,3 +86,22 @@ Post-build signing of TAs is more difficult, since external TAs are generally pa
 To make use of the encryption/decryption functions NVIDIA provides by default with their OP-TEE implementation, you will need to supply an "Encrypted Keyblob" (EKB) that corresponds to the KEK/K2 fuses you have burned on your Jetson device.  Instructions for generating an EKB are in [this section](https://docs.nvidia.com/jetson/archives/r36.4.3/DeveloperGuide/SD/Security/OpTee.html#tool-for-ekb-generation) of the Jetson Linux documentation.  See the note at the top of this page for information about changes in L4T R35.5.0 that require the re-generation of the EKB.
 
 The `tegra-bootfiles` recipe installs the default EKB from the L4T kit.  Add a bbappend for that recipe to replace the default with the custom EKB for your device.
+
+## Generating a Custom EKB
+Before replacing the default EKB in your Yocto build, you must generate a custom one that matches OemK1 fuse burned on your Jetson device. To do this, you need the `gen_ekb.py` script from the NVIDIA OP-TEE samples code base (for the `hwkey-agent` sample). You can find that script either in the L4T public sources tarball, or on [NVIDIA's git server](https://nv-tegra.nvidia.com/r/plugins/gitiles/tegra/optee-src/nv-optee) (making sure you choose the branch for the L4T version you are targeting).
+
+Example:
+```python3 gen_ekb.py -chip t234 \
+    -oem_k1_key oem_k1.key \
+    -in_sym_key2 sym2_t234.key \
+    -in_auth_key auth_t234.key \
+    -out eks_t234.img
+```
+where
+* `oem_k1.key` is the OEM_K1 key stored in the OEM_K1 fuse.
+* `sym2_t234.key` is the disk encryption key.
+* `auth_t234.key` is the UEFI variable authentication key
+* `eks_t234.img` is the generated EKB image to be flashed to the EKS partition of the device
+
+Kernel encryption is not currently supported in meta-tegra, so do *not* provide the UEFI payload encryption key (using `-in_sym_key`).
+
