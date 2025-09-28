@@ -13,7 +13,12 @@ See the release notes in the NVIDIA documentation for this release for informati
 ## BSP changes
 
 * Many changes are present to support Thor hardware.
-* Flashing is now through a "unified" flashing process. Artifacts signed in a `tegraflash` package are converted and staged for flashing using this new process.
+
+### Flashing process changes
+
+Flashing in Jetson Linux for Thor targets is performed through a "unified" flashing process that is hidden under the L4T initrd/kernel flashing scripts.
+
+For meta-tegra builds, after unpacking your tegraflash tarball, use `initrd-flash` while connected via USB to your Thor device to generate/sign the binary artifacts and stage them to a unified-flash workspace. It will also generate another script to perform the flashing using the new tools, called `out/doflash.sh`. This 2-step approach is, hopefully, temporary.
 
 See NVIDIA release notes and documentation for more information.
 
