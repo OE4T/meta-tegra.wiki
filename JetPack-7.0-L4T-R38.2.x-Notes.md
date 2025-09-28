@@ -1,5 +1,7 @@
 As of 28 Sep 2025, **no** branches support JetPack 7.0/L4T R38.2.x.
 
+There is a [work-in-progress branch](https://github.com/OE4T/meta-tegra/tree/wip-l4t-r38.2.0) available for experimentation and early development. If you can help with testing features, fixing problems, etc., please join [this Matrix room](https://matrix.to/#/#oe4t-jetpack-7-thor:gitter.im).
+
 # Changes from L4T R36.4.4/JetPack 6.2.1
 
 This release introduces support for the Jetson AGX Thor development kit, and supports **only** AGX Thor targets. Machine configurations
