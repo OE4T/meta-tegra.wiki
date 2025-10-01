@@ -2,6 +2,8 @@ As of 28 Sep 2025, **no** branches support JetPack 7.0/L4T R38.2.x.
 
 There is a [work-in-progress branch](https://github.com/OE4T/meta-tegra/tree/wip-l4t-r38.2.0) available for experimentation and early development. If you can help with testing features, fixing problems, etc., please join [this Matrix room](https://matrix.to/#/#oe4t-jetpack-7-thor:gitter.im).
 
+As of 01 Oct 2025, the WIP branch has been upadted to L4T R38.2.1.
+
 # Changes from L4T R36.4.4/JetPack 6.2.1
 
 This release introduces support for the Jetson AGX Thor development kit, and supports **only** AGX Thor targets. Machine configurations
@@ -9,6 +11,7 @@ for the Orin family remain in the tree, but are **not usable and not supported**
 
 See the release notes in the NVIDIA documentation for this release for information on new and updated features:
 * [Jetson Linux R38.2 release notes](https://docs.nvidia.com/jetson/archives/r38.2/ReleaseNotes/Jetson_Linux_Release_Notes_r38.2.pdf)
+* [Jetson Linux R38.2.1 release notes](https://docs.nvidia.com/jetson/archives/r38.2.1/ReleaseNotes/Jetson_Linux_Release_Notes_r38.2.1.pdf)
 * [JetPack 7.0 download page](https://developer.nvidia.com/embedded/jetpack/downloads) (note that this link is not version-tagged)
 
 
