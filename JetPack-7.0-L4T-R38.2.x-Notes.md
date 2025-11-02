@@ -1,8 +1,9 @@
-As of 28 Sep 2025, **no** branches support JetPack 7.0/L4T R38.2.x.
+As of 02 Nov 2025, **no** branches support JetPack 7.0/L4T R38.2.x.
 
 There is a [work-in-progress branch](https://github.com/OE4T/meta-tegra/tree/wip-l4t-r38.2.0) available for experimentation and early development. If you can help with testing features, fixing problems, etc., please join [this Matrix room](https://matrix.to/#/#oe4t-jetpack-7-thor:gitter.im).
 
 As of 01 Oct 2025, the WIP branch has been updated to L4T R38.2.1.
+As of 02 Nov 2025, the WIP branch has been updated to L4T R38.2.2. Note that R38.2.2 only updates some of the components; the rest remain at 38.2.1.
 
 # Changes from L4T R36.4.4/JetPack 6.2.1
 
@@ -14,6 +15,7 @@ See the release notes in the NVIDIA documentation for this release for informati
 * [Jetson Linux R38.2.1 release notes](https://docs.nvidia.com/jetson/archives/r38.2.1/ReleaseNotes/Jetson_Linux_Release_Notes_r38.2.1.pdf)
 * [JetPack 7.0 download page](https://developer.nvidia.com/embedded/jetpack/downloads) (note that this link is not version-tagged)
 
+Note that NVIDIA has not provided release notes for R38.2.2.
 
 ## BSP changes
 
