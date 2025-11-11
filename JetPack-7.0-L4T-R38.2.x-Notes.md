@@ -41,4 +41,4 @@ CUDA 13, included in JetPack 7.0, supports the use of gcc/g++ 15 as the host too
 
 ## DeepStream SDK
 
-DeepStream 8.0 is available, but recipes for this are still TBD.
+DeepStream 8.0 is available. The recipes for DeepStream in the meta-tegra-community layer have been updated.
