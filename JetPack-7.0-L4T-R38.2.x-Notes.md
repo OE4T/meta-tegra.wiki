@@ -1,4 +1,4 @@
-As of 02 Nov 2025, **no** branches support JetPack 7.0/L4T R38.2.x.
+As of 11 Nov 2025, **no** branches support JetPack 7.0/L4T R38.2.x.
 
 There is a [work-in-progress branch](https://github.com/OE4T/meta-tegra/tree/wip-l4t-r38.2.0) available for experimentation and early development. If you can help with testing features, fixing problems, etc., please join [this Matrix room](https://matrix.to/#/#oe4t-jetpack-7-thor:gitter.im).
 
@@ -19,7 +19,7 @@ Note that NVIDIA has not provided release notes for R38.2.2.
 
 ## BSP changes
 
-* Many changes are present to support Thor hardware.
+* Many changes are present to support Thor hardware. Note that L4T R38.2.x does **not** support Orin hardware. Machine definitions have not been removed from the layer, but they should not be used.
 
 ### Flashing process changes
 
@@ -36,6 +36,8 @@ The Linux kernel is now taken from the Ubuntu "Noble" release, and is based on L
 ## JetPack changes
 
 JetPack 7.0 upgrades most of the JetPack content. See the NVIDIA documentation for more information.
+
+CUDA 13, included in JetPack 7.0, supports the use of gcc/g++ 15 as the host toolchain, so the `gcc-for-nvcc` recipes, which were used for providing an older toolchain for use with `nvcc`, have been dropped.
 
 ## DeepStream SDK
 
