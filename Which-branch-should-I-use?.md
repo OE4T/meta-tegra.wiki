@@ -22,10 +22,8 @@ Active branches:
 * **kirkstone-l4t-r32.7.x** - [L4T R32.7.6/JetPack 4.6.6](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.6-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 
 
-Deprecated branches that receive less attention:
-* **styhead** - [L4T R36.4.0/JetPack 6.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.1-L4T-R36.4.0-Notes) for AGX Orin/Orin NX/Orin Nano
-
 Older branches, no longer actively maintained:
+* **styhead** - [L4T R36.4.0/JetPack 6.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.1-L4T-R36.4.0-Notes) for AGX Orin/Orin NX/Orin Nano
 * **nanbield** - [L4T R35.4.1/JetPack 5.1.2](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.2-L4T-R35.4.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
 * **mickledore** - [L4T R35.4.1/JetPack 5.1.2](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.2-L4T-R35.4.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
 * **langdale** - [L4T R35.2.1/JetPack 5.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1-L4T-R35.2.1-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX
