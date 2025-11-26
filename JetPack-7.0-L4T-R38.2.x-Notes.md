@@ -1,9 +1,4 @@
-As of 11 Nov 2025, **no** branches support JetPack 7.0/L4T R38.2.x.
-
-There is a [work-in-progress branch](https://github.com/OE4T/meta-tegra/tree/wip-l4t-r38.2.0) available for experimentation and early development. If you can help with testing features, fixing problems, etc., please join [this Matrix room](https://matrix.to/#/#oe4t-jetpack-7-thor:gitter.im).
-
-As of 01 Oct 2025, the WIP branch has been updated to L4T R38.2.1.
-As of 02 Nov 2025, the WIP branch has been updated to L4T R38.2.2. Note that R38.2.2 only updates some of the components; the rest remain at 38.2.1.
+As of 12 Nov 2025, the `master-l4t-r38.2.x` branch supports JetPack 7.0/L4T R38.2.2. Note that R38.2.2 only updates some of the components; the rest remain at 38.2.1.
 
 # Changes from L4T R36.4.4/JetPack 6.2.1
 
