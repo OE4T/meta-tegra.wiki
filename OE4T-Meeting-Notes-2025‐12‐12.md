@@ -3,6 +3,8 @@
 
 # Video
 
+https://youtu.be/R8XxBu3htZo
+
 # Discussion
 ## Docs Updates
   * Work in progress at https://trellis-logic.github.io/meta-tegra/master/
