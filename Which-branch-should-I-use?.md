@@ -1,6 +1,6 @@
 # Currently maintained branches #
 
-Last update: 29 Nov 2025
+Last update: 20 Feb 2026
 
 The [OE4T demo distro](https://github.com/OE4T/tegra-demo-distro) has corresponding branches to demonstrate full builds for the Jetson platforms supported by this layer.
 
@@ -16,7 +16,7 @@ Active branches:
 * **master-l4t-r38.2.x** - never stable, [L4T R38.2.2/JetPack 7.0](https://github.com/OE4T/meta-tegra/wiki/JetPack-7.0-L4T-R38.2.x-Notes) for AGX Thor
 * **whinlatter** - [L4T R36.4.4/JetPack 6.2.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.2.1-L4T-R36.4.4-Notes) for AGX Orin/Orin NX/Orin Nano
 * **scarthgap** - [L4T R36.4.4/JetPack 6.2.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.2.1-L4T-R36.4.4-Notes) for AGX Orin/Orin NX/Orin Nano
-* **scarthgap-l4t-r35.x** - [L4T R35.6.2/JetPack 5.1.5](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.5-L4T-R35.6.2-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
+* **scarthgap-l4t-r35.x** - [L4T R35.6.4/JetPack 5.1.6](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.6-L4T-R35.6.4-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
 * **kirkstone** - [L4T R35.6.2/JetPack 5.1.5](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.5-L4T-R35.6.2-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
 * **kirkstone-l4t-r32.7.x** - [L4T R32.7.6/JetPack 4.6.6](https://github.com/OE4T/meta-tegra/wiki/L4T-R32.7.6-Notes) for TX1/TX2/TX2-NX/Xavier/Xavier-NX/Nano/Nano-2GB
 
