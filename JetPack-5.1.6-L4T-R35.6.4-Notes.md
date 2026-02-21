@@ -1,4 +1,4 @@
-As of 20 Feb 2026, the `scarthgap-l4t-r35.x` branch supports JetPack 5.1.6/L4T R35.6.6.
+As of 21 Feb 2026, the `kirkstone` and `scarthgap-l4t-r35.x` branches support JetPack 5.1.6/L4T R35.6.6.
 
 This is a minor update to the L4T BSP only, with no JetPack changes.
 
