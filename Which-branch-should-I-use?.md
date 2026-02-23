@@ -1,6 +1,6 @@
 # Currently maintained branches #
 
-Last update: 21 Feb 2026
+Last update: 23 Feb 2026
 
 The [OE4T demo distro](https://github.com/OE4T/tegra-demo-distro) has corresponding branches to demonstrate full builds for the Jetson platforms supported by this layer.
 
@@ -13,7 +13,7 @@ For Jetson Linux (L4T) releases:
 
 Active branches:
 * **master** - never stable, [L4T R36.4.4/JetPack 6.2.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.2.1-L4T-R36.4.4-Notes) for AGX Orin/Orin NX/Orin Nano
-* **master-l4t-r38.2.x** - never stable, [L4T R38.2.2/JetPack 7.0](https://github.com/OE4T/meta-tegra/wiki/JetPack-7.0-L4T-R38.2.x-Notes) for AGX Thor
+* **master-l4t-r38.4.x** - never stable, [L4T R38.4.0/JetPack 7.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-7.1-L4T-R38.4.x-Notes) for AGX Thor
 * **whinlatter** - [L4T R36.4.4/JetPack 6.2.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.2.1-L4T-R36.4.4-Notes) for AGX Orin/Orin NX/Orin Nano
 * **scarthgap** - [L4T R36.4.4/JetPack 6.2.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.2.1-L4T-R36.4.4-Notes) for AGX Orin/Orin NX/Orin Nano
 * **scarthgap-l4t-r35.x** - [L4T R35.6.4/JetPack 5.1.6](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.6-L4T-R35.6.4-Notes) for AGX Xavier/Xavier NX/AGX Orin/Orin NX/Orin Nano
@@ -22,6 +22,7 @@ Active branches:
 
 
 Deprecated branches that receive less attention:
+* **master-l4t-r38.2.x** - never stable, [L4T R38.2.2/JetPack 7.0](https://github.com/OE4T/meta-tegra/wiki/JetPack-7.0-L4T-R38.2.x-Notes) for AGX Thor
 * **walnascar** - [L4T R36.4.3/JetPack 6.2](https://github.com/OE4T/meta-tegra/wiki/JetPack-6.2-L4T-R36.4.3-Notes) for AGX Orin/Orin NX/Orin Nano
 
 Older branches, no longer actively maintained:
