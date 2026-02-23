@@ -1,4 +1,4 @@
-As of 19 Jan 2026, the `wip-l4t-r38.4.0` branch supports JetPack 7.1/L4T R38.4.0. This is a work in progress.
+As of 23 Feb 2026, the `master-l4t-r38.4.x` branch supports JetPack 7.1/L4T R38.4.0.
 
 # Changes from L4T R38.2.x/JetPack 7.0
 
@@ -25,6 +25,8 @@ See NVIDIA release notes and documentation for more information.
 ### Kernel changes
 
 The Linux kernel is still taken from the Ubuntu "Noble" release, and is based on Linux 6.8.12. The kernel recipe has been changed to use NVIDIA's GitLab repo directly, instead of the OE4T copy in GitHub.
+
+Please note that the linux-yocto kernel (or any other kernel than the NVIDIA/Ubuntu one) is still **not supported** on Thor hardware.
 
 ## JetPack changes
 
