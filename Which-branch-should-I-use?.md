@@ -7,7 +7,7 @@ The [OE4T demo distro](https://github.com/OE4T/tegra-demo-distro) has correspond
 Branches are named for the OE-Core branch name each one tracks; see [this page](https://wiki.yoctoproject.org/wiki/Releases) for Yocto Project releases and branches.
 
 For Jetson Linux (L4T) releases:
-* our `master` branch tracks the latest available Jetson Linux release
+* our `master` branch, and other `master-` prefixed branches, track the latest available Jetson Linux release and OE-Core master.
 * branches corresponding to regular (non-LTS) OE-Core release branches track the latest Jetson Linux release at the time the branch is created
 * branches corresponding to long-term support (LTS) OE-Core release branches are kept up-to-date with the Jetson Linux releases. When there is a significant Jetson Linux upgrade, an additional LTS branch is created for the older release series.
 
